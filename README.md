@@ -285,6 +285,37 @@ Notebook: `setie_notebook.ipynb` (runnable cells, verified).
   lifts it — but a bigger single still wins a simple pattern.
   Toy/metaphor only; no quantum-network/entanglement claim.
 
+- v0.14.0 audit checklist (external technical review):
+  **10/12 + 10/12**, 96/arm fresh seeds. Contract tests pin
+  periodic degree normalization 4/6/12 (uniform/mass/impulse/
+  corner-wrap), aged_broadcast age 0/1/>t, knowing=False
+  broadcast term exactly 0 (G/vib-proof, full-run bit-identical),
+  c_res sign, crystallized proximity (not sign agreement),
+  regression locks M=8000 + results_v0.8.0.json schema +
+  EVENT_THETA 0.55 sustained 2. Sensitivity measured, defaults
+  bit-identical: broadcast-diffusion geometry (cross default /
+  hex / euclid) spread <= 0.016 within each local geometry;
+  local-geometry spread 0.021/0.022 under cross diffusion —
+  attribution is not sensitive to the cross-diffusion quirk at
+  canonical parameters. Post-tanh noise invariant: sigma=0.30
+  exceedance mean(|x|>1) 0.334/0.338, pre-tanh exactly 0,
+  sigma=0 exactly 0; placement cryst difference <= 0.0023 at
+  canonical sigma=0.03 but decisive at flood sigma=0.30
+  (post 0.305/0.323 vs pre 0.789/0.791 — pre-tanh noise is
+  squashed by tanh, post-tanh noise floods). FAILs kept:
+  A6/A12 were checker bugs (asserted 15 v0.8 arms, real 16;
+  asserted event latency 2, real convention 1), not code bugs.
+- v0.15.0 corrected audit: **12/12 + 12/12 (100%)**, tests
+  **44/44**, fresh seeds 5300000+/5400000+, reproduction
+  byte-identical. Same bars, two checker corrections only;
+  broadcast spread <= 0.015, local spread 0.022/0.023,
+  post-tanh sigma=0.30 cryst 0.307/0.310 exceedance
+  0.343/0.331 vs pre-tanh 0.790/0.791 exceedance 0.
+  Explicit parameters `broadcast_geometry="cross"` and
+  `noise_placement="post_tanh"` are the historical defaults
+  and bit-identical; `broadcast_term` / `cryst_of` helpers
+  expose the knowing gate and proximity metric. Toy only.
+
 ## Science kit
 
 [`science-kit/`](science-kit/README.md) packages the actual

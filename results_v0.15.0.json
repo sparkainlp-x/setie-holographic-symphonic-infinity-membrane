@@ -1,0 +1,147 @@
+{
+ "primary": {
+  "claims": {
+   "B10_noise_placement_small_at_canonical_sigma": true,
+   "B11_noise_flood_monotonic_post_tanh": true,
+   "B12_observer_event_gate_lock": true,
+   "B1_degree_normalization_periodic": true,
+   "B2_aged_broadcast_contract": true,
+   "B3_knowing_false_zero": true,
+   "B4_c_res_sign": true,
+   "B5_crystallized_proximity": true,
+   "B6_regression_locks_M8000_v08_schema": true,
+   "B7_broadcast_diffusion_sensitivity_bounded": true,
+   "B8_local_geometry_sensitivity_bounded": true,
+   "B9_post_tanh_noise_invariant": true
+  },
+  "default_identical": true,
+  "geometry_cryst": {
+   "euclid__bcast_cross": 0.7884830729166667,
+   "euclid__bcast_euclid": 0.7750976562499999,
+   "euclid__bcast_hex": 0.7820572916666667,
+   "hex__bcast_cross": 0.7975065104166666,
+   "hex__bcast_euclid": 0.7838216145833333,
+   "hex__bcast_hex": 0.7866666666666666,
+   "locality__bcast_cross": 0.810546875,
+   "locality__bcast_euclid": 0.7992382812500001,
+   "locality__bcast_hex": 0.8022786458333332
+  },
+  "noise": {
+   "post_tanh_sigma00": {
+    "crystallized": 0.7972200520833335,
+    "exceed_frac": 0.0,
+    "max_abs_x": 0.9999996975822542
+   },
+   "post_tanh_sigma03": {
+    "crystallized": 0.7975065104166666,
+    "exceed_frac": 0.24275390625,
+    "max_abs_x": 1.1367212865733887
+   },
+   "post_tanh_sigma10": {
+    "crystallized": 0.7355989583333334,
+    "exceed_frac": 0.3440625,
+    "max_abs_x": 1.4557820255364622
+   },
+   "post_tanh_sigma30": {
+    "crystallized": 0.30729817708333335,
+    "exceed_frac": 0.34273437500000004,
+    "max_abs_x": 2.366198843156818
+   },
+   "pre_tanh_sigma00": {
+    "crystallized": 0.7972200520833335,
+    "exceed_frac": 0.0,
+    "max_abs_x": 0.9999996975822542
+   },
+   "pre_tanh_sigma03": {
+    "crystallized": 0.7981901041666667,
+    "exceed_frac": 0.0,
+    "max_abs_x": 0.9999997489493179
+   },
+   "pre_tanh_sigma10": {
+    "crystallized": 0.7970963541666668,
+    "exceed_frac": 0.0,
+    "max_abs_x": 0.9999998491306118
+   },
+   "pre_tanh_sigma30": {
+    "crystallized": 0.78958984375,
+    "exceed_frac": 0.0,
+    "max_abs_x": 0.9999999646164818
+   }
+  },
+  "passed": 12,
+  "total": 12
+ },
+ "robustness": {
+  "claims": {
+   "B10_noise_placement_small_at_canonical_sigma": true,
+   "B11_noise_flood_monotonic_post_tanh": true,
+   "B12_observer_event_gate_lock": true,
+   "B1_degree_normalization_periodic": true,
+   "B2_aged_broadcast_contract": true,
+   "B3_knowing_false_zero": true,
+   "B4_c_res_sign": true,
+   "B5_crystallized_proximity": true,
+   "B6_regression_locks_M8000_v08_schema": true,
+   "B7_broadcast_diffusion_sensitivity_bounded": true,
+   "B8_local_geometry_sensitivity_bounded": true,
+   "B9_post_tanh_noise_invariant": true
+  },
+  "default_identical": true,
+  "geometry_cryst": {
+   "euclid__bcast_cross": 0.7913346354166665,
+   "euclid__bcast_euclid": 0.7767122395833331,
+   "euclid__bcast_hex": 0.7836067708333333,
+   "hex__bcast_cross": 0.79884765625,
+   "hex__bcast_euclid": 0.7851953125,
+   "hex__bcast_hex": 0.7890234375,
+   "locality__bcast_cross": 0.8141601562500002,
+   "locality__bcast_euclid": 0.7998177083333333,
+   "locality__bcast_hex": 0.8050130208333334
+  },
+  "noise": {
+   "post_tanh_sigma00": {
+    "crystallized": 0.8006575520833333,
+    "exceed_frac": 0.0,
+    "max_abs_x": 0.9999996979807021
+   },
+   "post_tanh_sigma03": {
+    "crystallized": 0.79884765625,
+    "exceed_frac": 0.23923828125000002,
+    "max_abs_x": 1.1332069698552958
+   },
+   "post_tanh_sigma10": {
+    "crystallized": 0.7387955729166666,
+    "exceed_frac": 0.34088541666666666,
+    "max_abs_x": 1.4497519465660642
+   },
+   "post_tanh_sigma30": {
+    "crystallized": 0.31011067708333334,
+    "exceed_frac": 0.33048828125,
+    "max_abs_x": 2.41018589081159
+   },
+   "pre_tanh_sigma00": {
+    "crystallized": 0.8006575520833333,
+    "exceed_frac": 0.0,
+    "max_abs_x": 0.9999996979807021
+   },
+   "pre_tanh_sigma03": {
+    "crystallized": 0.80078125,
+    "exceed_frac": 0.0,
+    "max_abs_x": 0.9999997468950277
+   },
+   "pre_tanh_sigma10": {
+    "crystallized": 0.7991471354166667,
+    "exceed_frac": 0.0,
+    "max_abs_x": 0.9999998345416775
+   },
+   "pre_tanh_sigma30": {
+    "crystallized": 0.7906315104166667,
+    "exceed_frac": 0.0,
+    "max_abs_x": 0.999999950744502
+   }
+  },
+  "passed": 12,
+  "total": 12
+ },
+ "version": "0.15.0"
+}

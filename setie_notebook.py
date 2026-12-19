@@ -150,3 +150,28 @@ for _name, _kw in [
           "smalltown", round(_a["smalltown"], 3))
 print("Network wins inclusion/resilience; bigger single wins the "
       "simple pattern. Toy only, no quantum-network claim.")
+
+print("--- v0.14/v0.15 audit checklist: contracts + sensitivity (toy) ---")
+from setie import broadcast_term, cryst_of, run as _run
+print("knowing=False broadcast term",
+      broadcast_term(np.ones((4, 20, 20)), 0.11, knowing=False,
+                     G=100.0, vib_gain=10.0))
+print("cryst proximity (far sign-agreeing site excluded)",
+      cryst_of(np.array([0.81, 0.10, -0.85, 0.79]), np.ones(4)))
+_aseeds = range(5300000, 5300024)
+for _local in ("locality", "hex", "euclid"):
+    print(_local, {b: round(arm(_aseeds, geometry=_local,
+                                inertia=2.0,
+                                broadcast_geometry=b)["crystallized"], 3)
+                   for b in ("cross", "hex", "euclid")})
+for _place in ("post_tanh", "pre_tanh"):
+    for _sigma in (0.03, 0.30):
+        _rs = [_run(s, geometry="hex", inertia=2.0, sigma=_sigma,
+                    noise_placement=_place) for s in _aseeds]
+        print(_place, _sigma,
+              "cryst", round(float(np.mean(
+                  [r["crystallized"] for r in _rs])), 3),
+              "exceed_frac", round(float(np.mean(
+                  [np.mean(np.abs(r["x"]) > 1.0) for r in _rs])), 4))
+print("Defaults bit-identical; sensitivity bounded at canonical "
+      "sigma, placement decisive at flood sigma. Toy only.")

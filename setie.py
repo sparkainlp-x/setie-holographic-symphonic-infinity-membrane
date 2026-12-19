@@ -117,6 +117,29 @@ def aged_broadcast(u_hist, age):
     return u_hist[max(0, len(u_hist) - 1 - age)]
 
 
+GEOMETRY_MEANS = {"locality": cross_mean, "cross": cross_mean,
+                  "hex": hex_mean, "euclid": euclid_mean}
+
+
+def broadcast_term(u_age, f, knowing=True, G=3.0, vib_gain=1.0):
+    """Knowing-broadcast term g(t) (paper 3.2, v0.14 audit).
+
+    knowing=False zeroes the term exactly (scalar 0.0), whatever
+    G / vib_gain / carrier fraction say: passive watching adds
+    no field. Otherwise g = G * f * V(t) * u(t-age).
+    """
+    return G * f * vib_gain * u_age if knowing else 0.0
+
+
+def cryst_of(x, h):
+    """Crystallized proximity fraction mean(|x_i - h_i| < 0.20).
+
+    Proximity, not sign agreement: a sign-agreeing but far site
+    does not count, and the 0.20 boundary is strict.
+    """
+    return float(np.mean(np.abs(x - h) < 0.20))
+
+
 def common_mode_term(c_res, h):
     """Common-mode resistance field term: -4 * c_res * h (paper 3.3).
 
@@ -174,9 +197,18 @@ def run(seed, f=0.11, knowing=True, repair="weak", portal_mode="gated",
         extra_steps=10, sigma=0.03, rho=0.5, k_pin=3.0, G=3.0,
         depth=0.85, lock_theta=0.55, lock_det=0.35,
         vib_amp=0.0, vib_freq=0.10, vib_damping=0.0, inertia=0.0,
-        permute_target=False, c=None):
+        permute_target=False, c=None, broadcast_geometry="cross",
+        noise_placement="post_tanh"):
     if c is not None:  # deprecated alias: c is c_res (paper 3.1/3.3)
         c_res = c
+    # v0.14 audit parameters; defaults are the historical
+    # implementation (degree-4 cross broadcast diffusion
+    # regardless of local geometry; noise added after tanh, so
+    # x can exceed [-1, 1] slightly) and are bit-identical.
+    if broadcast_geometry not in GEOMETRY_MEANS:
+        raise ValueError(broadcast_geometry)
+    if noise_placement not in ("post_tanh", "pre_tanh"):
+        raise ValueError(noise_placement)
     ss = np.random.SeedSequence(seed).spawn(9)
     (r_init, r_weak, r_repair, r_car, r_against, r_noise, r_portal,
      r_layout, r_misc) = (np.random.default_rng(s) for s in ss)
@@ -236,11 +268,11 @@ def run(seed, f=0.11, knowing=True, repair="weak", portal_mode="gated",
     for st, d in zip(order, dwell):
         stage_at += [st] * d
     stage_at = (stage_at + [3] * STEPS)[:STEPS]
-    mean_fn = {"locality": cross_mean, "hex": hex_mean,
-               "euclid": euclid_mean}[geometry]
+    mean_fn = GEOMETRY_MEANS[geometry]
+    bcast_mean_fn = GEOMETRY_MEANS[broadcast_geometry]
 
-    def cryst_of(xx):
-        return float(np.mean(np.abs(xx - h) < 0.20))
+    def cryst(xx):
+        return cryst_of(xx, h)
 
     u_hist = [np.zeros((C, N, N))]
     x_prev = x.copy()
@@ -252,7 +284,7 @@ def run(seed, f=0.11, knowing=True, repair="weak", portal_mode="gated",
         eta = sigma * (np.sqrt(rho) * r_noise.standard_normal()
                        + np.sqrt(1 - rho)
                        * r_noise.standard_normal((C, N, N)))
-        u = cross_mean(u_hist[-1]); u[pin] = x[pin]
+        u = bcast_mean_fn(u_hist[-1]); u[pin] = x[pin]
         u_hist.append(u)
         u_age = aged_broadcast(u_hist, age)
         # Membrane vibration: periodic modulation of knowing-broadcast
@@ -260,7 +292,8 @@ def run(seed, f=0.11, knowing=True, repair="weak", portal_mode="gated",
         # flood (gain reverses sign in troughs), not higher state.
         vib_gain = 1.0 + vib_amp * np.exp(-vib_damping * t) * np.sin(
             2.0 * np.pi * vib_freq * t)
-        bcast = G * f * vib_gain * u_age if knowing else 0.0
+        bcast = broadcast_term(u_age, f, knowing=knowing, G=G,
+                               vib_gain=vib_gain)
         target = stage_pattern(stage_at[t], h)
         aligned = x * h
         partner = (aligned.sum(0, keepdims=True) - aligned) / (C - 1)
@@ -285,9 +318,11 @@ def run(seed, f=0.11, knowing=True, repair="weak", portal_mode="gated",
             field = field + np.where(pin, love * k_pin * h, 0.0)
         elif reward != "none":
             raise ValueError(reward)
-        x_new = np.tanh(field + inertia * (x - x_prev)) + eta
+        pre = field + inertia * (x - x_prev)
+        x_new = (np.tanh(pre) + eta if noise_placement == "post_tanh"
+                 else np.tanh(pre + eta))
         x_prev, x = x, x_new
-        traj.append(cryst_of(x))
+        traj.append(cryst(x))
         if avatar_lock and not locked and traj[-1] >= lock_theta:
             locked, lock_step = True, t + 1
     event, latency = crystallize_event(traj)
@@ -324,8 +359,10 @@ def run(seed, f=0.11, knowing=True, repair="weak", portal_mode="gated",
                      + (lock_det if keep else det) * x
                      + common_mode_term(c_res, h)
                      + (np.where(pin, k_pin * h, 0.0) if keep else 0.0))
-            x = np.tanh(field) + eta
-            post.append(cryst_of(x))
+            x = (np.tanh(field) + eta
+                     if noise_placement == "post_tanh"
+                     else np.tanh(field + eta))
+            post.append(cryst(x))
         out["post_final"] = post[-1]
         out["dip"] = bool(any(v < EVENT_THETA for v in post))
         out["recovered"] = bool(post[-1] >= EVENT_THETA)

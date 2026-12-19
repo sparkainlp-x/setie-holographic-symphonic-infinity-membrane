@@ -405,3 +405,131 @@ def test_v130_locality_and_bigger_single_honest():
     assert abs(glob["crystallized"] - ring["crystallized"]) <= 0.01
     assert abs(glob["crystallized"] - mesh["crystallized"]) <= 0.01
     assert big["crystallized"] >= ring["crystallized"] + 0.10
+
+
+def test_v140_periodic_degree_normalization():
+    """Contract: cross/hex/euclid degrees 4/6/12, periodic wrap."""
+    from setie import cross_mean, euclid_mean, hex_mean
+    rng = np.random.default_rng(20261219)
+    x = rng.standard_normal((4, 20, 20))
+    for fn, deg in [(cross_mean, 4), (hex_mean, 6),
+                    (euclid_mean, 12)]:
+        assert np.allclose(fn(np.full((4, 20, 20), 0.37)), 0.37)
+        assert abs(fn(x).sum() - x.sum()) < 1e-9  # mass preserved
+        imp = np.zeros((1, 20, 20)); imp[0, 10, 10] = 1.0
+        out = fn(imp)
+        assert np.allclose(sorted(out[out > 0].ravel()),
+                           [1.0 / deg] * deg)
+        corner = np.zeros((1, 20, 20)); corner[0, 0, 0] = 1.0
+        cout = fn(corner)  # wraps: still deg neighbours, mass 1
+        assert int((cout > 0).sum()) == deg
+        assert abs(cout.sum() - 1.0) < 1e-12
+
+
+def test_v140_aged_broadcast_contract():
+    from setie import aged_broadcast
+    hist = [np.zeros(1), np.array([10.0]), np.array([11.0])]
+    assert aged_broadcast(hist, 0) is hist[2]   # current u(t)
+    assert aged_broadcast(hist, 1) is hist[1]   # previous u(t-1)
+    assert aged_broadcast(hist, 99) is hist[0]  # zero prehistory
+
+
+def test_v140_knowing_false_zeroes_broadcast():
+    """Invariant: knowing=False -> g(t) exactly 0, G/vib-proof."""
+    from setie import broadcast_term
+    u = np.random.default_rng(1).standard_normal((4, 20, 20))
+    assert broadcast_term(u, 0.11, knowing=False, G=100.0,
+                          vib_gain=10.0) == 0.0
+    assert np.allclose(broadcast_term(u, 0.11, G=3.0), 0.33 * u)
+    base = dict(geometry="hex", inertia=2.0, knowing=False)
+    assert np.array_equal(
+        run(5100000, G=100.0, vib_amp=10.0, **base)["x"],
+        run(5100000, G=0.0, **base)["x"])
+
+
+def test_v140_c_res_sign_and_cryst_proximity():
+    from setie import city_patterns, common_mode_term, cryst_of
+    h = city_patterns()
+    assert np.dot(common_mode_term(0.05, h).ravel(), h.ravel()) < 0
+    s = range(5100000, 5100016)
+    assert arm(s, geometry="hex", inertia=2.0,
+               c_res=0.30)["crystallized"] < \
+        arm(s, geometry="hex", inertia=2.0)["crystallized"]
+    # proximity, not sign: far sign-agreeing site does not count
+    assert cryst_of(np.array([0.81, 0.10, -0.85, 0.79]),
+                    np.ones(4)) == 0.25
+    r = run(5100000, geometry="hex", inertia=2.0)
+    assert abs(r["crystallized"] - cryst_of(r["x"], h)) < 1e-15
+
+
+def test_v140_regression_locks_m8000_v08_schema():
+    """Regression lock: M=8000, v0.8 results schema, event gate."""
+    import json
+    import pathlib
+    from entanglement import M, entanglement_arm
+    from setie import EVENT_THETA
+    assert M == 8000 and EVENT_THETA == 0.55
+    e = entanglement_arm(range(5100000, 5100008))
+    assert e["n_seeds"] == 8 and e["chsh_exact"] == 2.0
+    assert len(e["chsh_terms"]) == 4
+    doc = json.loads(pathlib.Path(__file__).with_name(
+        "results_v0.8.0.json").read_text())
+    assert set(doc) == {"primary", "robustness"}
+    for split in doc.values():
+        assert split["passed"] == split["total"] == 13
+        assert len(split["claims"]) == 13
+        assert all(split["claims"].values())
+        assert split["observer_maxdiff"] == 0.0
+        assert split["chsh"]["chsh_exact"] == 2.0
+        assert split["chsh"]["chsh_excess_is_mc_noise"] is True
+        assert split["chsh"]["n_seeds"] == 192
+        assert len(split["arms"]) == 16
+        assert len(split["contrasts"]) == 9
+    # latency = 1-indexed step where the sustained run started
+    assert crystallize_event([0.55, 0.55]) == (True, 1)
+    assert crystallize_event([0.54, 0.55, 0.54, 0.55]) == (False, None)
+
+
+def test_v140_broadcast_diffusion_vs_geometry_sensitivity():
+    """Cross diffusion is the default; sensitivity is bounded."""
+    s = range(5100000, 5100048)
+    assert np.array_equal(
+        run(5100000, geometry="hex", inertia=2.0)["x"],
+        run(5100000, geometry="hex", inertia=2.0,
+            broadcast_geometry="cross")["x"])
+    for local in ("locality", "hex", "euclid"):
+        vals = [arm(s, geometry=local, inertia=2.0,
+                    broadcast_geometry=b)["crystallized"]
+                for b in ("cross", "hex", "euclid")]
+        assert max(vals) - min(vals) <= 0.15
+    cross = [arm(s, geometry=local, inertia=2.0)["crystallized"]
+             for local in ("locality", "hex", "euclid")]
+    assert max(cross) - min(cross) <= 0.15
+
+
+def test_v140_post_tanh_noise_invariant():
+    """Noise after tanh: |x| can exceed 1; pre-tanh cannot."""
+    base = dict(geometry="hex", inertia=2.0)
+    assert np.array_equal(
+        run(5100000, **base)["x"],
+        run(5100000, noise_placement="post_tanh", **base)["x"])
+    post = [run(s, sigma=0.30, **base) for s in range(5100000, 5100016)]
+    pre = [run(s, sigma=0.30, noise_placement="pre_tanh", **base)
+           for s in range(5100000, 5100016)]
+    assert np.mean([np.mean(np.abs(r["x"]) > 1.0)
+                    for r in post]) > 0.01
+    assert all(np.max(np.abs(r["x"])) <= 1.0 for r in pre)
+    assert np.max(np.abs(run(5100000, sigma=0.0, **base)["x"])) <= 1.0
+    # placement is a small effect at canonical sigma, huge at flood
+    s = range(5100000, 5100048)
+    assert abs(arm(s, sigma=0.03, **base)["crystallized"]
+               - arm(s, sigma=0.03, noise_placement="pre_tanh",
+                     **base)["crystallized"]) <= 0.03
+
+
+def test_v140_invalid_audit_parameters_raise():
+    import pytest
+    with pytest.raises(ValueError):
+        run(1, broadcast_geometry="triangle")
+    with pytest.raises(ValueError):
+        run(1, noise_placement="sideways")
