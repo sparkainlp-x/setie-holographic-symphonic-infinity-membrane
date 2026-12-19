@@ -116,3 +116,46 @@ def test_vibration_controls():
     assert a["crystallized"] == b["crystallized"]
     assert run(32, f=0, inertia=2.0, vib_amp=1.5,
                vib_freq=0.25)["event"] is False
+
+
+def test_entanglement_classical_bound_no_signaling():
+    from entanglement import entanglement_arm
+    a = entanglement_arm(range(8000, 8016))
+    assert a["corr_same"] <= -0.98
+    assert abs(a["corr_independent"]) <= 0.05
+    assert 1.9 <= abs(a["chsh"]) <= 2.05
+    assert -0.56 <= a["corr_45"] <= -0.44
+    assert a["marginal_shift"] <= 0.02
+
+
+def test_entanglement_loopholes_and_projection():
+    from entanglement import entanglement_arm
+    a = entanglement_arm(range(8000, 8016))
+    assert abs(a["chsh_postselected"]) >= 3.5
+    assert a["postselect_keep"] <= 0.35
+    assert abs(a["chsh_setting_dependent"]) >= 3.5
+    assert a["fidelity_f22"] >= 0.58 and a["fidelity_f0"] <= 0.52
+    assert a["latent_unchanged"] == 1.0
+    assert abs(a["corr_swap_no_comm"]) <= 0.05
+    assert abs(a["corr_swap_comm"]) >= 0.9
+
+
+def test_hexagon_geometry_and_junctions():
+    from setie import JUNCTION_DEGREE, arm
+    assert JUNCTION_DEGREE == {"cross": 4, "hex": 6, "euclid": 12}
+    s = range(3000, 3016)
+    assert abs(arm(s, geometry="hex")["crystallized"]
+               - arm(s)["crystallized"]) <= 0.03
+    assert arm(s, geometry="hex", layout="junction")["crystallized"] \
+        > arm(s, geometry="hex")["crystallized"] + 0.03
+
+
+def test_superposition_and_junction_pairs():
+    from hexagons import superposition_metrics
+    m = superposition_metrics(42)
+    assert m["overlap_dominant"] >= 0.95
+    assert m["tie_fraction_equal"] >= 0.4
+    assert abs(m["sample_freq_w08"] - 0.8) <= 0.03
+    assert m["junction_pair_corr"] <= -0.98
+    assert abs(m["nonjunction_corr"]) <= 0.05
+    assert m["junction_marginal_shift"] <= 0.02

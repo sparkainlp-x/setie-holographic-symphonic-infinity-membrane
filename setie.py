@@ -59,6 +59,18 @@ def cross_mean(x):
                    + np.roll(x, 1, 2) + np.roll(x, -1, 2))
 
 
+def hex_mean(x):
+    """Hexagonal lattice (axial embedding): 6 neighbours, degree-6
+    junctions. Neighbours (dy,dx): (+-1,0),(0,+-1),(1,-1),(-1,1)."""
+    return (np.roll(x, 1, 1) + np.roll(x, -1, 1) + np.roll(x, 1, 2)
+            + np.roll(x, -1, 2)
+            + np.roll(np.roll(x, 1, 1), -1, 2)
+            + np.roll(np.roll(x, -1, 1), 1, 2)) / 6.0
+
+
+JUNCTION_DEGREE = {"cross": 4, "hex": 6, "euclid": 12}
+
+
 def euclid_mean(x, r=2):
     """Wider Euclidean-radius diffusion (leaks across boundaries)."""
     acc, cnt = np.zeros_like(x), 0
@@ -165,6 +177,11 @@ def run(seed, f=0.11, knowing=True, repair="weak", portal_mode="gated",
             if extra > 0:
                 blk.flat[np.flatnonzero(blk)[-extra:]] = False
             pin[:] = blk
+        elif layout == "junction":
+            # carriers only on junction sublattice (every 3rd site,
+            # ~12% of sites, dose-matched to f=0.11 scattered)
+            blk = np.zeros((N, N), dtype=bool); blk[::3, ::3] = True
+            pin[:] = blk
         elif layout == "scattered":
             for ci in range(C):
                 pin[ci].flat[r_car.choice(N * N, size=n_car,
@@ -184,7 +201,8 @@ def run(seed, f=0.11, knowing=True, repair="weak", portal_mode="gated",
     for st, d in zip(order, dwell):
         stage_at += [st] * d
     stage_at = (stage_at + [3] * STEPS)[:STEPS]
-    mean_fn = cross_mean if geometry == "locality" else euclid_mean
+    mean_fn = {"locality": cross_mean, "hex": hex_mean,
+               "euclid": euclid_mean}[geometry]
 
     def cryst_of(xx):
         return float(np.mean(np.abs(xx - h) < 0.20))

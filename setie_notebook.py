@@ -31,3 +31,21 @@ for name, kw in [("base", {}), ("inertia2", {"inertia": 2.0}),
     print(name, round(a["crystallized"], 3),
           "higher", round(a["higher_state"], 3),
           "lat", round(a["censored_latency"], 1))
+
+print("--- entanglement metaphor (toy, not quantum) ---")
+from entanglement import entanglement_arm
+a = entanglement_arm(range(20261218, 20261218 + 16))
+for k in ["corr_same", "corr_independent", "corr_45", "chsh",
+          "chsh_postselected", "postselect_keep", "marginal_shift",
+          "fidelity_f22", "fidelity_f0", "corr_swap_no_comm",
+          "corr_swap_comm"]:
+    print(k, round(a[k], 3))
+print("Classical bound saturated, never violated honestly.")
+
+print("--- hexagons superposition junctions ---")
+from hexagons import hexagon_arm
+ha = hexagon_arm(range(20261218, 20261218 + 16))
+for k in ["cryst_cross", "cryst_hex", "cryst_hex_rock",
+          "cryst_junction_layout", "overlap_dominant",
+          "tie_fraction_equal", "junction_pair_corr"]:
+    print(k, round(ha[k], 3))

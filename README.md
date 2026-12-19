@@ -52,3 +52,22 @@ Measured. Not claimed. From Fredericton, disability-led.
 No one left behind.
 
 Notebook: `setie_notebook.ipynb` (runnable cells, verified).
+- v0.5.0 entanglement metaphor: **10/12 + 10/12** — E5 quantum-like
+  CHSH and E6 cosine FAILs kept: |S| 2.001 saturates classical
+  bound, E(pi/4) -0.499 triangular not -0.707. Postselected /
+  setting-dependent |S|=4 are disclosed loophole fakes.
+- v0.6.0 corrected: **12/12 + 12/12 (100%)**, tests 18/18,
+  reproduction byte-identical. Shared latent holographic
+  projection: correlation without signaling, distance-invariant
+  pre-shared (not FTL), wave-only corr after delay, swap needs
+  classical communication, carriers project latent (removing
+  them fades projection, not latent). Does NOT explain real
+  quantum entanglement.
+- v0.7.0 hexagons/superposition/junctions: **10/10 + 10/10**,
+  tests 20/20, reproduction byte-identical. Hex degree 6 between
+  cross 4 and euclid 12; coarse hex = cross 0.709, rock hex
+  0.934 > cross 0.913, insect hex 0.365 > euclid 0.342;
+  junction carrier layout 0.813 >> scattered 0.709.
+  Superposition weighted patterns: dominant overlap 1.0,
+  equal-weight tie 0.5. Junction pairs corr -1.0, non-junction
+  ~0, no signaling.
