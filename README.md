@@ -231,6 +231,34 @@ Notebook: `setie_notebook.ipynb` (runnable cells, verified).
   0.264), gradient preserves cold anchor / warm-warm balances mean.
   Toy/metaphor only; no CERN/particle/thermodynamics/spin claim.
 
+- v0.11.0 collision audit: **12/12 + 12/12 (100%)**, tests 33/33,
+  fresh seeds 4500000+/4600000+, 96/arm/split. External critique
+  audit of the v0.10 gap (matched 0.625/0.623 vs opposite
+  0.591/0.590, paired gap 0.034/0.033 SE 0.001 frac>0 1.000):
+  grid gaps n=20/30/40 dose-matched 0.037/0.031/0.022 and
+  0.039/0.032/0.023, dt gaps m=2/4 velocity-scaled 0.027/0.029,
+  unscaled 0.018/0.019 — gap sign and interface-debris gap
+  survive refinement, absolute values are scheme-dependent
+  (spread 0.103/0.105, near-degenerate headline). Debris rise is
+  mostly weak mean coupling (constant-mean ideb 0.358/0.354 >=
+  opposite 0.342/0.336; constant-RMS rescues cryst to
+  0.621/0.619), shear rise is oscillation-specific (opposite
+  shear 0.737/0.740 vs constant-mean 0.657/0.661, scrambled
+  0.801/0.808). Cooling HF honesty: cooling hf_hot 0.070/0.068
+  vs cold-cold 0.064/0.063, checkerboard probe response
+  0.129/0.127 vs cold-cold probe 0.122/0.124 (not suppressed),
+  cooling+inertia4 hf_hot 0.398/0.411 velocity 0.414/0.416
+  cryst 0.725/0.718 (instability not hidden). Latency vs
+  coupling: observer telemetry latency 1/3/10 state diff exactly
+  0.0; portal gain 0.75->3.0 moves ideb 0.303->0.256, portal
+  delay 5 moves ideb <=0.007. Ledger: energy/momentum residuals
+  and periodic boundary leak <=1e-12 every arm, energy delta
+  +0.074/+0.072 = det_work -0.602/-0.594 + noise_work
+  +0.676/+0.666 — accounted exactly, explicitly NOT conserved
+  (dissipative, externally driven toy). Failure mode kept FAILs
+  caught: v0.9 K7 proxy won the mean while hot stayed trapped;
+  balanced/hot reported alongside every mean since.
+
 ## Science kit
 
 [`science-kit/`](science-kit/README.md) packages the actual

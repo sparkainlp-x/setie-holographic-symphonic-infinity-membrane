@@ -97,3 +97,32 @@ for name, kw in [("gated_junction", {}),
           "debris", round(a["debris_final"], 3),
           "spin_factor", round(a["spin_factor_mean"], 3))
 print("Matched spin resonates, opposite cancels. Toy only.")
+
+print("--- v0.11 collision audit: grid/dt/ledger/latency (toy) ---")
+from collision import collision_arm as _carm
+_aseeds = range(4500000, 4500048)
+for _name, _kw in [
+        ("match", {"spin_cold": 0.3, "spin_hot": 0.3}),
+        ("opp", {"spin_cold": 0.3, "spin_hot": -0.3}),
+        ("opp_const_mean", {"spin_cold": 0.3, "spin_hot": -0.3,
+                            "spin_mode": "constant_mean"}),
+        ("opp_scrambled", {"spin_cold": 0.3, "spin_hot": -0.3,
+                           "spin_mode": "scrambled"}),
+        ("grid40_match", {"spin_cold": 0.3, "spin_hot": 0.3,
+                          "n": 40, "layout": "junction_dose"}),
+        ("grid40_opp", {"spin_cold": 0.3, "spin_hot": -0.3,
+                        "n": 40, "layout": "junction_dose"}),
+        ("dt4_match", {"spin_cold": 0.3, "spin_hot": 0.3,
+                       "substeps": 4}),
+        ("dt4_opp", {"spin_cold": 0.3, "spin_hot": -0.3,
+                     "substeps": 4}),
+        ("cooling_probe", {"cooling": True, "hf_probe_amp": 0.8}),
+        ("cooling_inertia4", {"cooling": True, "inertia": 4.0})]:
+    _a = _carm(_aseeds, **_kw)
+    print(_name, "cryst", round(_a["crystallized"], 3),
+          "ideb", round(_a["interface_debris"], 3),
+          "shear", round(_a["shear_grad"], 3),
+          "hf_hot", round(_a["hf_frac_hot"], 3),
+          "ledger_resid", f"{_a['ledger_energy_residual_max']:.1e}")
+print("Gap sign survives refinement; absolutes scheme-dependent. "
+      "Ledger exact, not conserved. Toy only.")

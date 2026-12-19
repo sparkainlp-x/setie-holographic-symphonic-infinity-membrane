@@ -300,3 +300,61 @@ def test_v100_cooling_and_proxy_trap():
     assert cool["cryst_hot"] >= base["cryst_hot"] + 0.30
     assert base["balanced"] >= proxy["balanced"] + 0.08
     assert proxy["cryst_cold"] >= 0.95
+
+
+def test_v110_ledger_exact_not_conserved():
+    from collision import collision_arm
+    a = collision_arm(range(4500000, 4500032),
+                      spin_cold=0.3, spin_hot=-0.3)
+    # exact accounting, machine-precision residual, periodic
+    # boundary leak ~0, but energy explicitly NOT conserved
+    assert a["ledger_energy_residual_max"] <= 1e-12
+    assert a["ledger_momentum_residual_max"] <= 1e-12
+    assert a["boundary_leak_max"] <= 1e-12
+    assert abs(a["energy_delta"]) >= 0.03
+    assert a["noise_work"] >= 0.30 and a["det_work"] <= -0.30
+    # HF probe injection is ledgered too
+    p = collision_arm(range(4500000, 4500032), cooling=True,
+                      hf_probe_amp=0.8)
+    assert p["ledger_energy_residual_max"] <= 1e-12
+    assert p["checker_amp_hot"] >= 0.08
+
+
+def test_v110_grid_dt_gap_persists():
+    from collision import collision_arm
+    seeds = range(4500000, 4500048)
+    for kw in ({"n": 30, "layout": "junction_dose"},
+               {"substeps": 2},
+               {"substeps": 2, "inertia_dt_scale": False}):
+        m = collision_arm(seeds, spin_cold=0.3, spin_hot=0.3, **kw)
+        o = collision_arm(seeds, spin_cold=0.3, spin_hot=-0.3, **kw)
+        assert m["crystallized"] >= o["crystallized"] + 0.01
+        assert o["interface_debris"] >= m["interface_debris"] + 0.03
+
+
+def test_v110_latency_vs_coupling_and_spin_controls():
+    from collision import collision_arm, collision_run
+    # observer telemetry latency: state bit-identical at any lag
+    for lat in (1, 3, 10):
+        diff = max(float(np.max(np.abs(
+            collision_run(s, observer=True, observer_latency=lat)["x"]
+            - collision_run(s)["x"]))) for s in range(4500000, 4500016))
+        assert diff == 0.0
+    seeds = range(4500000, 4500048)
+    opp = collision_arm(seeds, spin_cold=0.3, spin_hot=-0.3)
+    const_mean = collision_arm(seeds, spin_cold=0.3, spin_hot=-0.3,
+                               spin_mode="constant_mean")
+    # debris mostly weak mean coupling; shear oscillation-specific
+    assert const_mean["interface_debris"] >= opp["interface_debris"] - 0.01
+    assert const_mean["shear_grad"] <= opp["shear_grad"] - 0.03
+    # coupling gain moves debris more than coupling delay
+    g75 = collision_arm(seeds, spin_cold=0.3, spin_hot=0.3,
+                        portal_gain=0.75)
+    g300 = collision_arm(seeds, spin_cold=0.3, spin_hot=0.3,
+                         portal_gain=3.0)
+    match = collision_arm(seeds, spin_cold=0.3, spin_hot=0.3)
+    delay5 = collision_arm(seeds, spin_cold=0.3, spin_hot=0.3,
+                           portal_delay=5)
+    assert (g75["interface_debris"] - g300["interface_debris"]
+            > abs(delay5["interface_debris"]
+                  - match["interface_debris"]))
