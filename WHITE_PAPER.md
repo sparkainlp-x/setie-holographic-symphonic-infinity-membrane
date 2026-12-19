@@ -6,9 +6,9 @@
 ### SETIE are Faggin waves: meaning carried, not computed
 
 Jean-Francois Brisson, Spark AI NLP, Fredericton, New Brunswick, Canada
-Disability-led. 19 December 2026. White paper revision 2, incorporating
-the v0.8 hardening audit (repository main f31c953; v0.7 baseline
-616f784) and an external French critique of 19 December 2026.
+Disability-led. 19 December 2026. White paper revision 3 (final notation/table cleanup), incorporating
+the v0.8 hardening audit (code main f31c953; v0.7 baseline 616f784)
+and external French critiques of 19 December 2026.
 Measured. Not claimed. No one left behind.
 
 > Classical toy simulation / metaphor ONLY. No claim about consciousness,
@@ -17,8 +17,12 @@ Measured. Not claimed. No one left behind.
 > work is a scenario label, not a prediction.
 
 ## Abstract
-SETIE is one falsifiable classical toy framework joining measured
-membrane laws: wave carriers, self-knowing broadcast, competing schedule
+SETIE is one falsifiable classical toy framework: one code base, one
+state update (3.3), and one read-only telemetry layer (3.4). Its
+sub-laws are not independent theories; they are named components of
+that single update, each isolated by ablation or a matched control
+(section 5), and its metaphors are labels for those components, not
+additional mechanisms. The components join measured membrane laws: wave carriers, self-knowing broadcast, competing schedule
 programs, gated frame portals, shape-to-sound mapping, geometric
 locality, crystallize events, generational diversity, weak-site repair,
 membrane vibration, shared-latent correlation, and hexagon junctions.
@@ -40,6 +44,10 @@ Attribution: Faggin is a source of framing, not a co-author,
 collaborator, or endorser of this work.
 
 ## 2. One concept englobing all
+One framework, many named components: every bullet below maps to a
+term, control, or telemetry definition in section 3 and to an ablation
+or matched control in section 5. No bullet adds a mechanism beyond
+the single state update.
 - Wave: carriers, non-oracle broadcast, scattered >> clustered.
 - Consciousness (metaphor): self-knowing; observer alone exactly 0.
 - Schedule DNA: competing allocation; schedule scaffold, not shortcut.
@@ -69,6 +77,7 @@ telemetry (3.4), which has zero write access to the state.
 
 ### 3.1 Canonical parameters
 | Symbol | Meaning | Canonical value |
+| --- | --- | --- |
 | C | membranes | 4 |
 | N | sites per side, per membrane | 20 (400 sites/membrane) |
 | T | steps per run (STEPS) | 30 |
@@ -103,7 +112,9 @@ broadcast. Buffer u(t) = cross_mean(u(t-1)), then u_i(t) = x_i(t) on
 carrier sites. With vibration gain
 V(t) = 1 + vib_amp * exp(-vib_damping*t) * sin(2*pi*vib_freq*t),
 the broadcast field is
-  g(t) = G * f * V(t) * u(t-age)   if knowing, else 0.
+```
+g_i(t) = G * f * V(t) * u_i(t - age)   if knowing, else 0
+```
 Note g is a field over all sites, scaled by f; it is not restricted
 to carrier sites on receipt, only on emission.
 
@@ -114,17 +125,21 @@ the final city pattern h; champion dwell (2,2,2,24), total 30).
 Let P_i(t) be the portal field: partner alignment across the other
 C-1 membranes, clipped at 0 when gated, raw when open, 0 when off,
 times portal_gain and h_i, on portal sites only. Let R_i(t) be the
-reward: shared = love*g(t) + 0.5*love*P_i(t); proxy =
-love*sign(mean_geometry(x(t))_i); individual = love*k_pin*h_i on
+reward: shared R_i(t) = love * g_i(t) + 0.5 * love * P_i(t);
+proxy R_i(t) = love * sign(mean_geometry(x(t))_i);
+individual R_i(t) = love * k_pin * h_i on
 carrier sites only; none = 0. Let det_eff = lock_det if the avatar
 is locked, else det. Then, for every site i:
-  field_i(t) = beta_i * mean_geometry(x(t))_i
-             + c_i * k_pin * h_stage,i(t)
-             + c_against,i * k_pin * (-h_i)
-             + g_i(t) + P_i(t) + det_eff * x_i(t)
-             - 4 * c_res * h_i + R_i(t)
-  x_i(t+1) = tanh(field_i(t) + inertia * (x_i(t) - x_i(t-1)))
+```
+field_i(t) = beta_i * mean_geometry(x(t))_i
+           + c_i * k_pin * h_stage,i(t)
+           + c_against,i * k_pin * (-h_i)
+           + g_i(t) + P_i(t) + det_eff * x_i(t)
+           - 4 * c_res * h_i + R_i(t)
+x_i(t + 1) = tanh(field_i(t)
+                  + inertia * (x_i(t) - x_i(t - 1)))
              + eta_i(t)
+```
 where c_i in {0,1} is the carrier mask and c_against,i the
 agents-against mask (fraction f_against, default 0). Every term is
 dimensionless; field_i is a pre-activation, not a physical field.
@@ -137,18 +152,26 @@ the rest of the run (det_eff switches to lock_det; after carrier
 removal, locked runs keep carrier pinning, unlocked runs do not).
 
 ### 3.4 Telemetry (read-only)
-  crystallized(t) = mean_i( |x_i(t) - h_i| < 0.20 )
-  source_overlap  = mean_i( sign(x_i) = sign(h_i) ), sign(0) = 0
-                    counts as neither source nor wrong;
-                    sign_tie_frac is reported separately
-  self_knowing_carriers = mean over carrier sites of |x_i - h_i| < 0.20
-  event = crystallized >= EVENT_THETA sustained 2 consecutive steps;
-          latency = first step completing the sustained pair
-  melody = crystallized trajectory quantized to the 8-note scale
-           [0,2,4,5,7,9,11,12]; unique_notes, interval_entropy,
-           final_note are descriptive only, never fitness
-  higher_state = crystallized * (unique_notes/8) * (final_note/12)
-  sign_entropy, wrong_overlap, order = mean|x_i| as in code.
+```
+crystallized(t) = mean_i( |x_i(t) - h_i| < 0.20 )
+source_overlap  = mean_i( sign(x_i) == sign(h_i) )
+                  sign(0) = 0 counts as neither source nor wrong;
+                  sign_tie_frac is reported separately
+self_knowing_carriers
+                = mean over carrier sites of ( |x_i - h_i| < 0.20 )
+event           = crystallized >= EVENT_THETA, sustained
+                  2 consecutive steps; latency = first step
+                  completing the sustained pair
+melody          = crystallized trajectory quantized to the
+                  8-note scale [0, 2, 4, 5, 7, 9, 11, 12];
+                  unique_notes, interval_entropy, final_note
+                  are descriptive only, never fitness
+higher_state    = crystallized * (unique_notes / 8)
+                  * (final_note / 12)
+order           = mean_i( |x_i| )
+sign_entropy and wrong_overlap are as defined in
+entropy_metrics (Appendix B).
+```
 Observer flag only counts observed steps; the trajectory is
 bit-identical with and without it (v0.8, max state diff exactly 0.0
 over 192 seeds/split).
@@ -188,7 +211,8 @@ Shared latent theta uniform on [0, 2*pi); outcomes
 A = sign(cos(theta-a)), B = -sign(cos(theta-b)), with sign(0) mapped
 to +1 in this module only. This is a local hidden-variable model:
 same-setting correlation -1.000, no-signaling marginal shift 0.000,
-correlation triangular in |a-b| (E(pi/4) = -0.499/-0.500), not the
+correlation triangular in the setting difference |a - b|
+(E(pi / 4) = -0.499 / -0.500), not the
 quantum singlet cosine (-0.707). CHSH: exact classical ceiling
 S_exact = 2.000; empirical |S| = 2.001 (v0.5/v0.6) is finite-sample
 Monte Carlo noise, reported with SE_mc and flagged, never a bound
@@ -324,6 +348,7 @@ situation de handicap. Mesuré. Pas réclamé. Personne laissée derrière.
 
 ## Appendix A. Version history and seed provenance
 | Version | Claims (primary + robustness) | Seeds/arm/split | Scored seed ranges |
+| --- | --- | --- | --- |
 | v0.1 | 12/14 + 12/14 | 48 | 800000s / 900000s |
 | v0.2 | 14/14 + 14/14 | 96 | 1000000s / 1100000s |
 | v0.3 | 11/12 + 11/12 | 96 | 2000000s / 2100000s |
@@ -338,13 +363,121 @@ Historical FAILs: v0.1 locality/schedule, v0.3 stochastic resonance,
 v0.5 quantum-like CHSH/cosine. They stay FAIL forever; corrected
 versions repeat the surviving bars exactly on fresh seeds.
 
+## Appendix B. Code excerpt — line verification against section 3
+Verbatim excerpt from setie.py at code main f31c953 (only leading
+blank lines trimmed). Mapping: cryst_of is crystallized (3.4);
+eta is the rho noise (3.3); u / u_age / vib_gain / bcast are the
+non-oracle broadcast g_i(t) (3.2); target, portal_field, field and
+the reward branches are h_stage, P_i(t), field_i(t) and R_i(t),
+including proxy R_i(t) = love * sign(mean_geometry(x(t))_i) (3.3);
+x_new is x_i(t + 1) = tanh(field_i(t) + inertia * (x_i(t) -
+x_i(t - 1))) + eta_i(t), with det_eff * x_i(t) inside field (3.3);
+traj.append is telemetry after the update, and the observer flag
+only increments a counter (3.4). crystallize_event, melody and
+entropy_metrics below define event, melody, sign_entropy,
+source_overlap, wrong_overlap, sign_tie_frac and
+order = mean_i( |x_i| ) (3.4).
+
+Update loop (setie.py lines 219-268):
+```python
+    def cryst_of(xx):
+        return float(np.mean(np.abs(xx - h) < 0.20))
+
+    u_hist = [np.zeros((C, N, N))]
+    x_prev = x.copy()
+    traj, observed = [], 0
+    locked, lock_step = False, None
+    for t in range(STEPS):
+        if observer:
+            observed += 1
+        eta = sigma * (np.sqrt(rho) * r_noise.standard_normal()
+                       + np.sqrt(1 - rho)
+                       * r_noise.standard_normal((C, N, N)))
+        u = cross_mean(u_hist[-1]); u[pin] = x[pin]
+        u_hist.append(u)
+        u_age = u_hist[max(0, len(u_hist) - 1 - age)]
+        # Membrane vibration: periodic modulation of knowing-broadcast
+        # gain. Amplitude decays with vib_damping; large amplitude is
+        # flood (gain reverses sign in troughs), not higher state.
+        vib_gain = 1.0 + vib_amp * np.exp(-vib_damping * t) * np.sin(
+            2.0 * np.pi * vib_freq * t)
+        bcast = G * f * vib_gain * u_age if knowing else 0.0
+        target = stage_pattern(stage_at[t], h)
+        aligned = x * h
+        partner = (aligned.sum(0, keepdims=True) - aligned) / (C - 1)
+        if portal_mode == "gated":
+            partner = np.maximum(partner, 0.0)
+        elif portal_mode == "none":
+            partner = np.zeros_like(partner)
+        elif portal_mode != "open":
+            raise ValueError(portal_mode)
+        portal_field = np.where(portal, portal_gain * partner * h, 0.0)
+        field = (beta * mean_fn(x)
+                 + np.where(pin, k_pin * target, 0.0)
+                 + np.where(pin_ag, k_pin * (-h), 0.0)
+                 + bcast + portal_field
+                 + (lock_det if locked else det) * x - 4.0 * c * h)
+        if reward == "shared":
+            field = field + love * bcast + 0.5 * love * portal_field
+        elif reward == "proxy":
+            field = field + love * np.sign(mean_fn(x))
+        elif reward == "individual":
+            field = field + np.where(pin, love * k_pin * h, 0.0)
+        elif reward != "none":
+            raise ValueError(reward)
+        x_new = np.tanh(field + inertia * (x - x_prev)) + eta
+        x_prev, x = x, x_new
+        traj.append(cryst_of(x))
+        if avatar_lock and not locked and traj[-1] >= lock_theta:
+            locked, lock_step = True, t + 1
+```
+
+Telemetry helpers (setie.py lines 84-117):
+```python
+def crystallize_event(traj, theta=EVENT_THETA, dur=2):
+    run_ = 0
+    for i, v in enumerate(traj):
+        run_ = run_ + 1 if v >= theta else 0
+        if run_ >= dur:
+            return True, i - dur + 2
+    return False, None
+
+
+SCALE = [0, 2, 4, 5, 7, 9, 11, 12]
+
+
+def melody(traj):
+    idx = np.clip((np.asarray(traj) * len(SCALE)).astype(int),
+                  0, len(SCALE) - 1)
+    notes = [SCALE[i] for i in idx]
+    intervals = np.diff(notes)
+    _, counts = np.unique(intervals, return_counts=True)
+    p = counts / counts.sum()
+    ent = float(-np.sum(p * np.log2(p))) if len(p) > 1 else 0.0
+    return {"notes": notes, "unique_notes": int(len(set(notes))),
+            "interval_entropy": ent, "final_note": int(notes[-1])}
+
+
+def entropy_metrics(x, h):
+    # sign tie guard: exact zeros are neither source nor wrong source
+    signs = np.sign(x)
+    p = float(np.mean(signs > 0)); eps = 1e-12
+    return {"sign_entropy": float(-(p * np.log2(p + eps)
+                                    + (1 - p) * np.log2(1 - p + eps))),
+            "source_overlap": float(np.mean(signs == np.sign(h))),
+            "wrong_overlap": float(np.mean((signs == -np.sign(h)) & (signs != 0))),
+            "sign_tie_frac": float(np.mean(signs == 0)),
+            "order": float(np.mean(np.abs(x)))}
+```
+
+
 ## References
-- SETIE repo: https://github.com/sparkainlp-x/setie-holographic-symphonic-infinity-membrane (main f31c953)
+- SETIE repo: https://github.com/sparkainlp-x/setie-holographic-symphonic-infinity-membrane (code main f31c953; white paper in WHITE_PAPER.md)
 - DNA Euclid: https://github.com/sparkainlp-x/dna-euclid-scheduled-membrane (dd63754)
 - Joint observer: https://github.com/sparkainlp-x/joint-membrane-observer (c98a1a2)
 - Awakening: https://github.com/sparkainlp-x/awakening-membrane-2027 (a0bae5d)
 - SETI wave: https://github.com/sparkainlp-x/seti-wave-membrane (ca86027)
-- Profile: https://github.com/sparkainlp-x (v9, 9e49b62)
+- Profile: https://github.com/sparkainlp-x (v10, ed94000)
 - Spark AI Matrix Zenodo: https://zenodo.org/records/23644437
 - Cultural continuity note: https://zenodo.org/records/24784428
 - Site: sparkainlpx.xyz
