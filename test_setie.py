@@ -358,3 +358,50 @@ def test_v110_latency_vs_coupling_and_spin_controls():
     assert (g75["interface_debris"] - g300["interface_debris"]
             > abs(delay5["interface_debris"]
                   - match["interface_debris"]))
+
+
+def test_v120_network_beats_isolated_observer():
+    from network import network_arm, network_run
+    seeds = range(4700000, 4700048)
+    ring = network_arm(seeds, topology="ring", portals=0.30)
+    iso = network_arm(seeds, topology="isolated", portals=0.30)
+    assert ring["crystallized"] >= iso["crystallized"] + 0.04
+    diff = max(float(np.max(np.abs(
+        network_run(s, observer=True, portals=0.30)["x"]
+        - network_run(s, portals=0.30)["x"])))
+        for s in range(4700000, 4700016))
+    assert diff == 0.0
+    assert network_arm(seeds, topology="ring", layout="none",
+                       portals=0.30)["event"] == 0.0
+
+
+def test_v120_smalltown_inclusion_and_resilience():
+    from network import network_arm
+    seeds = range(4700000, 4700048)
+    incl = network_arm(seeds, topology="ring", smalltown_sigma=0.20,
+                       portals=0.30)
+    excl = network_arm(seeds, topology="smalltown_excluded",
+                       smalltown_sigma=0.20, portals=0.30)
+    boost = network_arm(seeds, topology="ring", smalltown_sigma=0.20,
+                        carrier_boost_node=5, portals=0.30)
+    assert incl["smalltown"] >= excl["smalltown"] + 0.02
+    assert boost["smalltown"] >= incl["smalltown"] + 0.04
+    star_fail = network_arm(seeds, topology="star", fail_node=0,
+                            fail_step=5, portals=0.30)
+    mesh_fail = network_arm(seeds, topology="mesh", fail_node=0,
+                            fail_step=5, portals=0.30)
+    assert mesh_fail["crystallized"] >= star_fail["crystallized"] + 0.03
+
+
+def test_v130_locality_and_bigger_single_honest():
+    from network import network_arm
+    seeds = range(4900000, 4900048)
+    ring = network_arm(seeds, topology="ring", portals=0.30)
+    glob = network_arm(seeds, topology="ring", routing="global",
+                       portals=0.30)
+    mesh = network_arm(seeds, topology="mesh", portals=0.30)
+    big = network_arm(seeds, topology="isolated", k=1, n=49)
+    # locality sufficient; bigger single wins simple pattern (FAIL kept)
+    assert abs(glob["crystallized"] - ring["crystallized"]) <= 0.01
+    assert abs(glob["crystallized"] - mesh["crystallized"]) <= 0.01
+    assert big["crystallized"] >= ring["crystallized"] + 0.10

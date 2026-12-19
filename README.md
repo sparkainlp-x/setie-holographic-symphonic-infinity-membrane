@@ -259,6 +259,32 @@ Notebook: `setie_notebook.ipynb` (runnable cells, verified).
   caught: v0.9 K7 proxy won the mean while hot stayed trapped;
   balanced/hot reported alongside every mean since.
 
+- v0.12.0 holographic network metaphor: **11/14 + 11/14**,
+  96/arm fresh seeds (`network.py`, 6 membrane nodes/cities,
+  gated portal links 30%). Ring 0.749/0.750 > isolated 0.674,
+  star hub 0.767, mesh 0.751, gated > open 0.735, neighbour
+  routing > random 0.738/0.734; small-town node (sigma 0.20)
+  included 0.466 vs excluded 0.417/0.415, carrier-boosted
+  0.543/0.546; hub failure step 5: mesh 0.683/0.684 and ring
+  0.683 >> star 0.621/0.620; observer diff exactly 0.0, f=0
+  event 0, proxy/clustered traps kept. FAILs kept forever: N5
+  global routing beats neighbour (global 0.751 = mesh exactly),
+  N11 network beats bigger single (big 49x49 simple-pattern
+  0.927 >> ring), N12 pair-latent correlation +0.05 (measured
+  +0.004/+0.008).
+- v0.13.0 corrected network laws: **14/14 + 14/14 (100%)**,
+  tests 36/36, fresh seeds 4900000+/5000000+. Locality is
+  sufficient routing (|global-ring| <= 0.01, global = mesh by
+  construction); bigger single wins the simple pattern
+  (0.926/0.927) while the network wins inclusion/resilience
+  (small-town included, mesh/ring survive hub failure); pair
+  latent is correlation without gain (|corr diff| <= 0.02,
+  |cryst diff| <= 0.01). Law (toy): connecting nodes beats
+  isolating them, a hub helps until it fails, mesh/ring survive
+  failure, including the small town and routing carriers to it
+  lifts it — but a bigger single still wins a simple pattern.
+  Toy/metaphor only; no quantum-network/entanglement claim.
+
 ## Science kit
 
 [`science-kit/`](science-kit/README.md) packages the actual

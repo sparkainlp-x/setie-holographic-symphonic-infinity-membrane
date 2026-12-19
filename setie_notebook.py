@@ -126,3 +126,27 @@ for _name, _kw in [
           "ledger_resid", f"{_a['ledger_energy_residual_max']:.1e}")
 print("Gap sign survives refinement; absolutes scheme-dependent. "
       "Ledger exact, not conserved. Toy only.")
+
+print("--- v0.12/v0.13 holographic network (toy) ---")
+from network import network_arm as _narm
+_nseeds = range(4700000, 4700024)
+for _name, _kw in [
+        ("isolated", {"topology": "isolated"}),
+        ("ring", {"topology": "ring"}),
+        ("star_hub", {"topology": "star"}),
+        ("mesh", {"topology": "mesh"}),
+        ("smalltown_excluded", {"topology": "smalltown_excluded",
+                                "smalltown_sigma": 0.20}),
+        ("smalltown_included", {"topology": "ring",
+                                "smalltown_sigma": 0.20}),
+        ("star_hub_fail", {"topology": "star", "fail_node": 0,
+                           "fail_step": 5}),
+        ("mesh_hub_fail", {"topology": "mesh", "fail_node": 0,
+                           "fail_step": 5}),
+        ("big_single_49", {"topology": "isolated", "k": 1, "n": 49})]:
+    _a = _narm(_nseeds, portals=0.30, **_kw)
+    print(_name, "cryst", round(_a["crystallized"], 3),
+          "min_node", round(_a["min_node"], 3),
+          "smalltown", round(_a["smalltown"], 3))
+print("Network wins inclusion/resilience; bigger single wins the "
+      "simple pattern. Toy only, no quantum-network claim.")
