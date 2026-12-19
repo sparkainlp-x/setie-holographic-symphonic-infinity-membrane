@@ -1,0 +1,1024 @@
+{
+ "primary": {
+  "claims": {
+   "U1": true,
+   "U2": true,
+   "U3": true,
+   "U4": true,
+   "U5": true,
+   "U6": true,
+   "U7": true,
+   "U8": true,
+   "U9": true,
+   "U10": true,
+   "U11": true,
+   "U12": true,
+   "U13": true,
+   "U14": true
+  },
+  "pass": 14,
+  "arms": {
+   "full": {
+    "crystallized": 0.7087,
+    "order": 0.8978,
+    "event": 1.0,
+    "censored_latency": 23.6146,
+    "unique_notes": 6.0417,
+    "interval_entropy": 0.7911,
+    "final_note": 9.0833,
+    "sign_entropy": 0.9868,
+    "source_overlap": 0.7821,
+    "wrong_overlap": 0.2179,
+    "locked": 1.0
+   },
+   "f0": {
+    "crystallized": 0.0,
+    "order": 0.8958,
+    "event": 0.0,
+    "censored_latency": 35.0,
+    "unique_notes": 1.0,
+    "interval_entropy": 0.0,
+    "final_note": 0.0,
+    "sign_entropy": 0.9955,
+    "source_overlap": 0.0,
+    "wrong_overlap": 1.0,
+    "locked": 0.0
+   },
+   "observer": {
+    "crystallized": 0.7087,
+    "order": 0.8978,
+    "event": 1.0,
+    "censored_latency": 23.6146,
+    "unique_notes": 6.0417,
+    "interval_entropy": 0.7911,
+    "final_note": 9.0833,
+    "sign_entropy": 0.9868,
+    "source_overlap": 0.7821,
+    "wrong_overlap": 0.2179,
+    "locked": 1.0
+   },
+   "no_knowing": {
+    "crystallized": 0.1846,
+    "order": 0.7829,
+    "event": 0.0,
+    "censored_latency": 35.0,
+    "unique_notes": 2.0104,
+    "interval_entropy": 0.2179,
+    "final_note": 2.0208,
+    "sign_entropy": 0.9927,
+    "source_overlap": 0.2881,
+    "wrong_overlap": 0.7119,
+    "locked": 0.0
+   },
+   "no_repair": {
+    "crystallized": 0.6827,
+    "order": 0.8626,
+    "event": 0.9896,
+    "censored_latency": 25.5208,
+    "unique_notes": 5.9896,
+    "interval_entropy": 0.7867,
+    "final_note": 8.9792,
+    "sign_entropy": 0.9895,
+    "source_overlap": 0.8233,
+    "wrong_overlap": 0.1767,
+    "locked": 0.9896
+   },
+   "random_repair": {
+    "crystallized": 0.67,
+    "order": 0.8709,
+    "event": 0.9896,
+    "censored_latency": 26.3646,
+    "unique_notes": 5.9583,
+    "interval_entropy": 0.7836,
+    "final_note": 8.9167,
+    "sign_entropy": 0.9883,
+    "source_overlap": 0.7943,
+    "wrong_overlap": 0.2057,
+    "locked": 1.0
+   },
+   "open": {
+    "crystallized": 0.4344,
+    "order": 0.806,
+    "event": 0.0,
+    "censored_latency": 35.0,
+    "unique_notes": 3.9479,
+    "interval_entropy": 0.5617,
+    "final_note": 4.9688,
+    "sign_entropy": 0.9874,
+    "source_overlap": 0.5742,
+    "wrong_overlap": 0.4258,
+    "locked": 0.0
+   },
+   "no_portal": {
+    "crystallized": 0.6431,
+    "order": 0.8885,
+    "event": 0.9792,
+    "censored_latency": 26.625,
+    "unique_notes": 5.8021,
+    "interval_entropy": 0.7685,
+    "final_note": 8.6042,
+    "sign_entropy": 0.9845,
+    "source_overlap": 0.7233,
+    "wrong_overlap": 0.2767,
+    "locked": 1.0
+   },
+   "proxy": {
+    "crystallized": 0.156,
+    "order": 0.9309,
+    "event": 0.0,
+    "censored_latency": 35.0,
+    "unique_notes": 1.9792,
+    "interval_entropy": 0.258,
+    "final_note": 1.9167,
+    "sign_entropy": 0.9912,
+    "source_overlap": 0.2112,
+    "wrong_overlap": 0.7888,
+    "locked": 0.0
+   },
+   "individual": {
+    "crystallized": 0.4574,
+    "order": 0.7919,
+    "event": 0.0,
+    "censored_latency": 35.0,
+    "unique_notes": 4.1146,
+    "interval_entropy": 0.5861,
+    "final_note": 5.25,
+    "sign_entropy": 0.9816,
+    "source_overlap": 0.5973,
+    "wrong_overlap": 0.4027,
+    "locked": 0.0
+   },
+   "euclid": {
+    "crystallized": 0.7267,
+    "order": 0.8878,
+    "event": 1.0,
+    "censored_latency": 22.0625,
+    "unique_notes": 6.1771,
+    "interval_entropy": 0.8022,
+    "final_note": 9.3542,
+    "sign_entropy": 0.9835,
+    "source_overlap": 0.8167,
+    "wrong_overlap": 0.1833,
+    "locked": 1.0
+   },
+   "long": {
+    "crystallized": 0.3092,
+    "order": 0.7638,
+    "event": 0.0,
+    "censored_latency": 35.0,
+    "unique_notes": 2.9688,
+    "interval_entropy": 0.4012,
+    "final_note": 3.9167,
+    "sign_entropy": 0.9905,
+    "source_overlap": 0.4527,
+    "wrong_overlap": 0.5473,
+    "locked": 0.0
+   },
+   "shuffled": {
+    "crystallized": 0.7109,
+    "order": 0.8985,
+    "event": 1.0,
+    "censored_latency": 23.4375,
+    "unique_notes": 6.0625,
+    "interval_entropy": 0.7928,
+    "final_note": 9.125,
+    "sign_entropy": 0.9868,
+    "source_overlap": 0.7841,
+    "wrong_overlap": 0.2159,
+    "locked": 1.0
+   },
+   "static": {
+    "crystallized": 0.7499,
+    "order": 0.909,
+    "event": 1.0,
+    "censored_latency": 18.5312,
+    "unique_notes": 6.4896,
+    "interval_entropy": 0.828,
+    "final_note": 9.9792,
+    "sign_entropy": 0.9871,
+    "source_overlap": 0.8152,
+    "wrong_overlap": 0.1848,
+    "locked": 1.0
+   },
+   "age8": {
+    "crystallized": 0.5139,
+    "order": 0.7985,
+    "event": 0.0,
+    "censored_latency": 35.0,
+    "unique_notes": 4.6458,
+    "interval_entropy": 0.653,
+    "final_note": 6.2917,
+    "sign_entropy": 0.9872,
+    "source_overlap": 0.6628,
+    "wrong_overlap": 0.3372,
+    "locked": 0.1354
+   },
+   "det": {
+    "crystallized": 0.6202,
+    "order": 0.8766,
+    "event": 0.9583,
+    "censored_latency": 27.5625,
+    "unique_notes": 5.4479,
+    "interval_entropy": 0.7341,
+    "final_note": 7.8958,
+    "sign_entropy": 0.9853,
+    "source_overlap": 0.7047,
+    "wrong_overlap": 0.2953,
+    "locked": 1.0
+   },
+   "avatar_rm": {
+    "crystallized": 0.7087,
+    "order": 0.8978,
+    "event": 1.0,
+    "censored_latency": 23.6146,
+    "unique_notes": 6.0417,
+    "interval_entropy": 0.7911,
+    "final_note": 9.0833,
+    "sign_entropy": 0.9868,
+    "source_overlap": 0.7821,
+    "wrong_overlap": 0.2179,
+    "locked": 1.0,
+    "post_final": 0.6267,
+    "dip_rate": 0.0,
+    "recovered_rate": 1.0
+   },
+   "unlocked_rm": {
+    "crystallized": 0.6916,
+    "order": 0.8548,
+    "event": 1.0,
+    "censored_latency": 23.6146,
+    "unique_notes": 6.0104,
+    "interval_entropy": 0.7885,
+    "final_note": 9.0208,
+    "sign_entropy": 0.9878,
+    "source_overlap": 0.8078,
+    "wrong_overlap": 0.1922,
+    "locked": 0.0,
+    "post_final": 0.4689,
+    "dip_rate": 1.0,
+    "recovered_rate": 0.0
+   },
+   "clustered": {
+    "crystallized": 0.2057,
+    "order": 0.8745,
+    "event": 0.0,
+    "censored_latency": 35.0,
+    "unique_notes": 2.0,
+    "interval_entropy": 0.2164,
+    "final_note": 2.0,
+    "sign_entropy": 0.9456,
+    "source_overlap": 0.2535,
+    "wrong_overlap": 0.7465,
+    "locked": 0.0
+   },
+   "against": {
+    "crystallized": 0.5882,
+    "order": 0.8526,
+    "event": 0.5521,
+    "censored_latency": 31.1979,
+    "unique_notes": 5.2396,
+    "interval_entropy": 0.7137,
+    "final_note": 7.4792,
+    "sign_entropy": 0.9883,
+    "source_overlap": 0.7045,
+    "wrong_overlap": 0.2955,
+    "locked": 0.6875
+   },
+   "common": {
+    "crystallized": 0.4179,
+    "order": 0.7947,
+    "event": 0.0,
+    "censored_latency": 35.0,
+    "unique_notes": 3.875,
+    "interval_entropy": 0.5482,
+    "final_note": 4.875,
+    "sign_entropy": 0.985,
+    "source_overlap": 0.5571,
+    "wrong_overlap": 0.4429,
+    "locked": 0.0
+   },
+   "f005": {
+    "crystallized": 0.1144,
+    "order": 0.8051,
+    "event": 0.0,
+    "censored_latency": 35.0,
+    "unique_notes": 1.3125,
+    "interval_entropy": 0.0714,
+    "final_note": 0.625,
+    "sign_entropy": 0.992,
+    "source_overlap": 0.1951,
+    "wrong_overlap": 0.8049,
+    "locked": 0.0
+   },
+   "f014": {
+    "crystallized": 0.8111,
+    "order": 0.9219,
+    "event": 1.0,
+    "censored_latency": 17.5938,
+    "unique_notes": 7.0,
+    "interval_entropy": 0.87,
+    "final_note": 11.0,
+    "sign_entropy": 0.9916,
+    "source_overlap": 0.8705,
+    "wrong_overlap": 0.1295,
+    "locked": 1.0
+   },
+   "base": {
+    "crystallized": 0.1507,
+    "order": 0.6902,
+    "event": 0.0,
+    "censored_latency": 35.0,
+    "unique_notes": 2.0,
+    "interval_entropy": 0.2415,
+    "final_note": 2.0,
+    "sign_entropy": 0.9942,
+    "source_overlap": 0.2733,
+    "wrong_overlap": 0.7267,
+    "locked": 0.0
+   },
+   "k_only": {
+    "crystallized": 0.4063,
+    "order": 0.7059,
+    "event": 0.0,
+    "censored_latency": 35.0,
+    "unique_notes": 3.875,
+    "interval_entropy": 0.5482,
+    "final_note": 4.875,
+    "sign_entropy": 0.9866,
+    "source_overlap": 0.6446,
+    "wrong_overlap": 0.3554,
+    "locked": 0.0
+   },
+   "r_only": {
+    "crystallized": 0.1741,
+    "order": 0.7847,
+    "event": 0.0,
+    "censored_latency": 35.0,
+    "unique_notes": 2.0,
+    "interval_entropy": 0.2164,
+    "final_note": 2.0,
+    "sign_entropy": 0.9931,
+    "source_overlap": 0.2746,
+    "wrong_overlap": 0.7254,
+    "locked": 0.0
+   },
+   "s_only": {
+    "crystallized": 0.1618,
+    "order": 0.689,
+    "event": 0.0,
+    "censored_latency": 35.0,
+    "unique_notes": 2.0,
+    "interval_entropy": 0.2239,
+    "final_note": 2.0,
+    "sign_entropy": 0.9941,
+    "source_overlap": 0.2881,
+    "wrong_overlap": 0.7119,
+    "locked": 0.0
+   }
+  },
+  "levels": {
+   "rock": 0.9078,
+   "plant": 0.7537,
+   "insect": 0.3703,
+   "animal": 0.7349,
+   "human": 0.6949
+  },
+  "boundary_corr": -0.9548,
+  "superadditivity": 0.268,
+  "evolve_plain": {
+   "champion": [
+    0.14409523584176137,
+    0.01731708020698701,
+    2.0,
+    0.2507612192789505
+   ],
+   "champion_fitness": 2.2103689326212272,
+   "unique_frac": 0.625,
+   "history": [
+    {
+     "gen": 0,
+     "best": 2.1035021430564758,
+     "unique_frac": 1.0
+    },
+    {
+     "gen": 1,
+     "best": 2.058419337593783,
+     "unique_frac": 0.8333333333333334
+    },
+    {
+     "gen": 2,
+     "best": 2.1739080065077716,
+     "unique_frac": 0.9166666666666666
+    },
+    {
+     "gen": 3,
+     "best": 2.188184497211832,
+     "unique_frac": 0.7916666666666666
+    },
+    {
+     "gen": 4,
+     "best": 2.2050275044084913,
+     "unique_frac": 0.5416666666666666
+    },
+    {
+     "gen": 5,
+     "best": 2.1919347762359616,
+     "unique_frac": 0.5
+    },
+    {
+     "gen": 6,
+     "best": 2.2271145342211858,
+     "unique_frac": 0.5833333333333334
+    },
+    {
+     "gen": 7,
+     "best": 2.201374302981028,
+     "unique_frac": 0.5
+    }
+   ]
+  },
+  "evolve_preserve": {
+   "champion": [
+    0.13544782570887978,
+    0.0,
+    2.0,
+    0.06452514448124338
+   ],
+   "champion_fitness": 2.24755976509836,
+   "unique_frac": 0.9166666666666666,
+   "history": [
+    {
+     "gen": 0,
+     "best": 2.1035021430564758,
+     "unique_frac": 1.0
+    },
+    {
+     "gen": 1,
+     "best": 2.058419337593783,
+     "unique_frac": 0.9166666666666666
+    },
+    {
+     "gen": 2,
+     "best": 2.123237912831127,
+     "unique_frac": 1.0
+    },
+    {
+     "gen": 3,
+     "best": 2.202008027036598,
+     "unique_frac": 0.9166666666666666
+    },
+    {
+     "gen": 4,
+     "best": 2.159622707768829,
+     "unique_frac": 1.0
+    },
+    {
+     "gen": 5,
+     "best": 2.233968969162879,
+     "unique_frac": 0.875
+    },
+    {
+     "gen": 6,
+     "best": 2.2288562193947685,
+     "unique_frac": 0.7916666666666666
+    },
+    {
+     "gen": 7,
+     "best": 2.2200956988283247,
+     "unique_frac": 0.8333333333333334
+    }
+   ]
+  },
+  "band": {
+   "mean": 0.4688802083333334,
+   "sd": 0.03740536199110716,
+   "median": 0.4709375,
+   "q05": 0.40421874999999996,
+   "q95": 0.51953125,
+   "histogram": [
+    0,
+    0,
+    1,
+    74,
+    21,
+    0,
+    0,
+    0
+   ],
+   "bimodality_coefficient": 0.36009959475842057
+  },
+  "insect_locality": 0.3703,
+  "insect_euclid": 0.3414
+ },
+ "robustness": {
+  "claims": {
+   "U1": true,
+   "U2": true,
+   "U3": true,
+   "U4": true,
+   "U5": true,
+   "U6": true,
+   "U7": true,
+   "U8": true,
+   "U9": true,
+   "U10": true,
+   "U11": true,
+   "U12": true,
+   "U13": true,
+   "U14": true
+  },
+  "pass": 14,
+  "arms": {
+   "full": {
+    "crystallized": 0.6976,
+    "order": 0.8972,
+    "event": 1.0,
+    "censored_latency": 23.7292,
+    "unique_notes": 6.0312,
+    "interval_entropy": 0.7902,
+    "final_note": 9.0625,
+    "sign_entropy": 0.9875,
+    "source_overlap": 0.7711,
+    "wrong_overlap": 0.2289,
+    "locked": 1.0
+   },
+   "f0": {
+    "crystallized": 0.0,
+    "order": 0.8964,
+    "event": 0.0,
+    "censored_latency": 35.0,
+    "unique_notes": 1.0,
+    "interval_entropy": 0.0,
+    "final_note": 0.0,
+    "sign_entropy": 0.9955,
+    "source_overlap": 0.0001,
+    "wrong_overlap": 0.9999,
+    "locked": 0.0
+   },
+   "observer": {
+    "crystallized": 0.6976,
+    "order": 0.8972,
+    "event": 1.0,
+    "censored_latency": 23.7292,
+    "unique_notes": 6.0312,
+    "interval_entropy": 0.7902,
+    "final_note": 9.0625,
+    "sign_entropy": 0.9875,
+    "source_overlap": 0.7711,
+    "wrong_overlap": 0.2289,
+    "locked": 1.0
+   },
+   "no_knowing": {
+    "crystallized": 0.1879,
+    "order": 0.7859,
+    "event": 0.0,
+    "censored_latency": 35.0,
+    "unique_notes": 2.0,
+    "interval_entropy": 0.2164,
+    "final_note": 2.0,
+    "sign_entropy": 0.991,
+    "source_overlap": 0.2908,
+    "wrong_overlap": 0.7092,
+    "locked": 0.0
+   },
+   "no_repair": {
+    "crystallized": 0.6674,
+    "order": 0.8556,
+    "event": 0.9479,
+    "censored_latency": 26.3958,
+    "unique_notes": 5.9271,
+    "interval_entropy": 0.7806,
+    "final_note": 8.8542,
+    "sign_entropy": 0.99,
+    "source_overlap": 0.813,
+    "wrong_overlap": 0.187,
+    "locked": 1.0
+   },
+   "random_repair": {
+    "crystallized": 0.6524,
+    "order": 0.8624,
+    "event": 0.9167,
+    "censored_latency": 27.2708,
+    "unique_notes": 5.8125,
+    "interval_entropy": 0.7695,
+    "final_note": 8.625,
+    "sign_entropy": 0.9895,
+    "source_overlap": 0.7826,
+    "wrong_overlap": 0.2174,
+    "locked": 0.9688
+   },
+   "open": {
+    "crystallized": 0.4301,
+    "order": 0.8084,
+    "event": 0.0,
+    "censored_latency": 35.0,
+    "unique_notes": 3.9896,
+    "interval_entropy": 0.5666,
+    "final_note": 5.0521,
+    "sign_entropy": 0.9885,
+    "source_overlap": 0.5693,
+    "wrong_overlap": 0.4307,
+    "locked": 0.0
+   },
+   "no_portal": {
+    "crystallized": 0.6337,
+    "order": 0.885,
+    "event": 0.9375,
+    "censored_latency": 27.2083,
+    "unique_notes": 5.6562,
+    "interval_entropy": 0.7543,
+    "final_note": 8.3125,
+    "sign_entropy": 0.9842,
+    "source_overlap": 0.7166,
+    "wrong_overlap": 0.2834,
+    "locked": 0.9688
+   },
+   "proxy": {
+    "crystallized": 0.1636,
+    "order": 0.933,
+    "event": 0.0,
+    "censored_latency": 35.0,
+    "unique_notes": 1.9688,
+    "interval_entropy": 0.2474,
+    "final_note": 1.9167,
+    "sign_entropy": 0.9904,
+    "source_overlap": 0.2181,
+    "wrong_overlap": 0.7819,
+    "locked": 0.0
+   },
+   "individual": {
+    "crystallized": 0.4538,
+    "order": 0.7938,
+    "event": 0.0,
+    "censored_latency": 35.0,
+    "unique_notes": 4.0833,
+    "interval_entropy": 0.5845,
+    "final_note": 5.1667,
+    "sign_entropy": 0.984,
+    "source_overlap": 0.5924,
+    "wrong_overlap": 0.4076,
+    "locked": 0.0
+   },
+   "euclid": {
+    "crystallized": 0.7125,
+    "order": 0.8849,
+    "event": 1.0,
+    "censored_latency": 22.2708,
+    "unique_notes": 6.0729,
+    "interval_entropy": 0.7937,
+    "final_note": 9.1458,
+    "sign_entropy": 0.9842,
+    "source_overlap": 0.8045,
+    "wrong_overlap": 0.1955,
+    "locked": 1.0
+   },
+   "long": {
+    "crystallized": 0.3157,
+    "order": 0.7678,
+    "event": 0.0,
+    "censored_latency": 35.0,
+    "unique_notes": 3.0,
+    "interval_entropy": 0.4124,
+    "final_note": 4.0,
+    "sign_entropy": 0.9912,
+    "source_overlap": 0.4583,
+    "wrong_overlap": 0.5417,
+    "locked": 0.0
+   },
+   "shuffled": {
+    "crystallized": 0.6993,
+    "order": 0.8975,
+    "event": 1.0,
+    "censored_latency": 23.5104,
+    "unique_notes": 6.0208,
+    "interval_entropy": 0.7894,
+    "final_note": 9.0417,
+    "sign_entropy": 0.9875,
+    "source_overlap": 0.7724,
+    "wrong_overlap": 0.2276,
+    "locked": 1.0
+   },
+   "static": {
+    "crystallized": 0.7362,
+    "order": 0.9065,
+    "event": 1.0,
+    "censored_latency": 18.7604,
+    "unique_notes": 6.2917,
+    "interval_entropy": 0.8117,
+    "final_note": 9.5833,
+    "sign_entropy": 0.9879,
+    "source_overlap": 0.8025,
+    "wrong_overlap": 0.1975,
+    "locked": 1.0
+   },
+   "age8": {
+    "crystallized": 0.5119,
+    "order": 0.8013,
+    "event": 0.0104,
+    "censored_latency": 34.9375,
+    "unique_notes": 4.6562,
+    "interval_entropy": 0.6574,
+    "final_note": 6.3125,
+    "sign_entropy": 0.9881,
+    "source_overlap": 0.6591,
+    "wrong_overlap": 0.3409,
+    "locked": 0.1146
+   },
+   "det": {
+    "crystallized": 0.6139,
+    "order": 0.8769,
+    "event": 0.8958,
+    "censored_latency": 28.1146,
+    "unique_notes": 5.3854,
+    "interval_entropy": 0.7281,
+    "final_note": 7.7708,
+    "sign_entropy": 0.9864,
+    "source_overlap": 0.6976,
+    "wrong_overlap": 0.3024,
+    "locked": 0.9583
+   },
+   "avatar_rm": {
+    "crystallized": 0.6976,
+    "order": 0.8972,
+    "event": 1.0,
+    "censored_latency": 23.7292,
+    "unique_notes": 6.0312,
+    "interval_entropy": 0.7902,
+    "final_note": 9.0625,
+    "sign_entropy": 0.9875,
+    "source_overlap": 0.7711,
+    "wrong_overlap": 0.2289,
+    "locked": 1.0,
+    "post_final": 0.6125,
+    "dip_rate": 0.0208,
+    "recovered_rate": 0.9792
+   },
+   "unlocked_rm": {
+    "crystallized": 0.6775,
+    "order": 0.8516,
+    "event": 1.0,
+    "censored_latency": 23.7292,
+    "unique_notes": 5.9479,
+    "interval_entropy": 0.7825,
+    "final_note": 8.8958,
+    "sign_entropy": 0.9883,
+    "source_overlap": 0.7945,
+    "wrong_overlap": 0.2055,
+    "locked": 0.0,
+    "post_final": 0.4522,
+    "dip_rate": 1.0,
+    "recovered_rate": 0.0
+   },
+   "clustered": {
+    "crystallized": 0.206,
+    "order": 0.8766,
+    "event": 0.0,
+    "censored_latency": 35.0,
+    "unique_notes": 2.0,
+    "interval_entropy": 0.2164,
+    "final_note": 2.0,
+    "sign_entropy": 0.9452,
+    "source_overlap": 0.2531,
+    "wrong_overlap": 0.7469,
+    "locked": 0.0
+   },
+   "against": {
+    "crystallized": 0.5775,
+    "order": 0.8499,
+    "event": 0.4688,
+    "censored_latency": 31.8125,
+    "unique_notes": 5.1875,
+    "interval_entropy": 0.7085,
+    "final_note": 7.375,
+    "sign_entropy": 0.9887,
+    "source_overlap": 0.6938,
+    "wrong_overlap": 0.3062,
+    "locked": 0.625
+   },
+   "common": {
+    "crystallized": 0.4154,
+    "order": 0.797,
+    "event": 0.0,
+    "censored_latency": 35.0,
+    "unique_notes": 3.8958,
+    "interval_entropy": 0.5517,
+    "final_note": 4.9062,
+    "sign_entropy": 0.9859,
+    "source_overlap": 0.5527,
+    "wrong_overlap": 0.4473,
+    "locked": 0.0
+   },
+   "f005": {
+    "crystallized": 0.1131,
+    "order": 0.8081,
+    "event": 0.0,
+    "censored_latency": 35.0,
+    "unique_notes": 1.2188,
+    "interval_entropy": 0.0473,
+    "final_note": 0.4375,
+    "sign_entropy": 0.9902,
+    "source_overlap": 0.1933,
+    "wrong_overlap": 0.8067,
+    "locked": 0.0
+   },
+   "f014": {
+    "crystallized": 0.8098,
+    "order": 0.9208,
+    "event": 1.0,
+    "censored_latency": 17.6562,
+    "unique_notes": 7.0,
+    "interval_entropy": 0.87,
+    "final_note": 11.0,
+    "sign_entropy": 0.9903,
+    "source_overlap": 0.8699,
+    "wrong_overlap": 0.1301,
+    "locked": 1.0
+   },
+   "base": {
+    "crystallized": 0.1524,
+    "order": 0.6948,
+    "event": 0.0,
+    "censored_latency": 35.0,
+    "unique_notes": 2.0,
+    "interval_entropy": 0.2239,
+    "final_note": 2.0,
+    "sign_entropy": 0.9926,
+    "source_overlap": 0.2731,
+    "wrong_overlap": 0.7269,
+    "locked": 0.0
+   },
+   "k_only": {
+    "crystallized": 0.4033,
+    "order": 0.7094,
+    "event": 0.0,
+    "censored_latency": 35.0,
+    "unique_notes": 3.875,
+    "interval_entropy": 0.5482,
+    "final_note": 4.875,
+    "sign_entropy": 0.9876,
+    "source_overlap": 0.6367,
+    "wrong_overlap": 0.3633,
+    "locked": 0.0
+   },
+   "r_only": {
+    "crystallized": 0.1775,
+    "order": 0.7878,
+    "event": 0.0,
+    "censored_latency": 35.0,
+    "unique_notes": 2.0,
+    "interval_entropy": 0.2239,
+    "final_note": 2.0,
+    "sign_entropy": 0.9914,
+    "source_overlap": 0.2772,
+    "wrong_overlap": 0.7228,
+    "locked": 0.0
+   },
+   "s_only": {
+    "crystallized": 0.1628,
+    "order": 0.6933,
+    "event": 0.0,
+    "censored_latency": 35.0,
+    "unique_notes": 2.0,
+    "interval_entropy": 0.2313,
+    "final_note": 2.0,
+    "sign_entropy": 0.9923,
+    "source_overlap": 0.2864,
+    "wrong_overlap": 0.7136,
+    "locked": 0.0
+   }
+  },
+  "levels": {
+   "rock": 0.9007,
+   "plant": 0.7457,
+   "insect": 0.3708,
+   "animal": 0.73,
+   "human": 0.6867
+  },
+  "boundary_corr": -0.9523,
+  "superadditivity": 0.2588,
+  "evolve_plain": {
+   "champion": [
+    0.13400796717521113,
+    0.0,
+    1.9724327743289352,
+    0.03766403314184574
+   ],
+   "champion_fitness": 2.2639356678696565,
+   "unique_frac": 0.375,
+   "history": [
+    {
+     "gen": 0,
+     "best": 2.014709374427925,
+     "unique_frac": 1.0
+    },
+    {
+     "gen": 1,
+     "best": 2.0970880110510204,
+     "unique_frac": 0.9166666666666666
+    },
+    {
+     "gen": 2,
+     "best": 2.173703636489619,
+     "unique_frac": 0.6666666666666666
+    },
+    {
+     "gen": 3,
+     "best": 2.1998788687804365,
+     "unique_frac": 0.625
+    },
+    {
+     "gen": 4,
+     "best": 2.2496492671771064,
+     "unique_frac": 0.4583333333333333
+    },
+    {
+     "gen": 5,
+     "best": 2.2780093473740854,
+     "unique_frac": 0.5833333333333334
+    },
+    {
+     "gen": 6,
+     "best": 2.259395649906712,
+     "unique_frac": 0.5
+    },
+    {
+     "gen": 7,
+     "best": 2.251946281835018,
+     "unique_frac": 0.25
+    }
+   ]
+  },
+  "evolve_preserve": {
+   "champion": [
+    0.1414132876444728,
+    0.0,
+    2.0,
+    0.10400916267194553
+   ],
+   "champion_fitness": 2.2643440278283418,
+   "unique_frac": 0.75,
+   "history": [
+    {
+     "gen": 0,
+     "best": 2.014709374427925,
+     "unique_frac": 1.0
+    },
+    {
+     "gen": 1,
+     "best": 2.0970880110510204,
+     "unique_frac": 0.9583333333333334
+    },
+    {
+     "gen": 2,
+     "best": 2.144740296865524,
+     "unique_frac": 1.0
+    },
+    {
+     "gen": 3,
+     "best": 2.1537147407577693,
+     "unique_frac": 0.875
+    },
+    {
+     "gen": 4,
+     "best": 2.1830863991609952,
+     "unique_frac": 0.9583333333333334
+    },
+    {
+     "gen": 5,
+     "best": 2.2159395831496895,
+     "unique_frac": 0.9583333333333334
+    },
+    {
+     "gen": 6,
+     "best": 2.181224718347187,
+     "unique_frac": 0.875
+    },
+    {
+     "gen": 7,
+     "best": 2.2332356492547394,
+     "unique_frac": 0.7916666666666666
+    }
+   ]
+  },
+  "band": {
+   "mean": 0.4522395833333333,
+   "sd": 0.03661728741792901,
+   "median": 0.45125000000000004,
+   "q05": 0.38671875,
+   "q95": 0.50703125,
+   "histogram": [
+    0,
+    0,
+    3,
+    84,
+    9,
+    0,
+    0,
+    0
+   ],
+   "bimodality_coefficient": 0.3349804464290097
+  },
+  "insect_locality": 0.3708,
+  "insect_euclid": 0.3413
+ }
+}
