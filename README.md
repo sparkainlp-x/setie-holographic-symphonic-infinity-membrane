@@ -6,8 +6,10 @@
 **SETIE (Wave of Consciousness) + Schedule DNA =
 Holographic Symphonic Geometric Crystallize Infinity Membrane**
 
-**White paper revision 2** (19 Dec 2026, incorporating the v0.8
-hardening audit at main `f31c953` and an external French critique):
+**White paper revision 4** (19 Dec 2026, incorporating the v0.8
+hardening audit at main `f31c953` and external French critiques;
+revision 4 is code-text sign verification, no measured result
+changed, metrics bit-identical, integration tests 27 total):
 [`WHITE_PAPER.md`](WHITE_PAPER.md) in this repo. Deposited on
 Zenodo — DOI link to be added here once confirmed; no DOI is
 claimed until verified.
@@ -48,7 +50,7 @@ the whole update; noise is added after `tanh`, so `x` can exceed
 [-1, 1] slightly; broadcast diffusion always uses the degree-4
 cross mean regardless of the local-field geometry.
 
-Canonical parameters (white paper revision 2, §3.1, locked to code):
+Canonical parameters (white paper revision 4, §3.1, locked to code):
 
 | Symbol | Meaning | Canonical value |
 |---|---|---|
@@ -59,7 +61,7 @@ Canonical parameters (white paper revision 2, §3.1, locked to code):
 | k_pin | carrier pinning gain to stage target | 3.0 |
 | G | broadcast gain | 3.0 |
 | beta_i | local coupling weak (20%) / normal | 0.6 / 1.8 |
-| c_res | common-mode resistance | 0.05 (field term -4*c_res*h_i) |
+| c_res | common-mode resistance (code parameter c_res; deprecated alias c) | 0.05 (field term -4*c_res*h_i) |
 | sigma / rho | noise scale / common-mode correlation | 0.03 / 0.5 default |
 | depth | initial state x(0) = -depth*h + 0.10*noise | 0.85 |
 | portals | portal fraction / portal_gain | 0.10 / 1.5 |
@@ -67,7 +69,7 @@ Canonical parameters (white paper revision 2, §3.1, locked to code):
 | det / lock_det | self-coupling before / after avatar lock | 0.0 / 0.35 |
 | EVENT_THETA | crystallize event, sustained | 0.55, 2 steps |
 | inertia | velocity persistence (v0.8 baseline) | 2.0 |
-| age | broadcast buffer delay, steps | 0 default |
+| age | broadcast buffer delay, steps | zero (default); zero prehistory when age exceeds t |
 | M | entanglement pairs per seed ensemble | 8000 |
 
 Geometry kernels (periodic, degree-normalized): cross degree 4;
@@ -77,8 +79,11 @@ State per membrane: `x_i(t)` continuous, target `h_i in {-1,+1}`,
 carrier mask `c_i in {0,1}` (fraction f), weakness sets local
 coupling `beta_i = 0.6` on weak sites (20%) else `1.8`; weak
 repair sets weak `beta_i = 1.8`. Resistance is the common-mode
-term `-4*c*h_i` (c = 0.05 default) plus optional agents-against
-pins `-k_pin*h_i`. Age `a` delays the broadcast buffer.
+term `common_mode_term(c_res, h) = -4*c_res*h_i` (c_res = 0.05 default;
+negative by definition, resistance pushes against the target) plus optional agents-against
+pins `-k_pin*h_i`. Age `a` delays the broadcast buffer: `aged_broadcast(u_hist, age)`
+returns `u(t-age)` (age zero = current step, age 1 = previous,
+age greater than t = zero prehistory).
 
 Non-oracle broadcast (carriers emit only their own state; `h`
 never enters): buffer `u(t) = cross_mean(u(t-1))` with
@@ -98,7 +103,7 @@ individual: carrier-only `love*k_pin*h_i`; none: 0):
 
     field_i(t) = beta_i * mean_geometry(x(t))_i
                + c_i * k_pin * h_stage,i(t)      (k_pin = 3.0)
-               + g(t)_i + P_i(t) + det_eff * x_i(t) - 4*c*h_i
+               + g(t)_i + P_i(t) + det_eff * x_i(t) - 4*c_res*h_i
                + R_i(t)
     x_i(t+1) = tanh(field_i(t) + inertia*(x_i(t)-x_i(t-1)))
                + eta_i(t)
@@ -106,8 +111,10 @@ individual: carrier-only `love*k_pin*h_i`; none: 0):
 `eta` is Gaussian, sigma = 0.03 default, common-mode fraction
 rho = 0.5. Telemetry is read-only (zero write access to state):
 `crystallized(t) = mean(|x_i(t) - h_i| < 0.20)`;
-`source_overlap = mean(sign(x_i) = sign(h_i))` with sign(0) = 0
-neither source nor wrong (`sign_tie_frac` reported);
+`source_overlap = mean(sign(x_i) = sign(h_i))`;
+`wrong_overlap = mean((sign(x_i) = -sign(h_i)) and (sign(x_i) != zero))`
+with exact-zero sites neither source nor wrong
+(`sign_tie_frac` reported; source + wrong + tie sum to one);
 `self_knowing_carriers = mean over carriers of |x_i - h_i| < 0.20`;
 event = crystallized >= 0.55 sustained 2 consecutive steps;
 melody = trajectory quantized to an 8-note scale (descriptive,

@@ -192,3 +192,71 @@ def test_v080_chsh_exact_guard():
     assert a["chsh_se_mc"] > 0
     assert a["chsh_excess_over_exact"] <= 3.0 * a["chsh_se_mc"]
     assert a["chsh_excess_is_mc_noise"] is True
+
+
+def test_rev4_wrong_overlap_sign_guard():
+    """Rev3 critique: wrong_overlap guard is signs != 0, not != 6.
+
+    Hand-computed case with source, wrong and exact-zero sites:
+    zeros are neither source nor wrong, and the three fractions
+    partition the sites exactly.
+    """
+    from setie import entropy_metrics
+    x = np.array([[1.0, -1.0, 0.0], [-2.0, 3.0, 0.0]])
+    h = np.array([[1.0, 1.0, 1.0], [-1.0, -1.0, -1.0]])
+    e = entropy_metrics(x, h)
+    # signs [[+,-,0],[-,+,0]] vs h [[+,+,+],[-,-,-]]:
+    # source at (0,0),(1,0); wrong at (0,1),(1,1); ties (0,2),(1,2)
+    assert e["source_overlap"] == 2 / 6
+    assert e["wrong_overlap"] == 2 / 6
+    assert e["sign_tie_frac"] == 2 / 6
+    assert e["source_overlap"] + e["wrong_overlap"] \
+        + e["sign_tie_frac"] == 1.0
+
+
+def test_rev4_common_mode_sign_no_divergence():
+    """Field term is -4*c_res*h: resistance pushes against target.
+
+    Executes the excerpt's field sign end to end: raising c_res
+    must move the state away from h (lower crystallized, lower
+    source overlap), and the deprecated c= alias must match c_res=.
+    """
+    from setie import common_mode_term
+    h = np.array([[1.0, -1.0]])
+    assert np.array_equal(common_mode_term(0.05, h),
+                          np.array([[-0.2, 0.2]]))
+    lo = run(123, c_res=0.0)
+    hi = run(123, c_res=0.20)
+    assert hi["crystallized"] < lo["crystallized"]
+    assert hi["source_overlap"] < lo["source_overlap"]
+    assert run(123, c=0.20)["crystallized"] == hi["crystallized"]
+
+
+def test_rev4_u_age_indexing():
+    """age=0 is current buffer, age=1 previous, age>t zero prehistory."""
+    from setie import aged_broadcast
+    # u_hist[0]=zero prehistory, then u(0), u(1), u(2) appended
+    hist = [np.zeros(1), np.array([10.0]), np.array([11.0]),
+            np.array([12.0])]  # current step t=2, len = t+2
+    assert aged_broadcast(hist, 0)[0] == 12.0   # u(t)
+    assert aged_broadcast(hist, 1)[0] == 11.0   # u(t-1)
+    assert aged_broadcast(hist, 2)[0] == 10.0   # u(t-2)
+    assert aged_broadcast(hist, 3)[0] == 0.0    # prehistory
+    assert aged_broadcast(hist, 99)[0] == 0.0   # clamped
+    # end to end: aged broadcast still runs and differs from age=0
+    assert run(123, age=8)["crystallized"] != run(123)["crystallized"]
+
+
+def test_rev4_excerpt_matches_source():
+    """Appendix B excerpt lines exist verbatim in setie.py (no drift).
+
+    Guards the exact lines the Rev3 critique flagged via PDF OCR:
+    signs != 0 (not 6), common_mode_term(c_res, h) with its
+    negative sign, and aged_broadcast(u_hist, age).
+    """
+    import pathlib
+    src = pathlib.Path(__file__).with_name("setie.py").read_text()
+    assert "(signs == -np.sign(h)) & (signs != 0)" in src
+    assert "signs != 6" not in src
+    assert "return -4.0 * c_res * h" in src
+    assert "u_age = aged_broadcast(u_hist, age)" in src

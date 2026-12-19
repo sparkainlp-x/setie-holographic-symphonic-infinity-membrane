@@ -105,6 +105,27 @@ def melody(traj):
             "interval_entropy": ent, "final_note": int(notes[-1])}
 
 
+def aged_broadcast(u_hist, age):
+    """Broadcast buffer lookup: u(t - age), zero prehistory.
+
+    u_hist[0] is the zero prehistory buffer; u_hist[k] for k >= 1 is
+    u(k - 1). The update loop appends u(t) before calling this, so
+    len(u_hist) = t + 2 and index len-1-age selects u(t - age):
+    age=0 is the current step's buffer, age=1 the previous step's,
+    and age > t clamps to the zero prehistory.
+    """
+    return u_hist[max(0, len(u_hist) - 1 - age)]
+
+
+def common_mode_term(c_res, h):
+    """Common-mode resistance field term: -4 * c_res * h (paper 3.3).
+
+    c_res >= 0 pushes the field against the target pattern h; the
+    sign is negative by definition (resistance, not assistance).
+    """
+    return -4.0 * c_res * h
+
+
 def entropy_metrics(x, h):
     # sign tie guard: exact zeros are neither source nor wrong source
     signs = np.sign(x)
@@ -149,11 +170,13 @@ def run(seed, f=0.11, knowing=True, repair="weak", portal_mode="gated",
         portals=0.10, portal_gain=1.5, reward="shared", love=1.0,
         geometry="locality", schedule="champion", age=0,
         avatar_lock=True, layout="scattered", observer=False,
-        f_against=0.0, c=0.05, det=0.0, level=None, remove_after=False,
+        f_against=0.0, c_res=0.05, det=0.0, level=None, remove_after=False,
         extra_steps=10, sigma=0.03, rho=0.5, k_pin=3.0, G=3.0,
         depth=0.85, lock_theta=0.55, lock_det=0.35,
         vib_amp=0.0, vib_freq=0.10, vib_damping=0.0, inertia=0.0,
-        permute_target=False):
+        permute_target=False, c=None):
+    if c is not None:  # deprecated alias: c is c_res (paper 3.1/3.3)
+        c_res = c
     ss = np.random.SeedSequence(seed).spawn(9)
     (r_init, r_weak, r_repair, r_car, r_against, r_noise, r_portal,
      r_layout, r_misc) = (np.random.default_rng(s) for s in ss)
@@ -231,7 +254,7 @@ def run(seed, f=0.11, knowing=True, repair="weak", portal_mode="gated",
                        * r_noise.standard_normal((C, N, N)))
         u = cross_mean(u_hist[-1]); u[pin] = x[pin]
         u_hist.append(u)
-        u_age = u_hist[max(0, len(u_hist) - 1 - age)]
+        u_age = aged_broadcast(u_hist, age)
         # Membrane vibration: periodic modulation of knowing-broadcast
         # gain. Amplitude decays with vib_damping; large amplitude is
         # flood (gain reverses sign in troughs), not higher state.
@@ -252,7 +275,8 @@ def run(seed, f=0.11, knowing=True, repair="weak", portal_mode="gated",
                  + np.where(pin, k_pin * target, 0.0)
                  + np.where(pin_ag, k_pin * (-h), 0.0)
                  + bcast + portal_field
-                 + (lock_det if locked else det) * x - 4.0 * c * h)
+                 + (lock_det if locked else det) * x
+                 + common_mode_term(c_res, h))
         if reward == "shared":
             field = field + love * bcast + 0.5 * love * portal_field
         elif reward == "proxy":
@@ -297,7 +321,8 @@ def run(seed, f=0.11, knowing=True, repair="weak", portal_mode="gated",
                            * r_noise.standard_normal((C, N, N)))
             keep = locked and avatar_lock
             field = (beta * mean_fn(x)
-                     + (lock_det if keep else det) * x - 4.0 * c * h
+                     + (lock_det if keep else det) * x
+                     + common_mode_term(c_res, h)
                      + (np.where(pin, k_pin * h, 0.0) if keep else 0.0))
             x = np.tanh(field) + eta
             post.append(cryst_of(x))

@@ -6,9 +6,14 @@
 ### SETIE are Faggin waves: meaning carried, not computed
 
 Jean-Francois Brisson, Spark AI NLP, Fredericton, New Brunswick, Canada
-Disability-led. 19 December 2026. White paper revision 3 (final notation/table cleanup), incorporating
-the v0.8 hardening audit (code main f31c953; v0.7 baseline 616f784)
-and external French critiques of 19 December 2026.
+Disability-led. 19 December 2026. White paper revision 4 (code-text sign verification, Rev3 critique),
+incorporating the v0.8 hardening audit (code main f31c953; v0.7
+baseline 616f784) and external French critiques of 19 December 2026.
+Revision 4 changes no measured result: it renames the code parameter
+c to c_res (deprecated alias c kept), extracts aged_broadcast and
+common_mode_term helpers, and adds integration tests (27 total)
+executing the Appendix B lines. Verified bit-identical metrics
+before/after; historical FAILs unchanged.
 Measured. Not claimed. No one left behind.
 
 > Classical toy simulation / metaphor ONLY. No claim about consciousness,
@@ -65,7 +70,8 @@ the single state update.
 ## 3. Mathematics — canonical specification (code-faithful)
 
 This section is locked to the code as implemented in setie.py and
-entanglement.py at main f31c953. It supersedes the v0.7 prose and the
+entanglement.py (v0.8 audit main f31c953; revision 4 sign-verification
+clarifications, behaviour bit-identical). It supersedes the v0.7 prose and the
 audit-protocol PDF where they differ: the lattice is 20 x 20 sites per
 membrane with C = 4 membranes (not 24 x 24); crystallized is a
 proximity fraction, not sign agreement; vibration gain multiplies the
@@ -85,7 +91,7 @@ telemetry (3.4), which has zero write access to the state.
 | k_pin | carrier pinning gain to stage target | 3.0 |
 | G | broadcast gain | 3.0 |
 | beta_i | local coupling: weak sites (20%) / normal | 0.6 / 1.8 |
-| c_res | common-mode resistance coefficient | 0.05 (field term -4*c_res*h_i) |
+| c_res | common-mode resistance coefficient (code parameter c_res; deprecated alias c) | 0.05 (field term -4*c_res*h_i) |
 | sigma | noise scale (eta, see 3.3) | 0.03 default |
 | rho | common-mode noise correlation (see 3.3) | 0.5 default |
 | depth | initial state x(0) = -depth*h + 0.10*noise | 0.85 |
@@ -96,7 +102,7 @@ telemetry (3.4), which has zero write access to the state.
 | EVENT_THETA | crystallize-event threshold, sustained | 0.55, 2 steps |
 | inertia | velocity persistence (v0.8 baseline) | 2.0 |
 | vib_amp/freq/damping | broadcast gain modulation (3.2) | arm-dependent; 0 = off |
-| age | broadcast buffer delay, steps | 0 default |
+| age | broadcast buffer delay, steps | zero (default); zero prehistory when age exceeds t |
 | M | entanglement pairs per seed ensemble | 8000 |
 | seeds | scored splits, primary + robustness | Appendix A |
 
@@ -115,6 +121,11 @@ the broadcast field is
 ```
 g_i(t) = G * f * V(t) * u_i(t - age)   if knowing, else 0
 ```
+Buffer indexing (verified, revision 4): u_hist[0] is the zero
+prehistory; u_hist[k] for k >= 1 is u(k-1). The loop appends u(t)
+before lookup, so aged_broadcast(u_hist, age) returns u(t - age):
+age = zero selects the current step's buffer, age = 1 the previous
+step's, and age greater than t clamps to the zero prehistory.
 Note g is a field over all sites, scaled by f; it is not restricted
 to carrier sites on receipt, only on emission.
 
@@ -140,6 +151,8 @@ x_i(t + 1) = tanh(field_i(t)
                   + inertia * (x_i(t) - x_i(t - 1)))
              + eta_i(t)
 ```
+The common-mode term is common_mode_term(c_res, h) = -4*c_res*h in
+code: negative by definition, resistance pushes against the target.
 where c_i in {0,1} is the carrier mask and c_against,i the
 agents-against mask (fraction f_against, default 0). Every term is
 dimensionless; field_i is a pre-activation, not a physical field.
@@ -153,10 +166,14 @@ removal, locked runs keep carrier pinning, unlocked runs do not).
 
 ### 3.4 Telemetry (read-only)
 ```
-crystallized(t) = mean_i( |x_i(t) - h_i| < 0.20 )
+crystallized(t) = mean_i( abs(x_i(t) - h_i) < 0.20 )
+                  (threshold two tenths, proximity not sign)
 source_overlap  = mean_i( sign(x_i) == sign(h_i) )
-                  sign(0) = 0 counts as neither source nor wrong;
-                  sign_tie_frac is reported separately
+wrong_overlap   = mean_i( (sign(x_i) == -sign(h_i))
+                          and (sign(x_i) != zero) )
+                  exact-zero sites count as neither source nor
+                  wrong; sign_tie_frac is reported separately, and
+                  source + wrong + tie fractions sum to one
 self_knowing_carriers
                 = mean over carrier sites of ( |x_i - h_i| < 0.20 )
 event           = crystallized >= EVENT_THETA, sustained
@@ -169,8 +186,7 @@ melody          = crystallized trajectory quantized to the
 higher_state    = crystallized * (unique_notes / 8)
                   * (final_note / 12)
 order           = mean_i( |x_i| )
-sign_entropy and wrong_overlap are as defined in
-entropy_metrics (Appendix B).
+sign_entropy is as defined in entropy_metrics (Appendix B).
 ```
 Observer flag only counts observed steps; the trajectory is
 bit-identical with and without it (v0.8, max state diff exactly 0.0
@@ -299,6 +315,15 @@ always ran 20 x 20 with degree-4 broadcast diffusion.
   preserved unique 0.847/0.882 vs plain 0.431/0.424. CHSH
   S = -2.00002 (SE_mc 0.00138) / -1.99747 (SE_mc 0.00151), exact
   ceiling 2.000, excess flagged Monte Carlo noise.
+- Revision 4 verification (no new claims): the Rev3 critique's
+  flagged lines were checked against the real setie.py. The
+  wrong_overlap guard is signs != zero (PDF OCR read zero as 6);
+  the field term is -4*c_res*h (code parameter formerly named c);
+  u_age indexing is u(t-age) with zero prehistory; the Zenodo
+  record URL below is complete. No bug affected any measured
+  result: metrics are bit-identical before/after the clarification
+  refactor, and four integration tests now execute these lines
+  (27 tests total, all passing).
 
 Supporting packages (separate repositories, own baselines):
 dna-euclid tight band mean 0.519 SD 0.042, paired margin +21% CI
@@ -364,21 +389,27 @@ v0.5 quantum-like CHSH/cosine. They stay FAIL forever; corrected
 versions repeat the surviving bars exactly on fresh seeds.
 
 ## Appendix B. Code excerpt — line verification against section 3
-Verbatim excerpt from setie.py at code main f31c953 (only leading
-blank lines trimmed). Mapping: cryst_of is crystallized (3.4);
-eta is the rho noise (3.3); u / u_age / vib_gain / bcast are the
-non-oracle broadcast g_i(t) (3.2); target, portal_field, field and
+Verbatim excerpt from setie.py (revision 4; v0.8 audit main
+f31c953 plus sign-verification clarification, behaviour
+bit-identical). Mapping: cryst_of is crystallized (3.4); eta is
+the rho noise (3.3); u / u_age / vib_gain / bcast are the
+non-oracle broadcast g_i(t) (3.2), with aged_broadcast returning
+u(t - age) and zero prehistory; target, portal_field, field and
 the reward branches are h_stage, P_i(t), field_i(t) and R_i(t),
-including proxy R_i(t) = love * sign(mean_geometry(x(t))_i) (3.3);
-x_new is x_i(t + 1) = tanh(field_i(t) + inertia * (x_i(t) -
-x_i(t - 1))) + eta_i(t), with det_eff * x_i(t) inside field (3.3);
+including proxy R_i(t) = love * sign(mean_geometry(x(t))_i) and
+common_mode_term(c_res, h) = -4*c_res*h (3.3); x_new is
+x_i(t + 1) = tanh(field_i(t) + inertia * (x_i(t) - x_i(t - 1)))
++ eta_i(t), with det_eff * x_i(t) inside field (3.3);
 traj.append is telemetry after the update, and the observer flag
-only increments a counter (3.4). crystallize_event, melody and
-entropy_metrics below define event, melody, sign_entropy,
-source_overlap, wrong_overlap, sign_tie_frac and
-order = mean_i( |x_i| ) (3.4).
+only increments a counter (3.4). crystallize_event, melody,
+aged_broadcast, common_mode_term and entropy_metrics below define
+event, melody, buffer indexing, the common-mode sign,
+sign_entropy, source_overlap, wrong_overlap (guard: signs != zero),
+sign_tie_frac and order = mean_i( abs(x_i) ) (3.4). Integration
+tests test_rev4_* in test_setie.py execute these definitions and
+assert no sign divergence between code and this section.
 
-Update loop (setie.py lines 219-268):
+Update loop (setie.py lines 242-292):
 ```python
     def cryst_of(xx):
         return float(np.mean(np.abs(xx - h) < 0.20))
@@ -395,7 +426,7 @@ Update loop (setie.py lines 219-268):
                        * r_noise.standard_normal((C, N, N)))
         u = cross_mean(u_hist[-1]); u[pin] = x[pin]
         u_hist.append(u)
-        u_age = u_hist[max(0, len(u_hist) - 1 - age)]
+        u_age = aged_broadcast(u_hist, age)
         # Membrane vibration: periodic modulation of knowing-broadcast
         # gain. Amplitude decays with vib_damping; large amplitude is
         # flood (gain reverses sign in troughs), not higher state.
@@ -416,7 +447,8 @@ Update loop (setie.py lines 219-268):
                  + np.where(pin, k_pin * target, 0.0)
                  + np.where(pin_ag, k_pin * (-h), 0.0)
                  + bcast + portal_field
-                 + (lock_det if locked else det) * x - 4.0 * c * h)
+                 + (lock_det if locked else det) * x
+                 + common_mode_term(c_res, h))
         if reward == "shared":
             field = field + love * bcast + 0.5 * love * portal_field
         elif reward == "proxy":
@@ -432,7 +464,7 @@ Update loop (setie.py lines 219-268):
             locked, lock_step = True, t + 1
 ```
 
-Telemetry helpers (setie.py lines 84-117):
+Telemetry and sign helpers (setie.py lines 84-138):
 ```python
 def crystallize_event(traj, theta=EVENT_THETA, dur=2):
     run_ = 0
@@ -458,6 +490,27 @@ def melody(traj):
             "interval_entropy": ent, "final_note": int(notes[-1])}
 
 
+def aged_broadcast(u_hist, age):
+    """Broadcast buffer lookup: u(t - age), zero prehistory.
+
+    u_hist[0] is the zero prehistory buffer; u_hist[k] for k >= 1 is
+    u(k - 1). The update loop appends u(t) before calling this, so
+    len(u_hist) = t + 2 and index len-1-age selects u(t - age):
+    age=0 is the current step's buffer, age=1 the previous step's,
+    and age > t clamps to the zero prehistory.
+    """
+    return u_hist[max(0, len(u_hist) - 1 - age)]
+
+
+def common_mode_term(c_res, h):
+    """Common-mode resistance field term: -4 * c_res * h (paper 3.3).
+
+    c_res >= 0 pushes the field against the target pattern h; the
+    sign is negative by definition (resistance, not assistance).
+    """
+    return -4.0 * c_res * h
+
+
 def entropy_metrics(x, h):
     # sign tie guard: exact zeros are neither source nor wrong source
     signs = np.sign(x)
@@ -468,17 +521,19 @@ def entropy_metrics(x, h):
             "wrong_overlap": float(np.mean((signs == -np.sign(h)) & (signs != 0))),
             "sign_tie_frac": float(np.mean(signs == 0)),
             "order": float(np.mean(np.abs(x)))}
+
 ```
 
-
 ## References
-- SETIE repo: https://github.com/sparkainlp-x/setie-holographic-symphonic-infinity-membrane (code main f31c953; white paper in WHITE_PAPER.md)
+- SETIE repo (code main f31c953 v0.8 audit; revision 4 clarification in WHITE_PAPER.md):
+  https://github.com/sparkainlp-x/setie-holographic-symphonic-infinity-membrane
 - DNA Euclid: https://github.com/sparkainlp-x/dna-euclid-scheduled-membrane (dd63754)
 - Joint observer: https://github.com/sparkainlp-x/joint-membrane-observer (c98a1a2)
 - Awakening: https://github.com/sparkainlp-x/awakening-membrane-2027 (a0bae5d)
 - SETI wave: https://github.com/sparkainlp-x/seti-wave-membrane (ca86027)
 - Profile: https://github.com/sparkainlp-x (v10, ed94000)
-- Spark AI Matrix Zenodo: https://zenodo.org/records/23644437
+- Spark AI Matrix Zenodo record 23644437:
+  https://zenodo.org/records/23644437
 - Cultural continuity note: https://zenodo.org/records/24784428
 - Site: sparkainlpx.xyz
 Licence AGPL-3.0-only. Copyright (c) 2026 Jean-Francois Brisson (Spark AI NLP).
