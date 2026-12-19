@@ -6,6 +6,12 @@
 **SETIE (Wave of Consciousness) + Schedule DNA =
 Holographic Symphonic Geometric Crystallize Infinity Membrane**
 
+**White paper revision 2** (19 Dec 2026, incorporating the v0.8
+hardening audit at main `f31c953` and an external French critique):
+[`WHITE_PAPER.md`](WHITE_PAPER.md) in this repo. Deposited on
+Zenodo — DOI link to be added here once confirmed; no DOI is
+claimed until verified.
+
 Classical toy simulation / metaphor ONLY. No claim about
 consciousness, life, DNA, quantum entanglement, love, reality,
 SETI, or any living system. One concept englobing all measured
@@ -41,6 +47,31 @@ agreement; vibration gain multiplies the broadcast term only, not
 the whole update; noise is added after `tanh`, so `x` can exceed
 [-1, 1] slightly; broadcast diffusion always uses the degree-4
 cross mean regardless of the local-field geometry.
+
+Canonical parameters (white paper revision 2, §3.1, locked to code):
+
+| Symbol | Meaning | Canonical value |
+|---|---|---|
+| C | membranes | 4 |
+| N | sites per side, per membrane | 20 (400 sites/membrane) |
+| T | steps per run (STEPS) | 30 |
+| f | carrier fraction (default) | 0.11 |
+| k_pin | carrier pinning gain to stage target | 3.0 |
+| G | broadcast gain | 3.0 |
+| beta_i | local coupling weak (20%) / normal | 0.6 / 1.8 |
+| c_res | common-mode resistance | 0.05 (field term -4*c_res*h_i) |
+| sigma / rho | noise scale / common-mode correlation | 0.03 / 0.5 default |
+| depth | initial state x(0) = -depth*h + 0.10*noise | 0.85 |
+| portals | portal fraction / portal_gain | 0.10 / 1.5 |
+| love | shared-reward gain | 1.0 |
+| det / lock_det | self-coupling before / after avatar lock | 0.0 / 0.35 |
+| EVENT_THETA | crystallize event, sustained | 0.55, 2 steps |
+| inertia | velocity persistence (v0.8 baseline) | 2.0 |
+| age | broadcast buffer delay, steps | 0 default |
+| M | entanglement pairs per seed ensemble | 8000 |
+
+Geometry kernels (periodic, degree-normalized): cross degree 4;
+hexagon degree 6; Euclid radius 2, degree 12.
 
 State per membrane: `x_i(t)` continuous, target `h_i in {-1,+1}`,
 carrier mask `c_i in {0,1}` (fraction f), weakness sets local
@@ -85,8 +116,13 @@ final_note/12`. Observer flag only counts observed steps:
 state trajectory is bit-identical with/without it (v0.8 H2).
 
 Schedule program = (stage order, dwell per stage), total dwell
-30 steps; dose = f * sum(dwell); gene fitness =
-max(0, cryst - 0.50) / max(dose, eps), zero-dose guarded finite.
+30 steps. Schedule comparisons are dose-matched (equal total dwell
+and equal f), so allocation effects are not dose effects.
+Gene fitness (generations) = max(0, cryst - 0.50) / max(dose, eps)
+with dose = f + 0.25*portals, zero-dose guarded finite.
+`fitness` and `higher_state` are ad hoc composite indices defined
+by this framework, not physical laws; components are always
+reported alongside them (white paper §3.5).
 
 Entanglement metaphor (`entanglement.py`): shared latent angle
 theta, A = sign(cos(theta-a)), B = -sign(cos(theta-b)), a local
@@ -95,6 +131,20 @@ S_exact = 2.000; empirical |S| = 2.001 in v0.5/v0.6 is
 finite-sample Monte Carlo noise, reported with SE_mc and flagged
 (`chsh_excess_is_mc_noise`), never a bound violation.
 E(pi/4) = -0.499 triangular, not quantum cosine -0.707.
+
+## Method — frozen internal specifications
+
+Thresholds are **frozen internal specifications / logged thresholds**
+(`prereg_v*.md`) written before the scored seeds of that version run.
+Specification and scoring happen in the same working session, so
+their timing is not externally verifiable; no registered
+preregistration in the registry sense is claimed. Verifiable from
+this repo: specification files, seed ranges, code, results, and
+byte-identical reproduction. A score like 13/13 + 13/13 means 13
+frozen claims replicated on primary + robustness seed splits, not
+26 distinct claims. Pass/fail bars are uncorrected; where paired
+p-values are reported (v0.8), Benjamini-Hochberg FDR q-values are
+reported alongside. Historical FAILs stay FAIL forever.
 
 ## Results
 - v0.1.0: **12/14 + 12/14** — FAILs kept: locality < euclid on
