@@ -1,0 +1,263 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (c) 2026 Jean-Francois Brisson (Spark AI NLP)
+"""SETIE tests. Toy/metaphor only."""
+import numpy as np
+from setie.setie import (arm, crystallize_event, distribution_stats, melody,
+                         run, shape_metrics, level_pattern)
+
+
+def test_observer_exact_null():
+    a, b = run(11), run(11, observer=True)
+    assert a["crystallized"] == b["crystallized"]
+    assert b["observed_steps"] == 30
+
+
+def test_no_carriers_no_event():
+    r = run(12, f=0)
+    assert r["event"] is False and r["crystallized"] < 0.05
+
+
+def test_event_definition():
+    assert crystallize_event([0.1, 0.6, 0.6, 0.1]) == (True, 2)
+    assert crystallize_event([0.6, 0.1, 0.6]) == (False, None)
+
+
+def test_knowing_matters():
+    s = range(3000, 3016)
+    assert arm(s)["crystallized"] > arm(s, knowing=False)["crystallized"] + 0.2
+
+
+def test_gated_beats_open():
+    s = range(3000, 3016)
+    assert arm(s)["crystallized"] > arm(s, portal_mode="open")["crystallized"] + 0.1
+
+
+def test_shared_beats_proxy_ordered_wrong():
+    s = range(3000, 3016)
+    full, proxy = arm(s), arm(s, reward="proxy")
+    assert full["crystallized"] > proxy["crystallized"] + 0.2
+    assert proxy["order"] > full["order"]
+
+
+def test_static_beats_schedule_scaffold():
+    s = range(3000, 3016)
+    assert arm(s, schedule="static")["crystallized"] >= arm(s)["crystallized"]
+
+
+def test_geometry_scale_matched():
+    s = range(3000, 3032)
+    assert arm(s, level="insect")["crystallized"] > \
+        arm(s, level="insect", geometry="euclid")["crystallized"]
+    assert arm(s, geometry="euclid")["crystallized"] >= arm(s)["crystallized"]
+
+
+def test_avatar_lock_holds():
+    s = range(3000, 3016)
+    locked = arm(s, remove_after=True)
+    unlocked = arm(s, avatar_lock=False, remove_after=True)
+    assert locked["post_final"] > unlocked["post_final"] + 0.05
+
+
+def test_levels_shape():
+    assert shape_metrics(level_pattern("insect"))["boundary"] > \
+        shape_metrics(level_pattern("rock"))["boundary"]
+    assert shape_metrics(level_pattern("plant"))["reflection_corr"] == -1.0
+
+
+def test_melody_and_band():
+    m = melody([0.0, 0.3, 0.6, 0.9])
+    assert m["unique_notes"] >= 3 and m["final_note"] >= 9
+    d = distribution_stats([0.45, 0.46, 0.47, 0.48])
+    assert d["sd"] < 0.02 and np.isfinite(d["bimodality_coefficient"])
+
+
+def test_reproducible():
+    assert run(99)["crystallized"] == run(99)["crystallized"]
+    assert np.isfinite(run(99)["x"]).all()
+
+
+def test_edge_guards_outside_review():
+    from setie.setie import entropy_metrics, gene_fitness
+    # sign tie: zeros neither source nor wrong
+    e = entropy_metrics(np.zeros((2, 2)), np.ones((2, 2)))
+    assert e["sign_tie_frac"] == 1.0 and e["wrong_overlap"] == 0.0
+    # zero dose guard: fitness finite
+    fit, _ = gene_fitness((0.0, 0.0, 0.0, 0.0), range(4000, 4004))
+    assert np.isfinite(fit)
+    # observer external: non-carriers still move (not strict freeze)
+    r = run(21, observer=True)
+    assert r["crystallized"] > 0.3
+    # carrier-only self-knowing + bounded broadcast norm
+    assert 0.0 <= r["self_knowing_carriers"] <= 1.0
+    assert r["broadcast_norm"] <= 1.5
+
+
+def test_vibration_higher_state():
+    s = range(3000, 3016)
+    base, vib = arm(s), arm(s, inertia=2.0)
+    assert vib["crystallized"] > base["crystallized"] + 0.05
+    assert vib["higher_state"] > base["higher_state"] + 0.1
+    assert vib["censored_latency"] < base["censored_latency"] - 5
+
+
+def test_vibration_inverted_u_and_flood():
+    s = range(3000, 3016)
+    assert arm(s, inertia=2.0)["crystallized"] > \
+        arm(s, inertia=4.0)["crystallized"] + 0.05
+    assert arm(s, vib_amp=1.5, vib_freq=0.03,
+               vib_damping=0.2)["crystallized"] > \
+        arm(s, vib_amp=1.5, vib_freq=0.03)["crystallized"] + 0.1
+
+
+def test_vibration_controls():
+    a = run(31, inertia=2.0, vib_amp=1.5, vib_freq=0.25)
+    b = run(31, inertia=2.0, vib_amp=1.5, vib_freq=0.25,
+            observer=True)
+    assert a["crystallized"] == b["crystallized"]
+    assert run(32, f=0, inertia=2.0, vib_amp=1.5,
+               vib_freq=0.25)["event"] is False
+
+
+def test_entanglement_classical_bound_no_signaling():
+    from setie.entanglement import entanglement_arm
+    a = entanglement_arm(range(8000, 8016))
+    assert a["corr_same"] <= -0.98
+    assert abs(a["corr_independent"]) <= 0.05
+    assert 1.9 <= abs(a["chsh"]) <= 2.05
+    assert -0.56 <= a["corr_45"] <= -0.44
+    assert a["marginal_shift"] <= 0.02
+
+
+def test_entanglement_loopholes_and_projection():
+    from setie.entanglement import entanglement_arm
+    a = entanglement_arm(range(8000, 8016))
+    assert abs(a["chsh_postselected"]) >= 3.5
+    assert a["postselect_keep"] <= 0.35
+    assert abs(a["chsh_setting_dependent"]) >= 3.5
+    assert a["fidelity_f22"] >= 0.58 and a["fidelity_f0"] <= 0.52
+    assert a["latent_unchanged"] == 1.0
+    assert abs(a["corr_swap_no_comm"]) <= 0.05
+    assert abs(a["corr_swap_comm"]) >= 0.9
+
+
+def test_hexagon_geometry_and_junctions():
+    from setie.setie import JUNCTION_DEGREE, arm
+    assert JUNCTION_DEGREE == {"cross": 4, "hex": 6, "euclid": 12}
+    s = range(3000, 3016)
+    assert abs(arm(s, geometry="hex")["crystallized"]
+               - arm(s)["crystallized"]) <= 0.03
+    assert arm(s, geometry="hex", layout="junction")["crystallized"] \
+        > arm(s, geometry="hex")["crystallized"] + 0.03
+
+
+def test_superposition_and_junction_pairs():
+    from setie.hexagons import superposition_metrics
+    m = superposition_metrics(42)
+    assert m["overlap_dominant"] >= 0.95
+    assert m["tie_fraction_equal"] >= 0.4
+    assert abs(m["sample_freq_w08"] - 0.8) <= 0.03
+    assert m["junction_pair_corr"] <= -0.98
+    assert abs(m["nonjunction_corr"]) <= 0.05
+    assert m["junction_marginal_shift"] <= 0.02
+
+
+def test_v080_observer_bit_identical():
+    for s in range(3100000, 3100008):
+        a = run(s, geometry="hex", inertia=2.0)
+        b = run(s, geometry="hex", inertia=2.0, observer=True)
+        assert np.array_equal(a["x"], b["x"])
+    assert run(3100000, f=0, observer=True)["event"] is False
+
+
+def test_v080_dose_matched_and_permutation_guards():
+    from setie.setie import SCHEDULES
+    assert sum(SCHEDULES["champion"][1]) == sum(SCHEDULES["dose_null"][1])
+    r = run(3100001, geometry="hex", inertia=2.0, permute_target=True)
+    assert r["target_marginals_preserved"] is True
+    assert r["crystallized"] <= 0.60
+    s = range(3100000, 3100016)
+    base = arm(s, geometry="hex", inertia=2.0)
+    assert base["crystallized"] > arm(
+        s, geometry="hex", inertia=2.0,
+        schedule="dose_null")["crystallized"] + 0.1
+    assert base["crystallized"] > arm(
+        s, geometry="hex", inertia=2.0,
+        layout="clustered")["crystallized"] + 0.15
+
+
+def test_v080_chsh_exact_guard():
+    from setie.entanglement import entanglement_arm
+    a = entanglement_arm(range(3100000, 3100032))
+    assert a["chsh_exact"] == 2.0
+    assert a["chsh_se_mc"] > 0
+    assert a["chsh_excess_over_exact"] <= 3.0 * a["chsh_se_mc"]
+    assert a["chsh_excess_is_mc_noise"] is True
+
+
+def test_rev4_wrong_overlap_sign_guard():
+    """Rev3 critique: wrong_overlap guard is signs != 0, not != 6.
+
+    Hand-computed case with source, wrong and exact-zero sites:
+    zeros are neither source nor wrong, and the three fractions
+    partition the sites exactly.
+    """
+    from setie.setie import entropy_metrics
+    x = np.array([[1.0, -1.0, 0.0], [-2.0, 3.0, 0.0]])
+    h = np.array([[1.0, 1.0, 1.0], [-1.0, -1.0, -1.0]])
+    e = entropy_metrics(x, h)
+    # signs [[+,-,0],[-,+,0]] vs h [[+,+,+],[-,-,-]]:
+    # source at (0,0),(1,0); wrong at (0,1),(1,1); ties (0,2),(1,2)
+    assert e["source_overlap"] == 2 / 6
+    assert e["wrong_overlap"] == 2 / 6
+    assert e["sign_tie_frac"] == 2 / 6
+    assert e["source_overlap"] + e["wrong_overlap"] \
+        + e["sign_tie_frac"] == 1.0
+
+
+def test_rev4_common_mode_sign_no_divergence():
+    """Field term is -4*c_res*h: resistance pushes against target.
+
+    Executes the excerpt's field sign end to end: raising c_res
+    must move the state away from h (lower crystallized, lower
+    source overlap), and the deprecated c= alias must match c_res=.
+    """
+    from setie.setie import common_mode_term
+    h = np.array([[1.0, -1.0]])
+    assert np.array_equal(common_mode_term(0.05, h),
+                          np.array([[-0.2, 0.2]]))
+    lo = run(123, c_res=0.0)
+    hi = run(123, c_res=0.20)
+    assert hi["crystallized"] < lo["crystallized"]
+    assert hi["source_overlap"] < lo["source_overlap"]
+    assert run(123, c=0.20)["crystallized"] == hi["crystallized"]
+
+
+def test_rev4_u_age_indexing():
+    """age=0 is current buffer, age=1 previous, age>t zero prehistory."""
+    from setie.setie import aged_broadcast
+    # u_hist[0]=zero prehistory, then u(0), u(1), u(2) appended
+    hist = [np.zeros(1), np.array([10.0]), np.array([11.0]),
+            np.array([12.0])]  # current step t=2, len = t+2
+    assert aged_broadcast(hist, 0)[0] == 12.0   # u(t)
+    assert aged_broadcast(hist, 1)[0] == 11.0   # u(t-1)
+    assert aged_broadcast(hist, 2)[0] == 10.0   # u(t-2)
+    assert aged_broadcast(hist, 3)[0] == 0.0    # prehistory
+    assert aged_broadcast(hist, 99)[0] == 0.0   # clamped
+    # end to end: aged broadcast still runs and differs from age=0
+    assert run(123, age=8)["crystallized"] != run(123)["crystallized"]
+
+
+def test_rev4_excerpt_matches_source():
+    """Appendix B excerpt lines exist verbatim in setie.py (no drift).
+
+    Guards the exact lines the Rev3 critique flagged via PDF OCR:
+    signs != 0 (not 6), common_mode_term(c_res, h) with its
+    negative sign, and aged_broadcast(u_hist, age).
+    """
+    import pathlib
+    src = (pathlib.Path(__file__).resolve().parents[1]
+           / "src" / "setie" / "setie.py").read_text()
+    assert "(signs == -np.sign(h)) & (signs != 0)" in src
+    assert "signs != 6" not in src
+    assert "return -4.0 * c_res * h" in src
+    assert "u_age = aged_broadcast(u_hist, age)" in src

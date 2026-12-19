@@ -1,0 +1,71 @@
+{
+  "version": "0.8.0",
+  "kit_label": "v0.8.4 = v0.8 audit (main f31c953) + white paper Rev4 (main 632479f); no new measured version",
+  "seeds_per_arm_per_split": 192,
+  "primary_seeds": "3100000-3100191",
+  "robustness_seeds": "3200000-3200191",
+  "claims": "13/13 + 13/13",
+  "tests": "27/27",
+  "headline": {
+    "junction_crystallized": [
+      0.8352766927083334,
+      0.8345540364583334
+    ],
+    "scattered_A0_crystallized": [
+      0.7971061197916667,
+      0.795166015625
+    ],
+    "clustered_crystallized": [
+      0.34522135416666666,
+      0.34019205729166674
+    ],
+    "observer_max_state_diff": 0.0,
+    "dose_null_crystallized": [
+      0.44727539062500005,
+      0.4441243489583333
+    ],
+    "permuted_target_crystallized": [
+      0.4265950520833333,
+      0.42444335937499994
+    ]
+  },
+  "source": "results/results_v0.8.0.json (verbatim copy of repo results_v0.8.0.json)",
+  "chsh": {
+    "primary": {
+      "chsh": -2.0000221354166663,
+      "chsh_exact": 2.0,
+      "chsh_excess_is_mc_noise": true,
+      "chsh_excess_over_exact": 2.2135416666291263e-05,
+      "chsh_postselected": -4.0,
+      "chsh_se_analytic_per_seed": 0.01936484420703521,
+      "chsh_se_mc": 0.0013761122982469632,
+      "chsh_setting_dependent": -4.0,
+      "chsh_terms": [
+        -0.49980208333333326,
+        0.49990104166666666,
+        -0.5005026041666666,
+        -0.49981640624999996
+      ],
+      "corr_45": -0.50009375,
+      "marginal_shift": 0.0
+    },
+    "robustness": {
+      "chsh": -1.9974674479166667,
+      "chsh_exact": 2.0,
+      "chsh_excess_is_mc_noise": true,
+      "chsh_excess_over_exact": -0.0025325520833332504,
+      "chsh_postselected": -4.0,
+      "chsh_se_analytic_per_seed": 0.019373078991316933,
+      "chsh_se_mc": 0.001511052973173565,
+      "chsh_setting_dependent": -4.0,
+      "chsh_terms": [
+        -0.49976041666666665,
+        0.49848828125,
+        -0.5000494791666666,
+        -0.49916927083333335
+      ],
+      "corr_45": -0.4978606770833333,
+      "marginal_shift": 0.0
+    }
+  }
+}

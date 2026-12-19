@@ -208,3 +208,13 @@ Notebook: `setie_notebook.ipynb` (runnable cells, verified).
   empirical -2.00002/-1.99747 SE_mc 0.00138/0.00151, excess
   flagged Monte Carlo noise, never a violation. Canonical
   notation section above; old FAILs stay FAIL forever.
+
+## Science kit
+
+[`science-kit/`](science-kit/README.md) packages the actual
+measured code (v0.8 audit + white paper Rev4) as an installable
+src-layout kit: `CITATION.cff`, `pyproject.toml`, `Makefile`,
+`FAILS.md`, frozen spec, v0.8 results, 27 tests, and
+`reproduce_v08.py` (full 192-seed headline reproduces junction
+0.835 / scattered 0.797 / clustered 0.345 and CHSH -2.00002 with
+diff exactly 0.0). Classical toy simulation / metaphor only.
