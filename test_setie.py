@@ -90,3 +90,29 @@ def test_edge_guards_outside_review():
     # carrier-only self-knowing + bounded broadcast norm
     assert 0.0 <= r["self_knowing_carriers"] <= 1.0
     assert r["broadcast_norm"] <= 1.5
+
+
+def test_vibration_higher_state():
+    s = range(3000, 3016)
+    base, vib = arm(s), arm(s, inertia=2.0)
+    assert vib["crystallized"] > base["crystallized"] + 0.05
+    assert vib["higher_state"] > base["higher_state"] + 0.1
+    assert vib["censored_latency"] < base["censored_latency"] - 5
+
+
+def test_vibration_inverted_u_and_flood():
+    s = range(3000, 3016)
+    assert arm(s, inertia=2.0)["crystallized"] > \
+        arm(s, inertia=4.0)["crystallized"] + 0.05
+    assert arm(s, vib_amp=1.5, vib_freq=0.03,
+               vib_damping=0.2)["crystallized"] > \
+        arm(s, vib_amp=1.5, vib_freq=0.03)["crystallized"] + 0.1
+
+
+def test_vibration_controls():
+    a = run(31, inertia=2.0, vib_amp=1.5, vib_freq=0.25)
+    b = run(31, inertia=2.0, vib_amp=1.5, vib_freq=0.25,
+            observer=True)
+    assert a["crystallized"] == b["crystallized"]
+    assert run(32, f=0, inertia=2.0, vib_amp=1.5,
+               vib_freq=0.25)["event"] is False

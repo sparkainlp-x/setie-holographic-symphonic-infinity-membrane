@@ -36,6 +36,13 @@ membrane laws, each ablated (remove one component):
   coarse cities; champion schedule < static direct-final.
 - v0.2.0 corrected: **14/14 + 14/14 (100%)**, 96/arm fresh seeds,
   tests 13/13. Old FAILs stay FAIL forever.
+- v0.3.0 membrane vibration: **11/12 + 11/12** — inertia optimum
+  cryst 0.814 higher-state 0.653 latency 13.5 vs base 0.708/0.406/
+  23.6; frequency band 0.25 > 0.03; damping rescues slow flood;
+  V8 stochastic-resonance FAIL kept (added noise is not resonance).
+- v0.4.0 corrected: **12/12 + 12/12 (100%)**, tests 16/16,
+  reproduction byte-identical. Noise is flood; tuned internal
+  vibration raises the higher state, excess vibration floods.
 
 **Law (toy): carriers hold the light. Watching changes nothing.
 Joining flips the village. Geometry is scale-matched, schedule is

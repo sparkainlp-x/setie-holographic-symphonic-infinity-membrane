@@ -136,7 +136,8 @@ def run(seed, f=0.11, knowing=True, repair="weak", portal_mode="gated",
         avatar_lock=True, layout="scattered", observer=False,
         f_against=0.0, c=0.05, det=0.0, level=None, remove_after=False,
         extra_steps=10, sigma=0.03, rho=0.5, k_pin=3.0, G=3.0,
-        depth=0.85, lock_theta=0.55, lock_det=0.35):
+        depth=0.85, lock_theta=0.55, lock_det=0.35,
+        vib_amp=0.0, vib_freq=0.10, vib_damping=0.0, inertia=0.0):
     ss = np.random.SeedSequence(seed).spawn(9)
     (r_init, r_weak, r_repair, r_car, r_against, r_noise, r_portal,
      r_layout, r_misc) = (np.random.default_rng(s) for s in ss)
@@ -189,6 +190,7 @@ def run(seed, f=0.11, knowing=True, repair="weak", portal_mode="gated",
         return float(np.mean(np.abs(xx - h) < 0.20))
 
     u_hist = [np.zeros((C, N, N))]
+    x_prev = x.copy()
     traj, observed = [], 0
     locked, lock_step = False, None
     for t in range(STEPS):
@@ -200,7 +202,12 @@ def run(seed, f=0.11, knowing=True, repair="weak", portal_mode="gated",
         u = cross_mean(u_hist[-1]); u[pin] = x[pin]
         u_hist.append(u)
         u_age = u_hist[max(0, len(u_hist) - 1 - age)]
-        bcast = G * f * u_age if knowing else 0.0
+        # Membrane vibration: periodic modulation of knowing-broadcast
+        # gain. Amplitude decays with vib_damping; large amplitude is
+        # flood (gain reverses sign in troughs), not higher state.
+        vib_gain = 1.0 + vib_amp * np.exp(-vib_damping * t) * np.sin(
+            2.0 * np.pi * vib_freq * t)
+        bcast = G * f * vib_gain * u_age if knowing else 0.0
         target = stage_pattern(stage_at[t], h)
         aligned = x * h
         partner = (aligned.sum(0, keepdims=True) - aligned) / (C - 1)
@@ -224,7 +231,8 @@ def run(seed, f=0.11, knowing=True, repair="weak", portal_mode="gated",
             field = field + np.where(pin, love * k_pin * h, 0.0)
         elif reward != "none":
             raise ValueError(reward)
-        x = np.tanh(field) + eta
+        x_new = np.tanh(field + inertia * (x - x_prev)) + eta
+        x_prev, x = x, x_new
         traj.append(cryst_of(x))
         if avatar_lock and not locked and traj[-1] >= lock_theta:
             locked, lock_step = True, t + 1
@@ -242,7 +250,11 @@ def run(seed, f=0.11, knowing=True, repair="weak", portal_mode="gated",
            "wrong_overlap": ent["wrong_overlap"],
            "sign_tie_frac": ent["sign_tie_frac"],
            "self_knowing_carriers": float(np.mean(np.abs(x[pin] - h[pin]) < 0.20)) if pin.any() else 0.0,
-           "broadcast_norm": float(np.mean(np.abs(u_hist[-1])))}
+           "broadcast_norm": float(np.mean(np.abs(u_hist[-1]))),
+           # Higher state (toy): crystallized AND melodically coherent
+           # (many distinct notes reached, final note high).
+           "higher_state": float(traj[-1] * mel["unique_notes"] / 8.0
+                                 * mel["final_note"] / 12.0)}
     if remove_after:
         post = []
         for _ in range(extra_steps):
@@ -263,7 +275,8 @@ def run(seed, f=0.11, knowing=True, repair="weak", portal_mode="gated",
 
 KEYS = ("crystallized", "order", "event", "censored_latency",
         "unique_notes", "interval_entropy", "final_note",
-        "sign_entropy", "source_overlap", "wrong_overlap", "locked")
+        "sign_entropy", "source_overlap", "wrong_overlap", "locked",
+        "higher_state")
 
 
 def arm(seeds, **kw):

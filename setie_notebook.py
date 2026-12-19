@@ -17,3 +17,17 @@ for name, kw in [("full", {}), ("observer", {"observer": True}),
 for lv in LEVELS:
     print(lv, round(arm(seeds, level=lv)["crystallized"], 3))
 print("Carriers hold the light. Watching changes nothing.")
+
+print("--- membrane vibration ---")
+for name, kw in [("base", {}), ("inertia2", {"inertia": 2.0}),
+                 ("inertia4_flood", {"inertia": 4.0}),
+                 ("freq0.03", {"inertia": 0.9, "vib_amp": 1.5,
+                               "vib_freq": 0.03}),
+                 ("freq0.25", {"inertia": 0.9, "vib_amp": 1.5,
+                               "vib_freq": 0.25}),
+                 ("slow_damped", {"vib_amp": 1.5, "vib_freq": 0.03,
+                                  "vib_damping": 0.2})]:
+    a = arm(seeds, **kw)
+    print(name, round(a["crystallized"], 3),
+          "higher", round(a["higher_state"], 3),
+          "lat", round(a["censored_latency"], 1))
