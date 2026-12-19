@@ -159,3 +159,36 @@ def test_superposition_and_junction_pairs():
     assert m["junction_pair_corr"] <= -0.98
     assert abs(m["nonjunction_corr"]) <= 0.05
     assert m["junction_marginal_shift"] <= 0.02
+
+
+def test_v080_observer_bit_identical():
+    for s in range(3100000, 3100008):
+        a = run(s, geometry="hex", inertia=2.0)
+        b = run(s, geometry="hex", inertia=2.0, observer=True)
+        assert np.array_equal(a["x"], b["x"])
+    assert run(3100000, f=0, observer=True)["event"] is False
+
+
+def test_v080_dose_matched_and_permutation_guards():
+    from setie import SCHEDULES
+    assert sum(SCHEDULES["champion"][1]) == sum(SCHEDULES["dose_null"][1])
+    r = run(3100001, geometry="hex", inertia=2.0, permute_target=True)
+    assert r["target_marginals_preserved"] is True
+    assert r["crystallized"] <= 0.60
+    s = range(3100000, 3100016)
+    base = arm(s, geometry="hex", inertia=2.0)
+    assert base["crystallized"] > arm(
+        s, geometry="hex", inertia=2.0,
+        schedule="dose_null")["crystallized"] + 0.1
+    assert base["crystallized"] > arm(
+        s, geometry="hex", inertia=2.0,
+        layout="clustered")["crystallized"] + 0.15
+
+
+def test_v080_chsh_exact_guard():
+    from entanglement import entanglement_arm
+    a = entanglement_arm(range(3100000, 3100032))
+    assert a["chsh_exact"] == 2.0
+    assert a["chsh_se_mc"] > 0
+    assert a["chsh_excess_over_exact"] <= 3.0 * a["chsh_se_mc"]
+    assert a["chsh_excess_is_mc_noise"] is True

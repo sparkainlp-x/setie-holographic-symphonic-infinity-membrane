@@ -31,6 +31,71 @@ membrane laws, each ablated (remove one component):
 - Shared reward >> proxy (ordered-wrong trap); age sets threshold,
   weakness sets ceiling; triad superadditive
 
+## Canonical mathematics (v0.8 hardening, code-faithful)
+
+Notation locked to `setie.py` / `entanglement.py` as implemented.
+Corrections vs earlier prose (incl. the v0.7 audit-protocol PDF):
+lattice is L = N = 20 sites/side with C = 4 membranes (400 sites
+each), not 24x24; `crystallized` is a proximity fraction, not sign
+agreement; vibration gain multiplies the broadcast term only, not
+the whole update; noise is added after `tanh`, so `x` can exceed
+[-1, 1] slightly; broadcast diffusion always uses the degree-4
+cross mean regardless of the local-field geometry.
+
+State per membrane: `x_i(t)` continuous, target `h_i in {-1,+1}`,
+carrier mask `c_i in {0,1}` (fraction f), weakness sets local
+coupling `beta_i = 0.6` on weak sites (20%) else `1.8`; weak
+repair sets weak `beta_i = 1.8`. Resistance is the common-mode
+term `-4*c*h_i` (c = 0.05 default) plus optional agents-against
+pins `-k_pin*h_i`. Age `a` delays the broadcast buffer.
+
+Non-oracle broadcast (carriers emit only their own state; `h`
+never enters): buffer `u(t) = cross_mean(u(t-1))` with
+`u_i(t) = x_i(t)` on carrier sites, then
+`g(t) = G * f * V(t) * u(t-a)` if knowing else `0`, with
+`G = 3.0` and vibration gain
+`V(t) = 1 + vib_amp * exp(-vib_damping*t) * sin(2*pi*vib_freq*t)`.
+`cross_mean` / `hex_mean` / `euclid_mean` are degree-normalized
+neighbour means (degrees 4 / 6 / 12, periodic boundaries).
+
+Update, with stage target `h_stage(t)` from the schedule program,
+gated/open portal field `P_i(t)` (partner-membrane alignment,
+clipped at 0 when gated, zero when portals off), avatar-lock
+self-coupling `det_eff`, and reward term `R_i(t)` (shared:
+`love*g(t) + 0.5*love*P_i(t)`; proxy: `love*sign(local mean)`;
+individual: carrier-only `love*k_pin*h_i`; none: 0):
+
+    field_i(t) = beta_i * mean_geometry(x(t))_i
+               + c_i * k_pin * h_stage,i(t)      (k_pin = 3.0)
+               + g(t)_i + P_i(t) + det_eff * x_i(t) - 4*c*h_i
+               + R_i(t)
+    x_i(t+1) = tanh(field_i(t) + inertia*(x_i(t)-x_i(t-1)))
+               + eta_i(t)
+
+`eta` is Gaussian, sigma = 0.03 default, common-mode fraction
+rho = 0.5. Telemetry is read-only (zero write access to state):
+`crystallized(t) = mean(|x_i(t) - h_i| < 0.20)`;
+`source_overlap = mean(sign(x_i) = sign(h_i))` with sign(0) = 0
+neither source nor wrong (`sign_tie_frac` reported);
+`self_knowing_carriers = mean over carriers of |x_i - h_i| < 0.20`;
+event = crystallized >= 0.55 sustained 2 consecutive steps;
+melody = trajectory quantized to an 8-note scale (descriptive,
+never fitness); `higher_state = crystallized * unique_notes/8 *
+final_note/12`. Observer flag only counts observed steps:
+state trajectory is bit-identical with/without it (v0.8 H2).
+
+Schedule program = (stage order, dwell per stage), total dwell
+30 steps; dose = f * sum(dwell); gene fitness =
+max(0, cryst - 0.50) / max(dose, eps), zero-dose guarded finite.
+
+Entanglement metaphor (`entanglement.py`): shared latent angle
+theta, A = sign(cos(theta-a)), B = -sign(cos(theta-b)), a local
+hidden-variable model. CHSH exact classical ceiling
+S_exact = 2.000; empirical |S| = 2.001 in v0.5/v0.6 is
+finite-sample Monte Carlo noise, reported with SE_mc and flagged
+(`chsh_excess_is_mc_noise`), never a bound violation.
+E(pi/4) = -0.499 triangular, not quantum cosine -0.707.
+
 ## Results
 - v0.1.0: **12/14 + 12/14** — FAILs kept: locality < euclid on
   coarse cities; champion schedule < static direct-final.
@@ -71,3 +136,18 @@ Notebook: `setie_notebook.ipynb` (runnable cells, verified).
   Superposition weighted patterns: dominant overlap 1.0,
   equal-weight tie 0.5. Junction pairs corr -1.0, non-junction
   ~0, no signaling.
+- v0.8.0 scientific hardening / audit matrix: **13/13 + 13/13
+  (100%)**, n=192/arm per split (384/arm total), paired seeds;
+  L6 generation-level n=6 evolve seeds/split disclosed (192
+  infeasible). A0 cryst 0.797/0.795 event 1.000; C1 observer
+  state diff exactly 0.0 bit-identical, f=0 event 0; C2
+  dose-matched null 0.447/0.444 (paired diff 0.350, SE 0.002),
+  shuffled-order diff ~0 (allocation, not order); C3 permuted
+  target cryst 0.427/0.424, marginals preserved; C4 junction
+  0.835 > scattered 0.797 > clustered 0.345/0.340; C5 noise
+  flood higher-state monotonic 0.639 -> 0.052; L1-L5 drops
+  0.337/0.090/0.060/0.087/0.067; L6 preserved unique
+  0.847/0.882 vs plain 0.431/0.424. CHSH exact ceiling 2.000,
+  empirical -2.00002/-1.99747 SE_mc 0.00138/0.00151, excess
+  flagged Monte Carlo noise, never a violation. Canonical
+  notation section above; old FAILs stay FAIL forever.

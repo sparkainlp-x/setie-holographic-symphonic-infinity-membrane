@@ -49,3 +49,31 @@ for k in ["cryst_cross", "cryst_hex", "cryst_hex_rock",
           "cryst_junction_layout", "overlap_dominant",
           "tie_fraction_equal", "junction_pair_corr"]:
     print(k, round(ha[k], 3))
+
+print("--- v0.8 hardening audit matrix (toy) ---")
+import numpy as np
+from setie import run
+BASE = dict(geometry="hex", inertia=2.0)
+for name, kw in [("A0", dict(BASE)),
+                 ("C2_dose_null", dict(BASE, schedule="dose_null")),
+                 ("C2_shuffled", dict(BASE, schedule="shuffled")),
+                 ("C3_permute", dict(BASE, permute_target=True)),
+                 ("C4_junction", dict(BASE, layout="junction")),
+                 ("C4_clustered", dict(BASE, layout="clustered")),
+                 ("C5_sigma30", dict(BASE, sigma=0.30)),
+                 ("L1_gamma0", dict(BASE, knowing=False)),
+                 ("L2_mu0", dict(geometry="hex")),
+                 ("L3_zeta0", dict(BASE, reward="none")),
+                 ("L4_open", dict(BASE, portal_mode="open")),
+                 ("L5_no_repair", dict(BASE, repair="none"))]:
+    a = arm(seeds, **kw)
+    print(name, round(a["crystallized"], 3),
+          "higher", round(a["higher_state"], 3))
+diff = max(float(np.max(np.abs(run(s, **BASE)["x"]
+                               - run(s, observer=True, **BASE)["x"])))
+           for s in list(seeds)[:16])
+print("C1 observer maxdiff", diff)
+e = entanglement_arm(range(20261218, 20261218 + 32))
+print("CHSH", round(e["chsh"], 5), "exact", e["chsh_exact"],
+      "SE_mc", round(e["chsh_se_mc"], 5),
+      "excess_is_mc_noise", e["chsh_excess_is_mc_noise"])

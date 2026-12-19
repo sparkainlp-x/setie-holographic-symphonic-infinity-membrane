@@ -139,6 +139,9 @@ SCHEDULES = {  # (stage order, dwell per stage); total steps = STEPS
     "shuffled": ((2, 0, 1, 3), (2, 2, 2, 24)),
     "static": ((3,), (30,)),
     "none": ((3,), (30,)),
+    # dose-matched null: identical total dwell (30) and carrier
+    # fraction, dwell allocation randomized away from final stage
+    "dose_null": ((0, 1, 2, 3), (24, 2, 2, 2)),
 }
 
 
@@ -149,12 +152,21 @@ def run(seed, f=0.11, knowing=True, repair="weak", portal_mode="gated",
         f_against=0.0, c=0.05, det=0.0, level=None, remove_after=False,
         extra_steps=10, sigma=0.03, rho=0.5, k_pin=3.0, G=3.0,
         depth=0.85, lock_theta=0.55, lock_det=0.35,
-        vib_amp=0.0, vib_freq=0.10, vib_damping=0.0, inertia=0.0):
+        vib_amp=0.0, vib_freq=0.10, vib_damping=0.0, inertia=0.0,
+        permute_target=False):
     ss = np.random.SeedSequence(seed).spawn(9)
     (r_init, r_weak, r_repair, r_car, r_against, r_noise, r_portal,
      r_layout, r_misc) = (np.random.default_rng(s) for s in ss)
     h = (np.tile(level_pattern(level), (C, 1, 1)).astype(float)
          if level else city_patterns())
+    h_original = h.copy()
+    if permute_target:
+        # C3 control: permute target sites within each membrane,
+        # preserving marginals (+1/-1 counts), breaking spatial
+        # correlation. Dynamics/scoring use permuted h; original
+        # overlaps reported separately in the output dict.
+        for ci in range(C):
+            h[ci] = r_misc.permutation(h[ci].ravel()).reshape(N, N)
     x = -depth * h + 0.10 * r_init.standard_normal((C, N, N))
     weak = r_weak.random((C, N, N)) < WEAK_FRAC
     beta = np.where(weak, 0.6, 1.8).astype(float)
@@ -272,7 +284,11 @@ def run(seed, f=0.11, knowing=True, repair="weak", portal_mode="gated",
            # Higher state (toy): crystallized AND melodically coherent
            # (many distinct notes reached, final note high).
            "higher_state": float(traj[-1] * mel["unique_notes"] / 8.0
-                                 * mel["final_note"] / 12.0)}
+                                 * mel["final_note"] / 12.0),
+           "cryst_vs_original": float(np.mean(np.abs(x - h_original) < 0.20)),
+           "overlap_vs_original": float(np.mean(np.sign(x) == np.sign(h_original))),
+           "target_marginals_preserved": bool(
+               np.array_equal(np.sort(h.ravel()), np.sort(h_original.ravel())))}
     if remove_after:
         post = []
         for _ in range(extra_steps):

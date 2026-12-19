@@ -143,4 +143,15 @@ def entanglement_arm(seeds):
                                         for r in rows]))
                          for i in range(4)]
     agg["n_seeds"] = len(rows)
+    # CHSH guard: exact classical ceiling is 2.000. Empirical
+    # |S| slightly above 2 is finite-sample Monte Carlo noise,
+    # reported with SEs, never a bound violation.
+    svals = np.array([r["chsh"] for r in rows], dtype=float)
+    agg["chsh_exact"] = 2.0
+    agg["chsh_se_mc"] = float(svals.std(ddof=1) / np.sqrt(len(svals))) if len(svals) > 1 else 0.0
+    terms = np.array(agg["chsh_terms"], dtype=float)
+    agg["chsh_se_analytic_per_seed"] = float(np.sqrt(np.sum((1.0 - terms ** 2) / M)))
+    agg["chsh_excess_over_exact"] = float(abs(agg["chsh"]) - 2.0)
+    agg["chsh_excess_is_mc_noise"] = bool(
+        abs(agg["chsh"]) - 2.0 <= 3.0 * agg["chsh_se_mc"] + 1e-12)
     return agg
