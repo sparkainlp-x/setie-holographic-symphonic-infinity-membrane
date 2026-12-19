@@ -209,6 +209,28 @@ Notebook: `setie_notebook.ipynb` (runnable cells, verified).
   flagged Monte Carlo noise, never a violation. Canonical
   notation section above; old FAILs stay FAIL forever.
 
+- v0.9.0 cold/hot collision metaphor: **9/13 + 9/13**, 96/arm
+  fresh seeds. One ordered low-sigma membrane collides with one
+  disordered high-sigma membrane through gated interface portals
+  from step 10 (`collision.py`). Gated cryst 0.624/0.622 (cold
+  0.853, hot 0.395/0.390), cooling hot 0.857/0.854 debris
+  0.106/0.109, junction > scattered > clustered, observer diff
+  0.0, f=0 event 0. FAILs kept: K4 gate premium large (~0.004),
+  K6 interface-band carriers beat scattered (0.473 < 0.587),
+  K7 shared beats proxy on mean (proxy cold 1.000 ordered trap),
+  K11 gradient beats warm-warm mean (0.622 < 0.668).
+- v0.10.0 corrected + opposite spin: **14/14 + 14/14 (100%)**,
+  tests 30/30, fresh seeds. Spin = interface phase factor
+  cos((w_cold-w_hot)k); cold clockwise, hot counterclockwise.
+  Matched spin (+0.3/+0.3) factor 1.000 cryst 0.626/0.624 vs
+  opposite (+0.3/-0.3) factor -0.039 cryst 0.590, interface
+  debris 0.261/0.268 vs 0.338; detuned sweep below matched;
+  direction symmetry exact 0.0 (relative spin only). Corrected
+  laws: gate premium small, junction carriers beat interface-band,
+  proxy wins mean / shared wins hot rescue (balanced 0.398 vs
+  0.264), gradient preserves cold anchor / warm-warm balances mean.
+  Toy/metaphor only; no CERN/particle/thermodynamics/spin claim.
+
 ## Science kit
 
 [`science-kit/`](science-kit/README.md) packages the actual

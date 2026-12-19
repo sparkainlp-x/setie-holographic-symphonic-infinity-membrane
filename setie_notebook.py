@@ -77,3 +77,23 @@ e = entanglement_arm(range(20261218, 20261218 + 32))
 print("CHSH", round(e["chsh"], 5), "exact", e["chsh_exact"],
       "SE_mc", round(e["chsh_se_mc"], 5),
       "excess_is_mc_noise", e["chsh_excess_is_mc_noise"])
+
+print("--- v0.9/v0.10 cold/hot collision + spin (toy, not CERN) ---")
+from collision import collision_arm
+cseeds = range(4300000, 4300048)
+for name, kw in [("gated_junction", {}),
+                 ("open", {"portal_mode": "open"}),
+                 ("none", {"portal_mode": "none"}),
+                 ("proxy", {"reward": "proxy"}),
+                 ("cooling", {"cooling": True}),
+                 ("spin_match", {"spin_cold": 0.3, "spin_hot": 0.3}),
+                 ("spin_opposite", {"spin_cold": 0.3, "spin_hot": -0.3}),
+                 ("warm_warm", {"sigma_cold": 0.155,
+                                "sigma_hot": 0.155})]:
+    a = collision_arm(cseeds, **kw)
+    print(name, "cryst", round(a["crystallized"], 3),
+          "cold", round(a["cryst_cold"], 3),
+          "hot", round(a["cryst_hot"], 3),
+          "debris", round(a["debris_final"], 3),
+          "spin_factor", round(a["spin_factor_mean"], 3))
+print("Matched spin resonates, opposite cancels. Toy only.")

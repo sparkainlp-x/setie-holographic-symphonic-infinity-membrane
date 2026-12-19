@@ -260,3 +260,43 @@ def test_rev4_excerpt_matches_source():
     assert "signs != 6" not in src
     assert "return -4.0 * c_res * h" in src
     assert "u_age = aged_broadcast(u_hist, age)" in src
+
+
+def test_v090_collision_observer_and_carriers():
+    from collision import collision_arm, collision_run
+    diff = max(float(np.max(np.abs(
+        collision_run(s)["x"]
+        - collision_run(s, observer=True)["x"])))
+        for s in range(4300000, 4300016))
+    assert diff == 0.0
+    a = collision_arm(range(4300000, 4300032))
+    f0 = collision_arm(range(4300000, 4300032), f=0.0)
+    assert a["pre_cold"] - a["pre_hot"] >= 0.30
+    assert f0["event"] == 0 and f0["crystallized"] <= 0.15
+
+
+def test_v100_spin_resonance_cancellation():
+    from collision import collision_arm, collision_run
+    seeds = range(4300000, 4300048)
+    match = collision_arm(seeds, spin_cold=0.3, spin_hot=0.3)
+    opp = collision_arm(seeds, spin_cold=0.3, spin_hot=-0.3)
+    assert match["spin_factor_mean"] == 1.0
+    assert abs(opp["spin_factor_mean"]) <= 0.10
+    assert match["crystallized"] >= opp["crystallized"] + 0.02
+    assert match["interface_debris"] <= opp["interface_debris"] - 0.03
+    sym = max(float(np.max(np.abs(
+        collision_run(s, spin_cold=0.3, spin_hot=-0.3)["x"]
+        - collision_run(s, spin_cold=-0.3, spin_hot=0.3)["x"])))
+        for s in range(4300000, 4300016))
+    assert sym == 0.0
+
+
+def test_v100_cooling_and_proxy_trap():
+    from collision import collision_arm
+    seeds = range(4300000, 4300048)
+    base = collision_arm(seeds)
+    cool = collision_arm(seeds, cooling=True)
+    proxy = collision_arm(seeds, reward="proxy")
+    assert cool["cryst_hot"] >= base["cryst_hot"] + 0.30
+    assert base["balanced"] >= proxy["balanced"] + 0.08
+    assert proxy["cryst_cold"] >= 0.95
