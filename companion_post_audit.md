@@ -18,7 +18,7 @@ software invariants only. Note: paired n is 64, not 32.
 💡 Carriers hold light (f = 0.11)
 🤝 Joining flips the village
 🧪 Paired n=64: C2 Δ0.351 CI [0.338, 0.358] · C3 Δ0.373 CI [0.364, 0.377]
-🧸 Toy only. ❌ FAILs kept. ✅ Tests 62/62. Measured. Not claimed.
+🧸 Toy only. ❌ FAILs kept. ✅ Tests 79/79. Measured. Not claimed.
 🌐 sparkainlpx.xyz
 🔗 https://github.com/sparkainlp-x/setie-holographic-symphonic-infinity-membrane
 ```
@@ -39,7 +39,7 @@ CI95 [0.364, 0.377], A4 uniform-schedule delta
 the same paired loop. Same-session frozen specs; no registered
 preregistration claimed (PAPER.md §5.1).
 Horizon drift T30 to T60 median +0.009: bounded fluctuation, not drift.
-From Fredericton, disability-led. FAILs kept. Tests 62/62.
+From Fredericton, disability-led. FAILs kept. Tests 79/79.
 Measured. Not claimed.
 sparkainlpx.xyz
 https://zenodo.org/records/23644437
