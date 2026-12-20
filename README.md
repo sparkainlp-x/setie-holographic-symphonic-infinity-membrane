@@ -432,3 +432,33 @@ this is a companion summary. Classical toy only.
   paired, bars frozen before execution.
 - `FIELD_AB_PROTOCOL.md` — physical frame A/B fiche, separate
   from the simulation; no simulation number sells field results.
+
+## Water-medium avatar travel (w0.1/w0.2, exploratory)
+
+`water_travel.py` — classical toy/metaphor only: a crystallized
+source membrane emits its carrier state (non-oracle, h never in
+the signal) into a damped variable-coefficient wave-equation slab
+("water", depth 24, 60 steps); a destination membrane starting at
+-0.85*h must re-crystallize the source pattern from what arrives
+through gated portals. Refraction = wave-speed profile (sharp step
+reflects, graded transmits, lateral lens = phase delay). Relay
+carriers in the slab re-emit their own state amplified. No claim
+about water, holograms, consciousness, or teleportation.
+
+Measured (96/arm/split, paired): w0.1.0 **11/14 + 11/14** —
+FAILs kept: W5 gated-beats-open in turbulence (gate inert at
+theta 0.05), W9 lens helps (latency cost, no fidelity gain), W12
+relay fidelity regeneration (energy up, fidelity at ceiling).
+w0.2.0 corrected laws **14/14 + 14/14** fresh seeds: calm cryst
+0.748/0.743 latency ~38 vs direct 0.844 latency 1; no-portal and
+knowing-off 0.047 event 0; observer diff exactly 0.0; graded
+0.689 > sharp 0.500; shallow latency 19, deep (48) no arrival in
+horizon; murky/turbulent erode; permuted source 0.324
+(specificity); proxy order 0.981 with lower overlap (trap).
+Law: carriers travel through water with delay set by depth/speed;
+portals and knowing are necessary; graded refraction transmits,
+sharp reflects; relays add energy, not fidelity.
+Specs/results: `prereg_water_v0.1.0.md`, `prereg_water_v0.2.0.md`,
+`results_water_v0.1.0.md`, `results_water_v0.2.0.md`.
+Run: `python3 run_water_v020.py` (~2 min). Visual (local, binary,
+not in push manifest): `workspace/your_files/water-travel/`.
