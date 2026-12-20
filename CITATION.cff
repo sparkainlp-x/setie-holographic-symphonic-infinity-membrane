@@ -15,7 +15,7 @@ authors:
     given-names: "Jean-Francois"
     orcid: "https://orcid.org/0009-0000-9778-5374"
     affiliation: "Spark AI NLP, Fredericton, NB, Canada"
-version: "0.16.2"
+version: "0.18.0"
 date-released: "2026-12-20"
 license: "AGPL-3.0-only"
 repository-code: "https://github.com/sparkainlp-x/setie-holographic-symphonic-infinity-membrane"

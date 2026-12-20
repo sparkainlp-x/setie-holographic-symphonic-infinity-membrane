@@ -7,6 +7,39 @@ All notable changes to SETIE. Classical toy simulation / metaphor
 only. Measured. Not claimed. Historical FAILs are kept, never
 rewritten.
 
+## v0.18.0 — 2026-12-20
+
+Sensitivity + mechanism release. Root tests **90/90** verified
+locally 2026-12-20 (`pytest -q test_*.py`). Classical toy /
+metaphor only. Measured. Not claimed. No DOI claimed until the
+Zenodo deposit minted by publishing this GitHub release is issued
+and verified; then the exact DOI is added everywhere. CI not
+claimed live until the audit-gate workflow (added via GitHub web
+UI) is observed green.
+
+- v0.17 frozen sensitivity (`prereg_v0.17.0.md`, `run_v170.py`):
+  210-cell joint grid sigma x rho x c_res, fresh paired seeds
+  8100000+/8200000+, n=96/split, **6/8, S3/S5 FAIL kept**
+  (`results_v0.17.0.json`, `results_v0.17.0.md`). Noise plateau
+  to sigma=0.06, flood cliff 0.20-0.30, rho inert at canonical
+  sigma, c_res steepest axis (collapse 0.168/0.167 at 0.20),
+  observer diff exactly 0.0 in all 420 cell-splits, horizon
+  drift median +0.008/+0.009. S3 correlation-erosion law false;
+  S5 flood interaction split-unstable. Disclosure: first
+  execution used non-canonical defaults, discarded before scoring,
+  rerun same frozen seeds canonical baseline.
+- v0.18 mechanism (`prereg_v0.18.0.md`, `run_v180_mechanism.py`):
+  fresh paired seeds 9100000+/9200000+, n=128/split, **6/6**
+  (`results_v0.18.0.json`, `results_v0.18.0.md`). Rho trades
+  correlation, not noise power (per-site Var=sigma^2 all rho);
+  canonical medians 0.797 across rho. Under flood, common-mode
+  noise is all-or-nothing: IQR ~28x wider at rho=1, bimodal
+  tails, median is the wrong statistic, S5 sign flip explained.
+  Corrected law: rho inert at canonical, distributional widening
+  under flood. No median protection/erosion law claimed.
+- Tests 82/82 (v0.16.2) -> 86/86 (+4 v0.17 guards) -> 90/90
+  (+4 v0.18 guards). Historical FAILs kept, never rewritten.
+
 ## v0.16.2 — 2026-12-20
 
 First tagged GitHub release. Target: main `a3ca67c` plus this

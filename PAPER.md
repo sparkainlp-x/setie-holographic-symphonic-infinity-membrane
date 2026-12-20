@@ -192,6 +192,24 @@ knowing off 0.442/0.04; proxy reward 0.350/0.0; open portals 0.712
 vs gated canonical 0.792 vs no portals 0.738. This sweep was not
 preregistered; it maps fragility, it does not confirm laws.
 
+### 4.5 Frozen sensitivity map (v0.17)
+
+`prereg_v0.17.0.md` executed 2026-12-20 exactly as frozen: full
+joint grid sigma x rho x c_res (210 cells), fresh paired seeds
+8100000+/8200000+ (n=96/split), canonical baseline geometry=hex,
+inertia=2.0. Score **6/8; S3 and S5 FAIL, kept FAIL**
+(`results_v0.17.0.md`). Noise plateau to sigma=0.06, flood cliff
+at 0.20-0.30 (event 1.000 through sigma=0.10, 0.000 at 0.30);
+correlation rho is inert at canonical sigma (sweep medians within
+0.003), so the frozen erosion law S3 is false; the flood
+interaction S5 flips sign between splits (bimodal outcomes), so
+no correlation-protection law is claimed. Resistance c_res is the
+steepest axis (0.861/0.863 at 0, 0.797/0.801 canonical,
+0.168/0.167 at 0.20). Observer diff exactly 0.0 in all 420
+cell-splits; horizon median drift +0.008/+0.009 (CI95 in results
+file), bounded fluctuation. A discarded first execution on
+non-canonical defaults is disclosed in the results file.
+
 ## 5. Methods and statistical rigor
 
 ### 5.1 Frozen specifications, honestly labelled

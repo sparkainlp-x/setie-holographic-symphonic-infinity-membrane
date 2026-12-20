@@ -8,7 +8,7 @@ Holographic Symphonic Geometric Crystallize Infinity Membrane**
 
 <!-- AUDIT-BADGE-BLOCK:START (generated from results_v0.15_audit.json + audit_verdict.json + paired_audit_summary.json; regenerate, do not hand-edit numbers) -->
 [![Audit gate G1-G5 PASS](https://img.shields.io/badge/audit_gate_G1--G5-PASS-brightgreen)](#audit-gate-ci)
-[![Tests 82/82](https://img.shields.io/badge/tests-82%2F82-brightgreen)](#scientific-manuscript-v016-rigor-layer)
+[![Tests 90/90](https://img.shields.io/badge/tests-90%2F90-brightgreen)](#scientific-manuscript-v016-rigor-layer)
 [![CHSH classical ceiling 2.000](https://img.shields.io/badge/CHSH_%7CS%7C_exact-2.000-blue)](#audit-gate-ci)
 [![Observer diff 0.0](https://img.shields.io/badge/observer_diff-0.0-blue)](#paired-audit-summary)
 [![Classical toy only](https://img.shields.io/badge/scope-classical_toy_only-orange)](#audit-gate-ci)
@@ -33,7 +33,7 @@ is added via the GitHub web UI, see [Audit gate (CI)](#audit-gate-ci)):
 | C3 permuted-target delta | 0.373 CI95 [0.364, 0.377] | same claim ceiling |
 | A4 uniform-schedule delta | 0.116 CI95 [0.108, 0.126] | allocation credit, same paired loop |
 | Horizon drift T30→T60 | median +0.009, q95 \|drift\| 0.032 — bounded fluctuation | frozen bound |median| <= 0.05 and q95|drift| <= 0.1 |
-| Tests | 82/82 | root tests incl. stats-rigor, replication guards, water, fail-closed audit, water game (62/62 at v0.16.0 freeze) |
+| Tests | 90/90 | root tests incl. stats-rigor, replication guards, water, fail-closed audit, water game, v0.17 sensitivity + v0.18 mechanism guards (62/62 at v0.16.0 freeze, 82/82 at v0.16.2, 86/86 at v0.17) |
 
 Carriers hold light (f = 0.11, non-oracle broadcast; A1 no-carrier
 delta 0.773 CI95 [0.759, 0.778], n=64 paired). Joining flips the village (event >= 0.55 sustained
@@ -60,7 +60,7 @@ Figure: [`figures/forest_paired_contrasts.svg`](figures/forest_paired_contrasts.
 Stats: `python3 stats_rigor.py --sensitivity` regenerates
 `stats_rigor_v0.16.json` (n=64 paired contrasts, all median deltas
 > 0, Holm p=6.5e-19; Cohen's dz pairing-inflated — interpret raw
-deltas). Root tests **82/82** current main (62/62 at the v0.16.0 freeze; +3 replication guards, +7 water, +7 fail-closed audit, +3 water game). No DOI claimed until deposit verified;
+deltas). Root tests **90/90** current main (62/62 at the v0.16.0 freeze; +3 replication guards, +7 water, +7 fail-closed audit, +3 water game, +4 v0.17 sensitivity guards, +4 v0.18 mechanism guards). No DOI claimed until deposit verified;
 CI not claimed live until observed green. Classical toy only.
 
 **White paper revision 4** (19 Dec 2026, incorporating the v0.8
@@ -425,11 +425,23 @@ this is a companion summary. Classical toy only.
 ## Replication, v0.17 sensitivity, field A/B
 
 - `REPLICATION_INVITE.md` — independent replication invite
-  (EN/FR), root tests 62/62 at v0.16.0 freeze (82/82 current main), DOI placeholder until deposit
+  (EN/FR), root tests 62/62 at v0.16.0 freeze (90/90 current main), DOI placeholder until deposit
   verified; no DOI claimed.
 - `prereg_v0.17.0.md` — frozen sensitivity specification
   (sigma, rho, c_res), fresh disjoint seeds 8100000+/8200000+,
-  paired, bars frozen before execution.
+  paired, bars frozen before execution. **Executed 2026-12-20:
+  6/8, S3/S5 FAIL kept** (`run_v170.py`, `results_v0.17.0.md`):
+  noise plateau to sigma=0.06, flood cliff 0.20-0.30, rho inert
+  at canonical sigma, c_res steepest axis (collapse at 0.20),
+  observer diff exactly 0.0 in all 210 cells x2 splits, horizon
+  drift median +0.008/+0.009.
+- `prereg_v0.18.0.md` — mechanism specification, fresh paired
+  seeds 9100000+/9200000+, n=128/split. **Executed 2026-12-20:
+  6/6** (`run_v180_mechanism.py`, `results_v0.18.0.md`): rho
+  trades correlation, not noise power; canonical medians 0.797
+  across rho; flood common-mode all-or-nothing, IQR ~28x wider,
+  bimodal tails. Corrected law: rho inert at canonical,
+  distributional widening under flood. v0.17 S3/S5 FAIL kept.
 - `FIELD_AB_PROTOCOL.md` — physical frame A/B fiche, separate
   from the simulation; no simulation number sells field results.
 
@@ -495,15 +507,16 @@ graded cryst 0.710 win, sharp 0.530, no-portal/knowing-off 0.0475.
 Classical toy/metaphor only; no claim about water, holograms,
 consciousness, teleportation, or quantum mechanics.
 
-## Release v0.16.2 (2026-12-20)
+## Release v0.18.0 (2026-12-20)
 
-First tagged release: manuscript + paired audit + replication pack
-+ water travel + fail-closed audit + playable water avatar game.
-Root tests **82/82** verified locally 2026-12-20. See
+Sensitivity + mechanism release: v0.17 frozen grid **6/8,
+S3/S5 FAIL kept**; v0.18 mechanism **6/6** (rho inert at
+canonical, distributional widening under flood). Root tests
+**90/90** verified locally 2026-12-20. See
 [`CHANGELOG.md`](CHANGELOG.md),
-[`RELEASE_NOTES_v0.16.2.md`](RELEASE_NOTES_v0.16.2.md),
+[`RELEASE_NOTES_v0.18.0.md`](RELEASE_NOTES_v0.18.0.md),
 [`SHA256SUMS.txt`](SHA256SUMS.txt), cite via
-[`CITATION.cff`](CITATION.cff) (version 0.16.2). No DOI claimed
+[`CITATION.cff`](CITATION.cff) (version 0.18.0). No DOI claimed
 until the Zenodo deposit minted by this release is issued and
 verified; then the exact DOI replaces this sentence everywhere.
 CI not claimed live until the audit-gate workflow is observed
