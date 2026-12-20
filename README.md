@@ -421,3 +421,14 @@ fluctuation, not drift. Records/summary:
 `paired_audit_records.jsonl`, `paired_audit_summary.json`.
 Note: `validate_audit.py` G1-G5 does not read these fields;
 this is a companion summary. Classical toy only.
+
+## Replication, v0.17 sensitivity, field A/B
+
+- `REPLICATION_INVITE.md` — independent replication invite
+  (EN/FR), root tests 62/62, DOI placeholder until deposit
+  verified; no DOI claimed.
+- `prereg_v0.17.0.md` — frozen sensitivity specification
+  (sigma, rho, c_res), fresh disjoint seeds 8100000+/8200000+,
+  paired, bars frozen before execution.
+- `FIELD_AB_PROTOCOL.md` — physical frame A/B fiche, separate
+  from the simulation; no simulation number sells field results.
