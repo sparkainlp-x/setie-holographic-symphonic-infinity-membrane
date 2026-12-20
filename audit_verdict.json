@@ -1,0 +1,31 @@
+{
+  "verdict": "PASS",
+  "gates": {
+    "G1_min_seeds": {
+      "pass": true,
+      "measured": 192,
+      "bar": ">= 30"
+    },
+    "G2_ood_margin_junction_minus_clustered": {
+      "pass": true,
+      "measured": 0.4900553385416667,
+      "bar": ">= 0.3 and junction>scattered>clustered"
+    },
+    "G3_plateau_junction_crystallized": {
+      "pass": true,
+      "measured": 0.8352766927083334,
+      "bar": ">= 0.5"
+    },
+    "G4_observer_exact_null": {
+      "pass": true,
+      "measured": 0.0,
+      "bar": "== 0.0 exactly"
+    },
+    "G5_chsh_classical_ceiling": {
+      "pass": true,
+      "measured": -2.0000221354166663,
+      "bar": "|S| <= 2 + 3*se_mc and S_exact == 2.0"
+    }
+  },
+  "scope": "classical toy software invariants only"
+}

@@ -1,0 +1,35 @@
+{
+  "audit": "SETIE v0.8 (main f31c953) + white paper Rev4; classical toy only",
+  "seeds_per_arm": 192,
+  "seed_range": [
+    3100000,
+    3100191
+  ],
+  "exact_match_expected": true,
+  "crystallized_means": {
+    "junction": 0.8352766927083334,
+    "scattered": 0.7971061197916667,
+    "clustered": 0.34522135416666666
+  },
+  "reference_primary_192": {
+    "junction": 0.8352766927083334,
+    "scattered": 0.7971061197916667,
+    "clustered": 0.34522135416666666,
+    "chsh": -2.0000221354166663
+  },
+  "diff_vs_reference": {
+    "junction": 0.0,
+    "scattered": 0.0,
+    "clustered": 0.0,
+    "chsh": 0.0
+  },
+  "observer_max_state_diff_first8": 0.0,
+  "chsh": {
+    "S": -2.0000221354166663,
+    "S_exact": 2.0,
+    "se_mc": 0.0013761122982469632,
+    "excess_is_mc_noise": true,
+    "E_pi_over_4_corr45": -0.50009375,
+    "marginal_shift": 0.0
+  }
+}

@@ -6,6 +6,43 @@
 **SETIE (Wave of Consciousness) + Schedule DNA =
 Holographic Symphonic Geometric Crystallize Infinity Membrane**
 
+<!-- AUDIT-BADGE-BLOCK:START (generated from results_v0.15_audit.json + audit_verdict.json + paired_audit_summary.json; regenerate, do not hand-edit numbers) -->
+[![Audit gate G1-G5 PASS](https://img.shields.io/badge/audit_gate_G1--G5-PASS-brightgreen)](#audit-gate-ci)
+[![Tests 54/54](https://img.shields.io/badge/tests-54%2F54-brightgreen)](#paired-audit-summary)
+[![CHSH classical ceiling 2.000](https://img.shields.io/badge/CHSH_%7CS%7C_exact-2.000-blue)](#audit-gate-ci)
+[![Observer diff 0.0](https://img.shields.io/badge/observer_diff-0.0-blue)](#paired-audit-summary)
+[![Classical toy only](https://img.shields.io/badge/scope-classical_toy_only-orange)](#audit-gate-ci)
+[![Licence AGPL-3.0-only](https://img.shields.io/badge/licence-AGPL--3.0--only-lightgrey)](LICENSE)
+
+**Live audit numbers (local run, 2026-12-19; classical toy software
+invariants only — not nature, quantum mechanics, consciousness, DNA,
+or SETI).** Audit gate **PASS** (G1–G5 all pass; this is a
+local verified run, not a claim that CI is live — the workflow file
+is added via the GitHub web UI, see [Audit gate (CI)](#audit-gate-ci)):
+
+| Invariant | Measured | Bar / source |
+|---|---|---|
+| G1 seeds/arm | 192 | >= 30 · `results_v0.15_audit.json` |
+| G2 junction − clustered | 0.490 (0.835 > 0.797 > 0.345) | >= 0.30 and junction > scattered > clustered |
+| G3 junction crystallized | 0.835 | >= 0.5 |
+| G4 observer diff | 0.0 exactly | == 0.0 · watching changes nothing |
+| G5 CHSH S (exact ceiling 2.000) | -2.00002, SE_mc 0.00138, E(pi/4) -0.500 | \|S\| <= 2 + 3·SE_mc; excess is MC noise, never a violation |
+| Reproduction diff vs reference | 0.0 (all arms + CHSH) | exact |
+| Paired audit (n=64 paired seeds) | full median 0.798; C1 measured max diff 0.0 | `paired_audit_summary.json` |
+| C2 dose-matched delta | 0.351 CI95 [0.338, 0.358] | superiority only if CI lower > 0 and n >= 30 |
+| C3 permuted-target delta | 0.373 CI95 [0.364, 0.377] | same claim ceiling |
+| A4 uniform-schedule delta | 0.116 CI95 [0.108, 0.126] | allocation credit, same paired loop |
+| Horizon drift T30→T60 | median +0.009, q95 \|drift\| 0.032 — bounded fluctuation | frozen bound |median| <= 0.05 and q95|drift| <= 0.1 |
+| Tests | 54/54 | root tests only (see Audit gate) |
+
+Carriers hold light (f = 0.11, non-oracle broadcast; A1 no-carrier
+delta 0.773). Joining flips the village (event >= 0.55 sustained
+2 steps; junction 0.835 > scattered 0.797 > clustered 0.345).
+Toy only · FAILs kept (U6/U7, V8, E5/E6, K4/K6/K7/K11, N5/N11/N12,
+A6/A12; disclosed postselected/setting-dependent |S| = 4 loophole
+fakes) · Measured. Not claimed.
+<!-- AUDIT-BADGE-BLOCK:END -->
+
 **White paper revision 4** (19 Dec 2026, incorporating the v0.8
 hardening audit at main `f31c953` and external French critiques;
 revision 4 is code-text sign verification, no measured result
