@@ -462,3 +462,19 @@ Specs/results: `prereg_water_v0.1.0.md`, `prereg_water_v0.2.0.md`,
 `results_water_v0.1.0.md`, `results_water_v0.2.0.md`.
 Run: `python3 run_water_v020.py` (~2 min). Visual (local, binary,
 not in push manifest): `workspace/your_files/water-travel/`.
+
+## Fail-closed audit (real adapters)
+
+`audit_fail_closed.py` — silent vs watched runs of the real
+`water_run()` / `setie.run()` (not a toy stand-in): bit-identical
+state hash + full trajectory (zero observer backaction), calm =
+measured crystallized fraction gated at EVENT_THETA 0.55,
+latency within the 60-step horizon, peak arrival energy bounded
+(blow-up guard; the driven/damped slab does not conserve energy,
+so no drift gate). Every outcome — including adapter exceptions
+and non-finite metrics — appends one strict-JSON record with
+threshold provenance and source SHA-256s to the JSONL log and
+exits 1 on FAIL. Run:
+`python3 audit_fail_closed.py --target water --seed 42`
+(seed 42 measured: PASS, calm 0.7325, latency 38, peak energy
+0.146, silent/watched hashes identical). Classical toy only.
