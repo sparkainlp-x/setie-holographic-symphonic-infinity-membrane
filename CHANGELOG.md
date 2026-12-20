@@ -1,0 +1,54 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<!-- Copyright (c) 2026 Jean-Francois Brisson (Spark AI NLP) -->
+
+# Changelog
+
+All notable changes to SETIE. Classical toy simulation / metaphor
+only. Measured. Not claimed. Historical FAILs are kept, never
+rewritten.
+
+## v0.16.2 — 2026-12-20
+
+First tagged GitHub release. Target: main `a3ca67c` plus this
+release-prep commit (CITATION.cff, CHANGELOG.md, README release
+section, release notes, checksums). Root tests **82/82** verified
+locally 2026-12-20 (`pytest -q test_*.py`, 42s).
+
+Carries, since the v0.16.0 freeze (62/62):
+
+- Replication pack: `REPLICATION_INVITE.md` (EN/FR),
+  frozen `prereg_v0.17.0.md` (v0.17 reserved for that run),
+  `FIELD_AB_PROTOCOL.md` (+3 tests).
+- Water-medium avatar travel w0.2: corrected 14/14 + 14/14;
+  calm 0.748 latency ~38 vs direct 0.844 latency 1; graded 0.689
+  transmits, sharp 0.500 reflects; no-portal / knowing-off 0.047;
+  FAILs W5/W9/W12 kept (+7 tests).
+- Fail-closed audit with real adapters (`audit_fail_closed.py`):
+  seed 42 PASS, calm 0.7325, latency 38, observer diff exactly 0.0,
+  silent/watched hashes identical (+7 tests).
+- Playable water avatar game (`water-avatar-game.html`, EN/FR):
+  seed 42 graded crystallized 0.710 win, sharp 0.530,
+  no-portal / knowing-off 0.0475, observe diff exactly 0 (+3 tests).
+- Profile/README audit corrections: current test count 82/82
+  everywhere current; historical freeze counts unchanged.
+
+Unchanged measured core: audit gates G1-G5 PASS (junction 0.835 >
+scattered 0.797 > clustered 0.345; observer diff exactly 0.0);
+CHSH |S| = 2.000 classical bound saturated, never violated;
+paired audit n=64 C2 delta 0.351 CI95 [0.338, 0.358],
+C3 delta 0.373 CI95 [0.364, 0.377].
+
+No DOI claimed in this release prep: the Zenodo DOI is minted by
+publishing this GitHub release (repo already connected in Zenodo
+GitHub settings) and is added exactly, everywhere, only after it
+is issued and verified. CI is not claimed live until the workflow
+(`.github/workflows/setie-audit-gate.yml`, added via GitHub web UI)
+is observed green. No claim about water, holograms, consciousness,
+life, DNA, quantum entanglement, SETI, teleportation, or any
+living system.
+
+## v0.16.0 — 2026-12-19 (freeze, untagged)
+
+Journal-style manuscript (`PAPER.md`), statistical-rigor layer,
+reproducibility notes, white paper Rev4, science kit. Root tests
+62/62 at freeze. Same-session caveat: PAPER.md section 5.1.

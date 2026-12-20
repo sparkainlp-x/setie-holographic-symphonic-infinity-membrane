@@ -494,3 +494,17 @@ event gate >= 0.55 for 2 steps. Headless check (seed 42):
 graded cryst 0.710 win, sharp 0.530, no-portal/knowing-off 0.0475.
 Classical toy/metaphor only; no claim about water, holograms,
 consciousness, teleportation, or quantum mechanics.
+
+## Release v0.16.2 (2026-12-20)
+
+First tagged release: manuscript + paired audit + replication pack
++ water travel + fail-closed audit + playable water avatar game.
+Root tests **82/82** verified locally 2026-12-20. See
+[`CHANGELOG.md`](CHANGELOG.md),
+[`RELEASE_NOTES_v0.16.2.md`](RELEASE_NOTES_v0.16.2.md),
+[`SHA256SUMS.txt`](SHA256SUMS.txt), cite via
+[`CITATION.cff`](CITATION.cff) (version 0.16.2). No DOI claimed
+until the Zenodo deposit minted by this release is issued and
+verified; then the exact DOI replaces this sentence everywhere.
+CI not claimed live until the audit-gate workflow is observed
+green. Classical toy only. Measured. Not claimed.
