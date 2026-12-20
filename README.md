@@ -325,3 +325,18 @@ src-layout kit: `CITATION.cff`, `pyproject.toml`, `Makefile`,
 `reproduce_v08.py` (full 192-seed headline reproduces junction
 0.835 / scattered 0.797 / clustered 0.345 and CHSH -2.00002 with
 diff exactly 0.0). Classical toy simulation / metaphor only.
+
+## Audit gate (CI)
+
+`validate_audit.py` gates a `science-kit/reproduce_v08.py --out`
+report on five software invariants (classical toy only): G1 seeds
+>= 30, G2 junction-clustered margin >= 0.30 with
+junction > scattered > clustered, G3 junction crystallized >= 0.5,
+G4 observer diff exactly 0.0, G5 CHSH |S| <= 2 + 3*se_mc with
+S_exact == 2.0. Missing/malformed fields fail closed. The GitHub
+Actions workflow (`.github/workflows/setie-audit-gate.yml`) runs
+root tests only — bare `pytest -q` collides with
+`science-kit/tests` imports — and needs
+`PYTHONPATH=science-kit/src` for the reproduction. Workflow files
+cannot go through the GitHub App snapshot push; they are added via
+the GitHub web UI.

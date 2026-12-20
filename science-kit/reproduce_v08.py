@@ -33,6 +33,8 @@ def main():
                     help="24 seeds instead of the full 192 (sampling diff disclosed)")
     ap.add_argument("--seeds", type=int, default=None,
                     help="override seed count (exact match only at 192)")
+    ap.add_argument("--out", default=None,
+                    help="also write the JSON report to this path")
     args = ap.parse_args()
     n = args.seeds or (24 if args.quick else 192)
     seeds = range(3100000, 3100000 + n)
@@ -68,7 +70,11 @@ def main():
             "marginal_shift": ent["marginal_shift"],
         },
     }
-    print(json.dumps(report, indent=2))
+    text = json.dumps(report, indent=2)
+    if args.out:
+        with open(args.out, "w", encoding="utf-8") as fh:
+            fh.write(text + "\n")
+    print(text)
 
 
 if __name__ == "__main__":
