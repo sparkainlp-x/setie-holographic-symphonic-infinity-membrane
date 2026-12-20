@@ -1,0 +1,206 @@
+{
+  "paired_audit_summary": {
+    "valid": true,
+    "errors": [],
+    "scope": "classical toy software invariants only",
+    "seeds": {
+      "policy": "as_supplied_not_asserted_preregistered",
+      "count": 64,
+      "list": [
+        6100000,
+        6100001,
+        6100002,
+        6100003,
+        6100004,
+        6100005,
+        6100006,
+        6100007,
+        6100008,
+        6100009,
+        6100010,
+        6100011,
+        6100012,
+        6100013,
+        6100014,
+        6100015,
+        6100016,
+        6100017,
+        6100018,
+        6100019,
+        6100020,
+        6100021,
+        6100022,
+        6100023,
+        6100024,
+        6100025,
+        6100026,
+        6100027,
+        6100028,
+        6100029,
+        6100030,
+        6100031,
+        6100032,
+        6100033,
+        6100034,
+        6100035,
+        6100036,
+        6100037,
+        6100038,
+        6100039,
+        6100040,
+        6100041,
+        6100042,
+        6100043,
+        6100044,
+        6100045,
+        6100046,
+        6100047,
+        6100048,
+        6100049,
+        6100050,
+        6100051,
+        6100052,
+        6100053,
+        6100054,
+        6100055,
+        6100056,
+        6100057,
+        6100058,
+        6100059,
+        6100060,
+        6100061,
+        6100062,
+        6100063
+      ]
+    },
+    "full_trajectory": {
+      "crystallized_median": 0.7984374999999999,
+      "crystallized_iqr": [
+        0.78421875,
+        0.808125
+      ],
+      "horizon_t30_t60": {
+        "n": 64,
+        "drift_median": 0.009062500000000029,
+        "abs_drift_q95": 0.03165624999999996,
+        "max_abs_drift": 0.03562500000000002,
+        "classification": "bounded_fluctuation",
+        "bound": "|median| <= 0.05 and q95|drift| <= 0.1"
+      }
+    },
+    "controls": {
+      "C1_observer_diff_measured_max": 0.0,
+      "C1_exact_null_claim_allowed": true,
+      "C2_dose_matched": {
+        "n_paired": 64,
+        "delta_median": 0.35062499999999996,
+        "ci95_bootstrap": [
+          0.33812499999999995,
+          0.3584375
+        ],
+        "superiority_claim_allowed": true,
+        "published_as": "superiority",
+        "rule": "ci95 lower > 0 and paired n >= 30"
+      },
+      "C3_permuted_target": {
+        "n_paired": 64,
+        "delta_median": 0.3725,
+        "ci95_bootstrap": [
+          0.36374999999999996,
+          0.37749999999999995
+        ],
+        "superiority_claim_allowed": true,
+        "published_as": "superiority",
+        "rule": "ci95 lower > 0 and paired n >= 30"
+      }
+    },
+    "ablations": [
+      {
+        "id": "A1_no_carrier_iso",
+        "n": 64,
+        "median": 0.0246875,
+        "iqr": [
+          0.018125,
+          0.037968749999999996
+        ],
+        "full_minus_ablation": {
+          "n_paired": 64,
+          "delta_median": 0.7731250000000001,
+          "ci95_bootstrap": [
+            0.759375,
+            0.778125
+          ],
+          "superiority_claim_allowed": true,
+          "published_as": "superiority",
+          "rule": "ci95 lower > 0 and paired n >= 30"
+        }
+      },
+      {
+        "id": "A2_no_inertia",
+        "n": 64,
+        "median": 0.7059375,
+        "iqr": [
+          0.6871875000000001,
+          0.725
+        ],
+        "full_minus_ablation": {
+          "n_paired": 64,
+          "delta_median": 0.08812500000000001,
+          "ci95_bootstrap": [
+            0.08186718749999992,
+            0.09625
+          ],
+          "superiority_claim_allowed": true,
+          "published_as": "superiority",
+          "rule": "ci95 lower > 0 and paired n >= 30"
+        }
+      },
+      {
+        "id": "A3_no_portals",
+        "n": 64,
+        "median": 0.7365625,
+        "iqr": [
+          0.72421875,
+          0.75375
+        ],
+        "full_minus_ablation": {
+          "n_paired": 64,
+          "delta_median": 0.06093749999999998,
+          "ci95_bootstrap": [
+            0.05437499999999995,
+            0.06625000000000003
+          ],
+          "superiority_claim_allowed": true,
+          "published_as": "superiority",
+          "rule": "ci95 lower > 0 and paired n >= 30"
+        }
+      },
+      {
+        "id": "A4_uniform_sched",
+        "n": 64,
+        "median": 0.6793750000000001,
+        "iqr": [
+          0.6598437500000001,
+          0.70578125
+        ],
+        "full_minus_ablation": {
+          "n_paired": 64,
+          "delta_median": 0.11624999999999996,
+          "ci95_bootstrap": [
+            0.10781250000000003,
+            0.12624999999999997
+          ],
+          "superiority_claim_allowed": true,
+          "published_as": "superiority",
+          "rule": "ci95 lower > 0 and paired n >= 30"
+        }
+      }
+    ],
+    "ood_eval": {
+      "score_median": 0.32343750000000004,
+      "n": 64,
+      "noise_plateau_fraction_median": 0.6,
+      "definitions": "ood=cryst at sigma=0.30; plateau=frac of traj >= 0.55 gate (emitter-defined, toy)"
+    }
+  }
+}

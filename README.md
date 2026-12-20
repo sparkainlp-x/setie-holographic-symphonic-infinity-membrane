@@ -340,3 +340,27 @@ root tests only — bare `pytest -q` collides with
 `PYTHONPATH=science-kit/src` for the reproduction. Workflow files
 cannot go through the GitHub App snapshot push; they are added via
 the GitHub web UI.
+
+## Paired audit summary
+
+`summarize_audit.py` aggregates per-seed paired records (same
+seed every arm) with paired bootstrap CIs. Claim ceiling:
+superiority only if CI lower bound > 0 and paired n >= 30,
+otherwise published as null/equivalence. C1 observer diff is
+measured per seed, never asserted; missing/malformed fields
+fail closed (null + `valid: false`, no NaN). A4 uniform
+schedule (`schedule="uniform"`, flattened dwell) runs in the
+same paired loop as the full arm, so allocation credit cannot
+hide behind ordering. Horizon guard: `post_t30_drift` =
+crystallized at steps=60 minus steps=30 (first 30 steps
+bit-identical, stage 3 held), classified against a frozen
+bound. Real run, 64 paired seeds 6100000+ (`--emit 64`):
+full median 0.798, C1 measured max diff exactly 0.0,
+C2 dose-matched delta median 0.351 CI [0.338, 0.358],
+C3 permuted delta 0.373 CI [0.364, 0.377], A4 uniform delta
+0.116 CI [0.108, 0.126] (allocation matters, paired),
+horizon drift median +0.009, q95 |drift| 0.032 -- bounded
+fluctuation, not drift. Records/summary:
+`paired_audit_records.jsonl`, `paired_audit_summary.json`.
+Note: `validate_audit.py` G1-G5 does not read these fields;
+this is a companion summary. Classical toy only.

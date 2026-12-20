@@ -186,6 +186,9 @@ SCHEDULES = {  # (stage order, dwell per stage); total steps = STEPS
     # dose-matched null: identical total dwell (30) and carrier
     # fraction, dwell allocation randomized away from final stage
     "dose_null": ((0, 1, 2, 3), (24, 2, 2, 2)),
+    # uniform dwell: same stages/total as champion, allocation
+    # flattened -- isolates allocation credit from ordering (A4)
+    "uniform": ((0, 1, 2, 3), (7, 7, 8, 8)),
 }
 
 
@@ -198,7 +201,7 @@ def run(seed, f=0.11, knowing=True, repair="weak", portal_mode="gated",
         depth=0.85, lock_theta=0.55, lock_det=0.35,
         vib_amp=0.0, vib_freq=0.10, vib_damping=0.0, inertia=0.0,
         permute_target=False, c=None, broadcast_geometry="cross",
-        noise_placement="post_tanh"):
+        noise_placement="post_tanh", steps=STEPS):
     if c is not None:  # deprecated alias: c is c_res (paper 3.1/3.3)
         c_res = c
     # v0.14 audit parameters; defaults are the historical
@@ -267,7 +270,11 @@ def run(seed, f=0.11, knowing=True, repair="weak", portal_mode="gated",
     stage_at = []
     for st, d in zip(order, dwell):
         stage_at += [st] * d
-    stage_at = (stage_at + [3] * STEPS)[:STEPS]
+    if steps < 1:
+        raise ValueError(steps)
+    # horizon extension: stage 3 held past STEPS; steps=STEPS
+    # (default) is bit-identical to the historical run
+    stage_at = (stage_at + [3] * steps)[:steps]
     mean_fn = GEOMETRY_MEANS[geometry]
     bcast_mean_fn = GEOMETRY_MEANS[broadcast_geometry]
 
@@ -278,7 +285,7 @@ def run(seed, f=0.11, knowing=True, repair="weak", portal_mode="gated",
     x_prev = x.copy()
     traj, observed = [], 0
     locked, lock_step = False, None
-    for t in range(STEPS):
+    for t in range(steps):
         if observer:
             observed += 1
         eta = sigma * (np.sqrt(rho) * r_noise.standard_normal()
@@ -329,7 +336,7 @@ def run(seed, f=0.11, knowing=True, repair="weak", portal_mode="gated",
     mel = melody(traj); ent = entropy_metrics(x, h)
     out = {"crystallized": traj[-1], "order": ent["order"],
            "traj": traj, "event": bool(event), "latency": latency,
-           "censored_latency": float(latency if event else STEPS + 5),
+           "censored_latency": float(latency if event else steps + 5),
            "observed_steps": observed, "x": x, "locked": locked,
            "lock_step": lock_step, "unique_notes": mel["unique_notes"],
            "interval_entropy": mel["interval_entropy"],
