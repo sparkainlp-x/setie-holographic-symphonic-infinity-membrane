@@ -175,3 +175,17 @@ for _place in ("post_tanh", "pre_tanh"):
                   [np.mean(np.abs(r["x"]) > 1.0) for r in _rs])), 4))
 print("Defaults bit-identical; sensitivity bounded at canonical "
       "sigma, placement decisive at flood sigma. Toy only.")
+
+print("--- v0.16 statistical rigor: paired contrasts (toy) ---")
+import json as _json
+from stats_rigor import analyze_records as _analyze
+_recs = [_json.loads(_l) for _l in
+         open("paired_audit_records.jsonl") if _l.strip()]
+_stats = _analyze(_recs, n_boot=1000)
+for _name, _c in _stats["contrasts"].items():
+    print(_name, "n", _c["n_paired"],
+          "median_delta", round(_c["delta_median"], 3),
+          "CI95", [round(_v, 3) for _v in _c["ci95_bootstrap_median"]],
+          "frac_pos", _c["frac_positive"],
+          "p_holm", f"{_c['sign_test_p_holm']:.2e}")
+print("dz pairing-inflated; interpret raw deltas. Toy only.")

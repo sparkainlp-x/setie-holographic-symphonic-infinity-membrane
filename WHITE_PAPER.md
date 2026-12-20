@@ -524,6 +524,20 @@ def entropy_metrics(x, h):
 
 ```
 
+## Appendix C. Revision 5 — statistical rigor layer (v0.16)
+Added 2026-12-19 without changing any measured result above:
+journal-style manuscript `PAPER.md`; paired statistics
+(`stats_rigor.py`, n=64, bootstrap CIs, exact sign tests, Holm
+correction, pairing-inflated dz warning); exploratory sensitivity
+sweep (24 fresh seeds, not preregistered, fragility map only);
+forest figure `figures/forest_paired_contrasts.svg`;
+`REPRODUCIBILITY.md` checklist with SHA-256 hashes; root
+`CITATION.cff` v0.16.0, no DOI claimed. Root tests 59/59.
+Limitations expanded in PAPER.md Section 6 (toy scope, metaphor
+labels, ad hoc indices, same-session specification timing,
+pairing inflation, exploratory sensitivity, permanent FAILs,
+no external validation / peer review yet).
+
 ## References
 - SETIE repo (code main f31c953 v0.8 audit; revision 4 clarification in WHITE_PAPER.md):
   https://github.com/sparkainlp-x/setie-holographic-symphonic-infinity-membrane

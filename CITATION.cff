@@ -1,0 +1,32 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (c) 2026 Jean-Francois Brisson (Spark AI NLP)
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "SETIE - Holographic Symphonic Geometric Crystallize Infinity Membrane (classical toy simulation)"
+abstract: >-
+  Classical toy simulation / metaphor only. Carriers hold the light,
+  watching changes nothing, joining flips the village: measured laws
+  from the v0.8 hardening audit (192 seeds/arm/split), paired audit
+  (n=64) with bootstrap CIs and Holm correction, historical FAILs
+  kept. No claim about consciousness, life, DNA, quantum
+  entanglement, or any living system.
+authors:
+  - family-names: "Brisson"
+    given-names: "Jean-Francois"
+    orcid: "https://orcid.org/0009-0000-9778-5374"
+    affiliation: "Spark AI NLP, Fredericton, NB, Canada"
+version: "0.16.0"
+date-released: "2026-12-19"
+license: "AGPL-3.0-only"
+repository-code: "https://github.com/sparkainlp-x/setie-holographic-symphonic-infinity-membrane"
+keywords:
+  - SETIE
+  - membrane
+  - crystallize
+  - classical toy simulation
+  - falsification
+  - ablation
+  - reproducibility
+# No SETIE DOI is claimed here: Zenodo deposit/DOI confirmation is
+# pending. Zenodo record 23644437 is the separate Spark AI Matrix
+# record, not this software; do not cite it as the SETIE DOI.
