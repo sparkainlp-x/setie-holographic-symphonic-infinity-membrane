@@ -8,7 +8,7 @@ Holographic Symphonic Geometric Crystallize Infinity Membrane**
 
 <!-- AUDIT-BADGE-BLOCK:START (generated from results_v0.15_audit.json + audit_verdict.json + paired_audit_summary.json; regenerate, do not hand-edit numbers) -->
 [![Audit gate G1-G5 PASS](https://img.shields.io/badge/audit_gate_G1--G5-PASS-brightgreen)](#audit-gate-ci)
-[![Tests 59/59](https://img.shields.io/badge/tests-59%2F59-brightgreen)](#scientific-manuscript-v016-rigor-layer)
+[![Tests 62/62](https://img.shields.io/badge/tests-62%2F62-brightgreen)](#scientific-manuscript-v016-rigor-layer)
 [![CHSH classical ceiling 2.000](https://img.shields.io/badge/CHSH_%7CS%7C_exact-2.000-blue)](#audit-gate-ci)
 [![Observer diff 0.0](https://img.shields.io/badge/observer_diff-0.0-blue)](#paired-audit-summary)
 [![Classical toy only](https://img.shields.io/badge/scope-classical_toy_only-orange)](#audit-gate-ci)
@@ -33,11 +33,15 @@ is added via the GitHub web UI, see [Audit gate (CI)](#audit-gate-ci)):
 | C3 permuted-target delta | 0.373 CI95 [0.364, 0.377] | same claim ceiling |
 | A4 uniform-schedule delta | 0.116 CI95 [0.108, 0.126] | allocation credit, same paired loop |
 | Horizon drift T30→T60 | median +0.009, q95 \|drift\| 0.032 — bounded fluctuation | frozen bound |median| <= 0.05 and q95|drift| <= 0.1 |
-| Tests | 59/59 | root tests incl. stats-rigor (see below) |
+| Tests | 62/62 | root tests incl. stats-rigor (see below) |
 
 Carriers hold light (f = 0.11, non-oracle broadcast; A1 no-carrier
-delta 0.773). Joining flips the village (event >= 0.55 sustained
+delta 0.773 CI95 [0.759, 0.778], n=64 paired). Joining flips the village (event >= 0.55 sustained
 2 steps; junction 0.835 > scattered 0.797 > clustered 0.345).
+Specification caveat (PAPER.md §5.1): frozen internal specs,
+same-session timing, **no registered preregistration claimed**;
+192 seeds/arm audit + n=64 paired audit are internal-audit
+evidence — independent replication is the counterweight.
 Toy only · FAILs kept (U6/U7, V8, E5/E6, K4/K6/K7/K11, N5/N11/N12,
 A6/A12; disclosed postselected/setting-dependent |S| = 4 loophole
 fakes) · Measured. Not claimed.
@@ -56,7 +60,7 @@ Figure: [`figures/forest_paired_contrasts.svg`](figures/forest_paired_contrasts.
 Stats: `python3 stats_rigor.py --sensitivity` regenerates
 `stats_rigor_v0.16.json` (n=64 paired contrasts, all median deltas
 > 0, Holm p=6.5e-19; Cohen's dz pairing-inflated — interpret raw
-deltas). Root tests **59/59**. No DOI claimed until deposit verified;
+deltas). Root tests **62/62**. No DOI claimed until deposit verified;
 CI not claimed live until observed green. Classical toy only.
 
 **White paper revision 4** (19 Dec 2026, incorporating the v0.8

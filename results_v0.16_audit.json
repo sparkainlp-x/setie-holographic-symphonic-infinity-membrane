@@ -1,0 +1,179 @@
+{
+  "release": "v0.16.0",
+  "scope": "classical toy software invariants only; no claim about consciousness, life, DNA, quantum mechanics, SETI, or any living system",
+  "specification_caveat": {
+    "section": "PAPER.md 5.1",
+    "same_session_frozen_specs": true,
+    "registered_preregistration_claimed": false,
+    "interpretation": "192-seeds/arm audit and n=64 paired audit are internal-audit evidence, not confirmatory preregistered evidence; independent replication (REPRODUCIBILITY.md) is the main counterweight"
+  },
+  "audit_gate": {
+    "verdict": "PASS",
+    "gates": {
+      "G1_min_seeds": {
+        "pass": true,
+        "measured": 192,
+        "bar": ">= 30"
+      },
+      "G2_ood_margin_junction_minus_clustered": {
+        "pass": true,
+        "measured": 0.4900553385416667,
+        "bar": ">= 0.3 and junction>scattered>clustered"
+      },
+      "G3_plateau_junction_crystallized": {
+        "pass": true,
+        "measured": 0.8352766927083334,
+        "bar": ">= 0.5"
+      },
+      "G4_observer_exact_null": {
+        "pass": true,
+        "measured": 0.0,
+        "bar": "== 0.0 exactly"
+      },
+      "G5_chsh_classical_ceiling": {
+        "pass": true,
+        "measured": -2.0000221354166663,
+        "bar": "|S| <= 2 + 3*se_mc and S_exact == 2.0"
+      }
+    },
+    "seeds_per_arm": 192,
+    "crystallized_means": {
+      "junction": 0.8352766927083334,
+      "scattered": 0.7971061197916667,
+      "clustered": 0.34522135416666666
+    },
+    "diff_vs_reference": {
+      "junction": 0.0,
+      "scattered": 0.0,
+      "clustered": 0.0,
+      "chsh": 0.0
+    },
+    "observer_diff": 0.0,
+    "chsh": {
+      "S": -2.0000221354166663,
+      "S_exact": 2.0,
+      "se_mc": 0.0013761122982469632,
+      "excess_is_mc_noise": true,
+      "E_pi_over_4_corr45": -0.50009375,
+      "marginal_shift": 0.0
+    }
+  },
+  "paired_contrasts_n64": {
+    "C2_dose_matched": {
+      "n_paired": 64,
+      "delta_median": 0.35062499999999996,
+      "ci95_bootstrap_median": [
+        0.33812499999999995,
+        0.35843749999999996
+      ],
+      "delta_mean": 0.34432617187500014,
+      "ci95_bootstrap_mean": [
+        0.33594653320312506,
+        0.35198266601562506
+      ],
+      "frac_positive": 1.0,
+      "sign_test_p_holm": 6.505213034913027e-19,
+      "superiority_claim_allowed": true,
+      "claim_rule": "paired median CI lower > 0 and n >= 30"
+    },
+    "C3_permuted_target": {
+      "n_paired": 64,
+      "delta_median": 0.3725,
+      "ci95_bootstrap_median": [
+        0.36374999999999996,
+        0.37749999999999995
+      ],
+      "delta_mean": 0.3707324218749999,
+      "ci95_bootstrap_mean": [
+        0.36502929687499996,
+        0.3764848632812499
+      ],
+      "frac_positive": 1.0,
+      "sign_test_p_holm": 6.505213034913027e-19,
+      "superiority_claim_allowed": true,
+      "claim_rule": "paired median CI lower > 0 and n >= 30"
+    },
+    "A1_no_carrier_iso": {
+      "n_paired": 64,
+      "delta_median": 0.7731250000000001,
+      "ci95_bootstrap_median": [
+        0.759375,
+        0.778125
+      ],
+      "delta_mean": 0.7641503906249999,
+      "ci95_bootstrap_mean": [
+        0.7569724121093748,
+        0.7710744628906248
+      ],
+      "frac_positive": 1.0,
+      "sign_test_p_holm": 6.505213034913027e-19,
+      "superiority_claim_allowed": true,
+      "claim_rule": "paired median CI lower > 0 and n >= 30"
+    },
+    "A2_no_inertia": {
+      "n_paired": 64,
+      "delta_median": 0.08812500000000001,
+      "ci95_bootstrap_median": [
+        0.08187499999999992,
+        0.09656249999999994
+      ],
+      "delta_mean": 0.09123046874999999,
+      "ci95_bootstrap_mean": [
+        0.08628906250000003,
+        0.09643579101562501
+      ],
+      "frac_positive": 1.0,
+      "sign_test_p_holm": 6.505213034913027e-19,
+      "superiority_claim_allowed": true,
+      "claim_rule": "paired median CI lower > 0 and n >= 30"
+    },
+    "A3_no_portals": {
+      "n_paired": 64,
+      "delta_median": 0.06093749999999998,
+      "ci95_bootstrap_median": [
+        0.05437499999999995,
+        0.06625000000000003
+      ],
+      "delta_mean": 0.059853515625000006,
+      "ci95_bootstrap_mean": [
+        0.05491210937500002,
+        0.06495141601562501
+      ],
+      "frac_positive": 1.0,
+      "sign_test_p_holm": 6.505213034913027e-19,
+      "superiority_claim_allowed": true,
+      "claim_rule": "paired median CI lower > 0 and n >= 30"
+    },
+    "A4_uniform_sched": {
+      "n_paired": 64,
+      "delta_median": 0.11624999999999996,
+      "ci95_bootstrap_median": [
+        0.10812500000000003,
+        0.125625
+      ],
+      "delta_mean": 0.1184765625,
+      "ci95_bootstrap_mean": [
+        0.10995971679687495,
+        0.12763696289062507
+      ],
+      "frac_positive": 1.0,
+      "sign_test_p_holm": 6.505213034913027e-19,
+      "superiority_claim_allowed": true,
+      "claim_rule": "paired median CI lower > 0 and n >= 30"
+    }
+  },
+  "horizon_t30_t60": {
+    "n": 64,
+    "drift_median": 0.009062500000000029,
+    "abs_drift_q95": 0.03165624999999996,
+    "max_abs_drift": 0.03562500000000002,
+    "classification": "bounded_fluctuation",
+    "bound": "|median| <= 0.05 and q95|drift| <= 0.1"
+  },
+  "sources": [
+    "results_v0.15_audit.json",
+    "audit_verdict.json",
+    "stats_rigor_v0.16.json",
+    "paired_audit_summary.json"
+  ]
+}

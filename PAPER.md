@@ -46,13 +46,23 @@ CHSH ceiling S_exact=2.000 (empirical S=-2.00002, SE_mc=0.00138) and
 never honestly violates it; E(pi/4)=-0.500 is triangular, not the
 quantum cosine. Paired median deltas (n=64): dose-matched control
 +0.351 [0.338, 0.358], permuted target +0.373 [0.364, 0.377],
-no-carrier ablation +0.773, no-inertia +0.088, no-portals +0.061,
-uniform-schedule +0.116; all 64/64 seeds positive per contrast,
+no-carrier ablation +0.773 [0.759, 0.778], no-inertia +0.088
+[0.082, 0.097], no-portals +0.061 [0.054, 0.066],
+uniform-schedule +0.116 [0.108, 0.126]; all 64/64 seeds positive per contrast,
 Holm-adjusted sign-test p=6.5e-19. Horizon drift T30->T60 is bounded
 (median +0.009, q95 |drift| 0.032). An exploratory (not
 preregistered) sensitivity sweep confirms the qualitative ordering
 and its fragility: halving carrier fraction or raising noise to
 sigma=0.30 collapses the event rate to 0.
+
+**Specification caveat (§5.1, prominent).** Thresholds were frozen
+in internal specifications before each version's scored seeds, but
+specification and scoring occurred in the same working session;
+timing is not externally verifiable and **no registered
+preregistration is claimed**. The 192-seeds/arm audit and the n=64
+paired audit are therefore internal-audit evidence, not confirmatory
+preregistered evidence. Independent replication
+(`REPRODUCIBILITY.md`) is the main counterweight.
 
 **Conclusions.** Inside this toy, three statements survive audit:
 carriers hold the light (placement and allocation, not dose alone);
@@ -146,10 +156,11 @@ vs reference exactly 0.0 (`results_v0.15_audit.json`,
 
 ### 4.2 Paired contrasts with uncertainty (v0.16 rigor layer)
 `stats_rigor.py` on `paired_audit_records.jsonl` (n=64 paired
-seeds); figure `figures/forest_paired_contrasts.svg`; full table in
+seeds for every contrast below; §5.1 same-session caveat applies
+to all rows — no registered preregistration is claimed); figure `figures/forest_paired_contrasts.svg`; full table in
 `stats_rigor_v0.16.json`.
 
-| Contrast (full minus) | Median delta | Bootstrap 95% CI | Mean delta | dz | Sign p (Holm) |
+| Contrast (full minus, n=64 paired each) | Median delta | Bootstrap 95% CI | Mean delta | dz | Sign p (Holm) |
 |---|---:|---|---:|---:|---:|
 | C2 dose-matched null | 0.351 | [0.338, 0.358] | 0.344 | 10.3 | 6.5e-19 |
 | C3 permuted target | 0.373 | [0.364, 0.377] | 0.371 | 15.1 | 6.5e-19 |
@@ -205,7 +216,7 @@ the null/equivalence result is published as-is.
 
 ### 5.3 Reproducibility
 See `REPRODUCIBILITY.md`: pinned commands, environment, seed
-ranges, expected outputs, and file hashes. Root tests: 59/59
+ranges, expected outputs, and file hashes. Root tests: 62/62
 (54 prior + 5 stats-rigor). CI workflow is supplied locally;
 GitHub Actions activation is a maintainer web-UI step and is not
 claimed live until observed green.
