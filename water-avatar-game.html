@@ -1,0 +1,110 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<!-- Copyright (c) 2026 Jean-Francois Brisson (Spark AI NLP) -->
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SETIE Water Avatar Game</title>
+<style>
+body{background:#04101f;color:#eaf6ff;font-family:system-ui,sans-serif;margin:0;padding:16px}
+main{max-width:980px;margin:auto}canvas{width:100%;height:auto;background:#020914;border:1px solid #1d4e6b;border-radius:14px}
+button,select,input{font:inherit;margin:4px;padding:9px 12px;border-radius:9px}
+button{background:#0e5f86;color:white;border:0;cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #ffd166}
+.panel{background:#081c31;padding:12px;border-radius:14px;margin:10px 0}.score{font-size:1.25rem;font-weight:700}
+label{display:inline-block;margin:5px}.small{color:#b9d6e8}
+</style></head><body><main>
+<h1 id="title">🌊 SETIE Water Avatar Game</h1>
+<p id="intro">Send the avatar pattern through water. Carriers hold light. Watching changes nothing. Joining flips the village.</p>
+<canvas id="game" width="960" height="430" aria-label="Water avatar simulation"></canvas>
+<div class="panel score" id="score" aria-live="polite"></div>
+<div class="panel">
+<button id="launch">▶ Launch / Lancer</button><button id="pause">⏸ Pause</button>
+<button id="observe">👀 Observe / Observer</button><button id="lang">FR</button>
+<label><span data-i="refraction">Refraction</span>
+<select id="refraction"><option value="graded">graded / graduée</option><option value="sharp">sharp / nette</option><option value="uniform">uniform / uniforme</option></select></label>
+<label><span data-i="layout">Carriers</span>
+<select id="layout"><option value="junction">junction</option><option value="scattered">scattered</option><option value="clustered">clustered</option></select></label>
+<label><span data-i="portal">Portals</span>
+<select id="portal"><option value="gated">gated</option><option value="open">open</option><option value="none">none</option></select></label>
+<label>Murk / Trouble <input id="murk" type="range" min="0" max="100" value="10"></label>
+<label>Turbulence <input id="turbulence" type="range" min="0" max="100" value="0"></label>
+<label><input id="knowing" type="checkbox" checked> Knowing / Savoir</label>
+</div>
+<p class="small" id="limits">Honest limits: classical toy simulation / metaphor only. Simplified real water-slab dynamics from water_travel.py; no claim about water, holograms, consciousness, teleportation, or quantum mechanics. Win: crystallized ≥ 0.70 within 60 steps. Event gate: ≥0.55 for 2 steps.</p>
+</main>
+<script>
+"use strict";
+const N=20,DEPTH=24,STEPS=60;
+function rng(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function gauss(r){return Math.sqrt(-2*Math.log(r()+1e-12))*Math.cos(2*Math.PI*r())}
+function pattern(){const h=new Float64Array(N*N);for(let y=0;y<N;y++)for(let x=0;x<N;x++){let v=x<N/2?1:-1;if((x-N/2)**2+(y-N/2)**2<(N/5)**2)v=-v;h[y*N+x]=v}return h}
+function cross(x){const o=new Float64Array(N*N);for(let y=0;y<N;y++)for(let xx=0;xx<N;xx++){const i=y*N+xx;o[i]=.25*(x[((y+1)%N)*N+xx]+x[((y-1+N)%N)*N+xx]+x[y*N+(xx+1)%N]+x[y*N+(xx-1+N)%N])}return o}
+function cryst(x,h){let s=0;for(let i=0;i<x.length;i++)if(Math.abs(x[i]-h[i])<.20)s++;return s/x.length}
+function speedProfile(mode){const p=[];for(let z=0;z<DEPTH;z++)p.push(mode==="uniform"?.7:mode==="sharp"?(z<DEPTH/2?.95:.35):.95+(.35-.95)*z/(DEPTH-1));return p}
+function makeGame(opts={}){
+ const o=Object.assign({seed:42,refraction:"graded",layout:"junction",portalMode:"gated",murk:.01,turbulence:0,knowing:true},opts);
+ const r=rng(o.seed),h=pattern(),xs=new Float64Array(N*N),xd=new Float64Array(N*N);
+ for(let i=0;i<N*N;i++){xs[i]=.85*h[i]+.05*gauss(r);xd[i]=-.85*h[i]+.10*gauss(r)}
+ const pin=new Uint8Array(N*N),nCar=Math.round(.11*N*N);
+ if(o.layout==="junction"){for(let y=0;y<N;y+=3)for(let x=0;x<N;x+=3)pin[y*N+x]=1}
+ else if(o.layout==="clustered"){const side=Math.ceil(Math.sqrt(nCar));let c=0;for(let y=0;y<side&&c<nCar;y++)for(let x=0;x<side&&c<nCar;x++,c++)pin[y*N+x]=1}
+ else{let c=0;while(c<nCar){const i=Math.floor(r()*N*N);if(!pin[i]){pin[i]=1;c++}}}
+ let us=new Float64Array(N*N);for(let i=0;i<N*N;i++)us[i]=pin[i]&&o.knowing?xs[i]:0;
+ for(let k=0;k<12;k++){us=cross(us);for(let i=0;i<N*N;i++)if(pin[i]&&o.knowing)us[i]=xs[i]}
+ const portal=new Uint8Array(N*N);for(let i=0;i<N*N;i++)portal[i]=o.portalMode!=="none"&&r()<.40?1:0;
+ const relays=new Uint8Array(DEPTH*N*N);
+ for(const z of [Math.floor(DEPTH/3),Math.floor(2*DEPTH/3)]){let c=0;while(c<nCar){const i=Math.floor(r()*N*N);if(!relays[z*N*N+i]){relays[z*N*N+i]=1;c++}}}
+ const c2=speedProfile(o.refraction).map(c=>c*c);
+ const w=new Float64Array(DEPTH*N*N),v=new Float64Array(DEPTH*N*N);
+ let t=0,eventLatency=null,above=0,observed=0;
+ function step(observe=false){
+  if(observe)observed++; // read-only telemetry: no state mutation
+  if(t>=STEPS)return state();
+  const dt=.5,kappa=.01,absorb=.1;
+  for(let sub=0;sub<2;sub++){
+   const acc=new Float64Array(w.length);
+   for(let z=0;z<DEPTH;z++)for(let y=0;y<N;y++)for(let x=0;x<N;x++){
+    const i=z*N*N+y*N+x;
+    const lapZ=z===0?w[N*N+y*N+x]-w[i]:z===DEPTH-1?w[(z-1)*N*N+y*N+x]-w[i]:w[(z-1)*N*N+y*N+x]-2*w[i]+w[(z+1)*N*N+y*N+x];
+    const lapLat=w[z*N*N+((y+1)%N)*N+x]+w[z*N*N+((y-1+N)%N)*N+x]+w[z*N*N+y*N+(x+1)%N]+w[z*N*N+y*N+(x-1+N)%N]-4*w[i];
+    acc[i]=c2[z]*lapZ+kappa*lapLat-o.murk*v[i];
+   }
+   for(let i=0;i<w.length;i++)v[i]+=dt*acc[i];
+   for(let i=0;i<N*N;i++){if(!portal[i])continue;let drive=1.5*(us[i]-w[i]);if(o.portalMode==="gated"&&Math.abs(us[i])<.05)drive=0;v[i]+=dt*drive}
+   for(let i=0;i<N*N;i++){const j=(DEPTH-1)*N*N+i;v[j]-=dt*absorb*v[j]}
+   for(let i=0;i<w.length;i++){w[i]+=dt*v[i];if(o.turbulence>0)w[i]+=o.turbulence*gauss(r);if(relays[i])w[i]=Math.tanh(1.6*w[i])}
+  }
+  const received=new Float64Array(N*N);
+  for(let i=0;i<N*N;i++){received[i]=portal[i]?w[(DEPTH-1)*N*N+i]:0;if(o.portalMode==="gated"&&Math.abs(received[i])<.05)received[i]=0}
+  const cm=cross(xd),cr=cross(received);
+  for(let i=0;i<N*N;i++)xd[i]=Math.tanh(1.8*cm[i]+8*cr[i]-4*.05*h[i])+.03*gauss(r);
+  t++;const c=cryst(xd,h);above=c>=.55?above+1:0;
+  if(eventLatency===null&&above>=2)eventLatency=t-1;
+  return state();
+ }
+ function state(){const c=cryst(xd,h);return{t,cryst:c,eventLatency,observed,won:c>=.70&&t<=STEPS,done:t>=STEPS,score:Math.round(1000*c+(eventLatency?Math.max(0,300-eventLatency*3):0))}}
+ return{step,state,observe:()=>{observed++;return state()},get xs(){return xs},get xd(){return xd},get w(){return w},get pin(){return pin},get portal(){return portal},h};
+}
+if(typeof module!=="undefined")module.exports={makeGame,cryst,pattern,speedProfile};
+// Browser UI
+if(typeof document!=="undefined"){
+ let lang="en",game=makeGame(),timer=null;
+ const $=id=>document.getElementById(id),ctx=$("game").getContext("2d");
+ const T={en:{score:"Score",step:"Step",cryst:"Crystallized",win:"🏆 Avatar arrived!",lose:"🌊 Not yet — change carriers, portals, refraction, murk."},
+          fr:{score:"Score",step:"Étape",cryst:"Cristallisé",win:"🏆 Avatar arrivé !",lose:"🌊 Pas encore — changez porteurs, portails, réfraction, trouble."}};
+ function draw(){
+  ctx.fillStyle="#020914";ctx.fillRect(0,0,960,430);
+  const drawGrid=(arr,x0,y0,size,gold)=>{const s=size/N;for(let y=0;y<N;y++)for(let x=0;x<N;x++){const v=arr[y*N+x];ctx.fillStyle=v>=0?`rgb(${30+v*40},${140+v*90},${190+v*60})`:`rgb(${190-v*50},${110-v*40},40)`;ctx.fillRect(x0+x*s,y0+y*s,s-1,s-1);if(gold&&gold[y*N+x]){ctx.strokeStyle="#ffd166";ctx.strokeRect(x0+x*s+1,y0+y*s+1,s-3,s-3)}}};
+  drawGrid(game.xs,35,75,300,game.pin);drawGrid(game.xd,625,75,300,game.portal);
+  // water slab: depth horizontal, lateral mean energy vertical
+  for(let z=0;z<DEPTH;z++)for(let y=0;y<N;y++){let s=0;for(let x=0;x<N;x++)s+=game.w[z*N*N+y*N+x];s/=N;ctx.fillStyle=s>=0?`rgba(80,200,255,${Math.min(1,Math.abs(s)*2)})`:`rgba(255,170,60,${Math.min(1,Math.abs(s)*2)})`;ctx.fillRect(360+z*10,75+y*15,9,14)}
+  ctx.fillStyle="#fff";ctx.font="24px system-ui";ctx.fillText(lang==="en"?"Source avatar":"Avatar source",70,45);ctx.fillText(lang==="en"?"Water":"Eau",445,45);ctx.fillText(lang==="en"?"Destination":"Destination",680,45);
+  const st=game.state();$("score").textContent=`${T[lang].score} ${st.score} · ${T[lang].step} ${st.t}/60 · ${T[lang].cryst} ${st.cryst.toFixed(3)}${st.eventLatency?" · latency "+st.eventLatency:""} ${st.won?T[lang].win:st.done?T[lang].lose:""}`;
+ }
+ function reset(){clearInterval(timer);timer=null;game=makeGame({refraction:$("refraction").value,layout:$("layout").value,portalMode:$("portal").value,murk:.005+$("murk").value/100*.05,turbulence:$("turbulence").value/100*.03,knowing:$("knowing").checked});draw()}
+ $("launch").onclick=()=>{reset();timer=setInterval(()=>{game.step();draw();if(game.state().done)clearInterval(timer)},90)};
+ $("pause").onclick=()=>{clearInterval(timer);timer=null};
+ $("observe").onclick=()=>{game.observe();draw()};
+ $("lang").onclick=()=>{lang=lang==="en"?"fr":"en";$("lang").textContent=lang==="en"?"FR":"EN";document.documentElement.lang=lang;$("title").textContent=lang==="en"?"🌊 SETIE Water Avatar Game":"🌊 Jeu SETIE Avatar Eau";$("intro").textContent=lang==="en"?"Send the avatar pattern through water. Carriers hold light. Watching changes nothing. Joining flips the village.":"Envoyez le motif avatar à travers l’eau. Les porteurs tiennent la lumière. Observer ne change rien. Rejoindre fait basculer le village.";draw()};
+ draw();
+}
+</script></body></html>

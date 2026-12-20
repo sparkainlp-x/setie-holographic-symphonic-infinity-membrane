@@ -8,7 +8,7 @@ Holographic Symphonic Geometric Crystallize Infinity Membrane**
 
 <!-- AUDIT-BADGE-BLOCK:START (generated from results_v0.15_audit.json + audit_verdict.json + paired_audit_summary.json; regenerate, do not hand-edit numbers) -->
 [![Audit gate G1-G5 PASS](https://img.shields.io/badge/audit_gate_G1--G5-PASS-brightgreen)](#audit-gate-ci)
-[![Tests 79/79](https://img.shields.io/badge/tests-79%2F79-brightgreen)](#scientific-manuscript-v016-rigor-layer)
+[![Tests 82/82](https://img.shields.io/badge/tests-82%2F82-brightgreen)](#scientific-manuscript-v016-rigor-layer)
 [![CHSH classical ceiling 2.000](https://img.shields.io/badge/CHSH_%7CS%7C_exact-2.000-blue)](#audit-gate-ci)
 [![Observer diff 0.0](https://img.shields.io/badge/observer_diff-0.0-blue)](#paired-audit-summary)
 [![Classical toy only](https://img.shields.io/badge/scope-classical_toy_only-orange)](#audit-gate-ci)
@@ -33,7 +33,7 @@ is added via the GitHub web UI, see [Audit gate (CI)](#audit-gate-ci)):
 | C3 permuted-target delta | 0.373 CI95 [0.364, 0.377] | same claim ceiling |
 | A4 uniform-schedule delta | 0.116 CI95 [0.108, 0.126] | allocation credit, same paired loop |
 | Horizon drift T30→T60 | median +0.009, q95 \|drift\| 0.032 — bounded fluctuation | frozen bound |median| <= 0.05 and q95|drift| <= 0.1 |
-| Tests | 79/79 | root tests incl. stats-rigor, replication guards, water, fail-closed audit (62/62 at v0.16.0 freeze) |
+| Tests | 82/82 | root tests incl. stats-rigor, replication guards, water, fail-closed audit, water game (62/62 at v0.16.0 freeze) |
 
 Carriers hold light (f = 0.11, non-oracle broadcast; A1 no-carrier
 delta 0.773 CI95 [0.759, 0.778], n=64 paired). Joining flips the village (event >= 0.55 sustained
@@ -60,7 +60,7 @@ Figure: [`figures/forest_paired_contrasts.svg`](figures/forest_paired_contrasts.
 Stats: `python3 stats_rigor.py --sensitivity` regenerates
 `stats_rigor_v0.16.json` (n=64 paired contrasts, all median deltas
 > 0, Holm p=6.5e-19; Cohen's dz pairing-inflated — interpret raw
-deltas). Root tests **79/79** current main `c5c0a6c` (62/62 at the v0.16.0 freeze; +3 replication guards, +7 water, +7 fail-closed audit). No DOI claimed until deposit verified;
+deltas). Root tests **82/82** current main (62/62 at the v0.16.0 freeze; +3 replication guards, +7 water, +7 fail-closed audit, +3 water game). No DOI claimed until deposit verified;
 CI not claimed live until observed green. Classical toy only.
 
 **White paper revision 4** (19 Dec 2026, incorporating the v0.8
@@ -425,7 +425,7 @@ this is a companion summary. Classical toy only.
 ## Replication, v0.17 sensitivity, field A/B
 
 - `REPLICATION_INVITE.md` — independent replication invite
-  (EN/FR), root tests 62/62 at v0.16.0 freeze (79/79 current main), DOI placeholder until deposit
+  (EN/FR), root tests 62/62 at v0.16.0 freeze (82/82 current main), DOI placeholder until deposit
   verified; no DOI claimed.
 - `prereg_v0.17.0.md` — frozen sensitivity specification
   (sigma, rho, c_res), fresh disjoint seeds 8100000+/8200000+,
@@ -478,3 +478,19 @@ exits 1 on FAIL. Run:
 `python3 audit_fail_closed.py --target water --seed 42`
 (seed 42 measured: PASS, calm 0.7325, latency 38, peak energy
 0.146, silent/watched hashes identical). Classical toy only.
+
+## Water avatar game (playable)
+
+`water-avatar-game.html` — single-file EN/FR playable game, no
+build step: open it in a browser. Simplified real dynamics from
+`water_travel.py` (20x20 membranes, depth-24 damped wave slab,
+carrier emission non-oracle, gated/open/no portals, graded vs
+sharp refraction, murk damping, turbulence noise, relay carriers,
+destination update with the SETIE core form). Controls: refraction,
+carrier layout, portals, murk, turbulence, knowing; Observe is
+read-only telemetry and changes no state. Score from crystallized
+fraction + event latency; win crystallized >= 0.70 within 60 steps,
+event gate >= 0.55 for 2 steps. Headless check (seed 42):
+graded cryst 0.710 win, sharp 0.530, no-portal/knowing-off 0.0475.
+Classical toy/metaphor only; no claim about water, holograms,
+consciousness, teleportation, or quantum mechanics.
