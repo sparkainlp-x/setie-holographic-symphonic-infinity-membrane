@@ -196,6 +196,7 @@ def run(seed, f=0.11, knowing=True, repair="weak", portal_mode="gated",
         portals=0.10, portal_gain=1.5, reward="shared", love=1.0,
         geometry="locality", schedule="champion", age=0,
         avatar_lock=True, layout="scattered", observer=False,
+        observer_hook=None, observer_fault=0.0,
         f_against=0.0, c_res=0.05, det=0.0, level=None, remove_after=False,
         extra_steps=10, sigma=0.03, rho=0.5, k_pin=3.0, G=3.0,
         depth=0.85, lock_theta=0.55, lock_det=0.35,
@@ -212,6 +213,10 @@ def run(seed, f=0.11, knowing=True, repair="weak", portal_mode="gated",
         raise ValueError(broadcast_geometry)
     if noise_placement not in ("post_tanh", "pre_tanh"):
         raise ValueError(noise_placement)
+    if not 0.0 <= rho <= 1.0:
+        raise ValueError("rho must be in [0, 1]")
+    if observer_fault and not observer:
+        raise ValueError("observer_fault requires observer=True")
     ss = np.random.SeedSequence(seed).spawn(9)
     (r_init, r_weak, r_repair, r_car, r_against, r_noise, r_portal,
      r_layout, r_misc) = (np.random.default_rng(s) for s in ss)
@@ -286,8 +291,6 @@ def run(seed, f=0.11, knowing=True, repair="weak", portal_mode="gated",
     traj, observed = [], 0
     locked, lock_step = False, None
     for t in range(steps):
-        if observer:
-            observed += 1
         eta = sigma * (np.sqrt(rho) * r_noise.standard_normal()
                        + np.sqrt(1 - rho)
                        * r_noise.standard_normal((C, N, N)))
@@ -329,6 +332,19 @@ def run(seed, f=0.11, knowing=True, repair="weak", portal_mode="gated",
         x_new = (np.tanh(pre) + eta if noise_placement == "post_tanh"
                  else np.tanh(pre + eta))
         x_prev, x = x, x_new
+        if observer:
+            observed += 1
+            if observer_hook is not None:
+                # Shadow read: read-only copy, no RNG access, return
+                # value ignored. Defaults (no hook) bit-identical.
+                view = x.copy()
+                view.flags.writeable = False
+                observer_hook(t, view)
+            if observer_fault:
+                # Injected-fault canary ONLY (default 0.0): simulates
+                # a shared-mutation observer bug so audits can prove
+                # they catch non-zero backaction.
+                x = x + observer_fault
         traj.append(cryst(x))
         if avatar_lock and not locked and traj[-1] >= lock_theta:
             locked, lock_step = True, t + 1

@@ -7,6 +7,19 @@ All notable changes to SETIE. Classical toy simulation / metaphor
 only. Measured. Not claimed. Historical FAILs are kept, never
 rewritten.
 
+## Unreleased (local, post-v0.18.0)
+
+- Shadow-read observer audit (`shadow_observer.py`,
+  `run_shadow_observer.py`, `test_shadow_observer.py`,
+  `results_shadow_observer.json/.md`): observer hook reads x each
+  step (read-only copy, per-step SHA-256 digest, no RNG access);
+  max_t max_i diff exactly 0.0 and legacy bit-identical on seed
+  6100000 sigma=0.03 rho=0/0.5/1 and flood sigma=0.30 rho=1;
+  injected-fault canary 1e-6 caught non-zero (max diff 9.041e-03).
+  Defaults bit-identical; root tests 94/94. Classical toy only,
+  portal_gain=1.5, rho in [0, 1]. Not pushed; v0.18.0 release
+  target unchanged.
+
 ## v0.18.0 — 2026-12-20
 
 Sensitivity + mechanism release. Root tests **90/90** verified
