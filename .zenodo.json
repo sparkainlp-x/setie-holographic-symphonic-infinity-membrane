@@ -1,0 +1,30 @@
+{
+  "access_right": "open",
+  "creators": [
+    {
+      "affiliation": "Spark AI NLP, Fredericton, New Brunswick, Canada",
+      "name": "Brisson, Jean-Fran\u00e7ois",
+      "orcid": "0009-0000-9778-5374"
+    }
+  ],
+  "description": "<p>A bubble music game where only good help gets in. SETIE classical toy simulation: gated membrane repair, symmetry and shadow observer (diff 0.0), CHSH saturated never violated, FAILs kept. No quantum or nature claim. Zero external replication so far.</p>",
+  "keywords": [
+    "SETIE",
+    "membrane",
+    "classical toy simulation",
+    "falsification",
+    "reproducibility"
+  ],
+  "language": "eng",
+  "license": "AGPL-3.0-only",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/sparkainlp-x/setie-holographic-symphonic-infinity-membrane",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ],
+  "title": "SETIE Holographic Symphonic Infinity Membrane",
+  "upload_type": "software",
+  "version": "0.18.0"
+}
