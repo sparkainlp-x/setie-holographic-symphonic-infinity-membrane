@@ -8,7 +8,7 @@ Holographic Symphonic Geometric Crystallize Infinity Membrane**
 
 <!-- AUDIT-BADGE-BLOCK:START (generated from results_v0.15_audit.json + audit_verdict.json + paired_audit_summary.json; regenerate, do not hand-edit numbers) -->
 [![Audit gate G1-G5 PASS](https://img.shields.io/badge/audit_gate_G1--G5-PASS-brightgreen)](#audit-gate-ci)
-[![Tests 90/90](https://img.shields.io/badge/tests-90%2F90-brightgreen)](#scientific-manuscript-v016-rigor-layer)
+[![Tests 94/94](https://img.shields.io/badge/tests-94%2F94-brightgreen)](#scientific-manuscript-v016-rigor-layer)
 [![CHSH classical ceiling 2.000](https://img.shields.io/badge/CHSH_%7CS%7C_exact-2.000-blue)](#audit-gate-ci)
 [![Observer diff 0.0](https://img.shields.io/badge/observer_diff-0.0-blue)](#paired-audit-summary)
 [![Classical toy only](https://img.shields.io/badge/scope-classical_toy_only-orange)](#audit-gate-ci)
@@ -33,7 +33,7 @@ is added via the GitHub web UI, see [Audit gate (CI)](#audit-gate-ci)):
 | C3 permuted-target delta | 0.373 CI95 [0.364, 0.377] | same claim ceiling |
 | A4 uniform-schedule delta | 0.116 CI95 [0.108, 0.126] | allocation credit, same paired loop |
 | Horizon drift T30→T60 | median +0.009, q95 \|drift\| 0.032 — bounded fluctuation | frozen bound |median| <= 0.05 and q95|drift| <= 0.1 |
-| Tests | 90/90 | root tests incl. stats-rigor, replication guards, water, fail-closed audit, water game, v0.17 sensitivity + v0.18 mechanism guards (62/62 at v0.16.0 freeze, 82/82 at v0.16.2, 86/86 at v0.17) |
+| Tests | 94/94 | root tests incl. stats-rigor, replication guards, water, fail-closed audit, water game, v0.17 sensitivity + v0.18 mechanism guards (62/62 at v0.16.0 freeze, 82/82 at v0.16.2, 86/86 at v0.17, 90/90 at v0.18) |
 
 Carriers hold light (f = 0.11, non-oracle broadcast; A1 no-carrier
 delta 0.773 CI95 [0.759, 0.778], n=64 paired). Joining flips the village (event >= 0.55 sustained
@@ -44,7 +44,7 @@ same-session timing, **no registered preregistration claimed**;
 evidence — independent replication is the counterweight.
 Toy only · FAILs kept (U6/U7, V8, E5/E6, K4/K6/K7/K11, N5/N11/N12,
 A6/A12; disclosed postselected/setting-dependent |S| = 4 loophole
-fakes) · Measured. Not claimed.
+fakes).
 <!-- AUDIT-BADGE-BLOCK:END -->
 
 ## Scientific manuscript (v0.16 rigor layer)
@@ -60,16 +60,16 @@ Figure: [`figures/forest_paired_contrasts.svg`](figures/forest_paired_contrasts.
 Stats: `python3 stats_rigor.py --sensitivity` regenerates
 `stats_rigor_v0.16.json` (n=64 paired contrasts, all median deltas
 > 0, Holm p=6.5e-19; Cohen's dz pairing-inflated — interpret raw
-deltas). Root tests **90/90** current main (62/62 at the v0.16.0 freeze; +3 replication guards, +7 water, +7 fail-closed audit, +3 water game, +4 v0.17 sensitivity guards, +4 v0.18 mechanism guards). No DOI claimed until deposit verified;
+deltas). Root tests **94/94** current main (62/62 at the v0.16.0 freeze; +3 replication guards, +7 water, +7 fail-closed audit, +3 water game, +4 v0.17 sensitivity guards, +4 v0.18 mechanism guards = 90/90 at v0.18). Release v0.18.0 published 2026-12-27, DOI pending confirmation;
 CI not claimed live until observed green. Classical toy only.
 
 **White paper revision 4** (19 Dec 2026, incorporating the v0.8
 hardening audit at main `f31c953` and external French critiques;
 revision 4 is code-text sign verification, no measured result
 changed, metrics bit-identical, integration tests 27 total):
-[`WHITE_PAPER.md`](WHITE_PAPER.md) in this repo. Deposited on
-Zenodo — DOI link to be added here once confirmed; no DOI is
-claimed until verified.
+[`WHITE_PAPER.md`](WHITE_PAPER.md) in this repo.
+Release v0.18.0 published 2026-12-27; DOI pending
+confirmation.
 
 Classical toy simulation / metaphor ONLY. No claim about
 consciousness, life, DNA, quantum entanglement, love, reality,
@@ -227,7 +227,7 @@ reported alongside. Historical FAILs stay FAIL forever.
 Joining flips the village. Geometry is scale-matched, schedule is
 scaffold, allocation and joining awaken.**
 
-Measured. Not claimed. From Fredericton, disability-led.
+From Fredericton, disability-led.
 No one left behind.
 
 Notebook: `setie_notebook.ipynb` (runnable cells, verified).
@@ -425,8 +425,8 @@ this is a companion summary. Classical toy only.
 ## Replication, v0.17 sensitivity, field A/B
 
 - `REPLICATION_INVITE.md` — independent replication invite
-  (EN/FR), root tests 62/62 at v0.16.0 freeze (90/90 current main), DOI placeholder until deposit
-  verified; no DOI claimed.
+  (EN/FR), root tests 62/62 at v0.16.0 freeze (94/94 current main).
+  Release v0.18.0 published 2026-12-27; DOI pending confirmation.
 - `prereg_v0.17.0.md` — frozen sensitivity specification
   (sigma, rho, c_res), fresh disjoint seeds 8100000+/8200000+,
   paired, bars frozen before execution. **Executed 2026-12-20:
@@ -507,7 +507,7 @@ graded cryst 0.710 win, sharp 0.530, no-portal/knowing-off 0.0475.
 Classical toy/metaphor only; no claim about water, holograms,
 consciousness, teleportation, or quantum mechanics.
 
-## Release v0.18.0 (2026-12-20)
+## Release v0.18.0 (published 2026-12-27)
 
 Sensitivity + mechanism release: v0.17 frozen grid **6/8,
 S3/S5 FAIL kept**; v0.18 mechanism **6/6** (rho inert at
@@ -516,8 +516,7 @@ canonical, distributional widening under flood). Root tests
 [`CHANGELOG.md`](CHANGELOG.md),
 [`RELEASE_NOTES_v0.18.0.md`](RELEASE_NOTES_v0.18.0.md),
 [`SHA256SUMS.txt`](SHA256SUMS.txt), cite via
-[`CITATION.cff`](CITATION.cff) (version 0.18.0). No DOI claimed
-until the Zenodo deposit minted by this release is issued and
-verified; then the exact DOI replaces this sentence everywhere.
+[`CITATION.cff`](CITATION.cff) (version 0.18.0). Release
+v0.18.0 published 2026-12-27; DOI pending confirmation.
 CI not claimed live until the audit-gate workflow is observed
-green. Classical toy only. Measured. Not claimed.
+green. Classical toy only.
